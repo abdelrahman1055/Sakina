@@ -1,0 +1,40 @@
+name: Build Sakina APK
+on:
+  push:
+    branches: [sakina-v1.1-audio-fix]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack Sakina-v1.1.zip over the branch
+        run: |
+          if [ ! -f Sakina-v1.1.zip ]; then echo "Sakina-v1.1.zip not found yet"; exit 1; fi
+          rm -rf /tmp/sk && mkdir /tmp/sk && unzip -q Sakina-v1.1.zip -d /tmp/sk
+          SRC=$(find /tmp/sk -name settings.gradle.kts -maxdepth 3 -printf '%h\n' | head -n1)
+          echo "Project root in zip: $SRC"
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude 'Sakina-v1.1.zip' "$SRC"/ ./
+      - name: Save the fixed sources on this branch
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Sakina v1.1: unpacked sources" || echo "nothing to commit"
+          git push || true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sakina-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
