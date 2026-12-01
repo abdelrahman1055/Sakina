@@ -12,11 +12,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack Sakina-v1.1.zip over the branch
         run: |
-          if [ ! -f Sakina-v1.1.zip ]; then echo "Sakina-v1.1.zip not found yet"; exit 1; fi
-          rm -rf /tmp/sk && mkdir /tmp/sk && unzip -q Sakina-v1.1.zip -d /tmp/sk
+          ZIP=$(ls ./*Sakina-v1.1.zip 2>/dev/null | head -n1)
+          if [ -z "$ZIP" ]; then echo "project zip not found"; exit 1; fi
+          rm -rf /tmp/sk && mkdir /tmp/sk && unzip -q "$ZIP" -d /tmp/sk
           SRC=$(find /tmp/sk -name settings.gradle.kts -maxdepth 3 -printf '%h\n' | head -n1)
           echo "Project root in zip: $SRC"
-          rsync -a --delete --exclude '.git' --exclude '.github' --exclude 'Sakina-v1.1.zip' "$SRC"/ ./
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '*Sakina-v1.1.zip' "$SRC"/ ./
       - name: Save the fixed sources on this branch
         continue-on-error: true
         run: |
