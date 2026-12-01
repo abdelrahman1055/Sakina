@@ -6,18 +6,26 @@ import kotlin.math.tanh
 import kotlin.random.Random
 
 /**
- * Pure Kotlin real-time stereo PCM 16-bit synthesizer (44.1 kHz).
- * Generates all tones, binaural beats, noise colors, rain, and ocean waves without external files.
+ * Pure Kotlin real-time stereo PCM 16-bit synthesizer.
+ *
+ * Every track is generated on the fly, so the app ships without any audio assets and
+ * works at whatever sample rate the device prefers (48 kHz on most phones).
+ *
+ * Per-track gain is smoothed over ~45 ms, which removes the click that used to happen
+ * when a sound was switched on or off mid-stream.
  */
 class SoundSynthesizer(
     private val sampleRate: Int = 44100,
-    private val random: Random = Random(42)
+    private val random: Random = Random(System.nanoTime())
 ) {
     private val twoPi = 2.0 * PI
 
     // Phase accumulators per track ID
     private val phaseLeft = HashMap<String, Double>()
     private val phaseRight = HashMap<String, Double>()
+
+    // Smoothed gain per track ID
+    private val gains = HashMap<String, Double>()
 
     // Pink noise Kellet filter state
     private var b0 = 0.0
@@ -40,21 +48,48 @@ class SoundSynthesizer(
     private var waveLpLeft = 0.0
     private var waveLpRight = 0.0
 
+    // Wind gust LFO & filter state
+    private var windGustPhase = 0.0
+    private var windLp = 0.0
+
+    private val smoothStep: Double = 1.0 / (0.045 * sampleRate.coerceAtLeast(8000).toDouble())
+
+    val currentSampleRate: Int get() = sampleRate
+
     fun renderStereoFrames(
         frameCount: Int,
         activeVolumes: Map<String, Float>,
         masterGain: Float
     ): ShortArray {
         val output = ShortArray(frameCount * 2)
-        if (activeVolumes.isEmpty() || masterGain <= 0.0001f) {
-            return output
+        if (frameCount <= 0) return output
+
+        val specs = ArrayList<SoundTrackSpec>(activeVolumes.size + 4)
+        val targets = ArrayList<Double>(activeVolumes.size + 4)
+
+        activeVolumes.forEach { (id, vol) ->
+            val spec = SoundCatalog.byId(id)
+            if (spec != null) {
+                specs.add(spec)
+                targets.add(vol.toDouble().coerceIn(0.0, 1.0))
+            }
+        }
+        // Keep just-removed tracks in the render pass so they fade out instead of cutting.
+        if (gains.isNotEmpty()) {
+            for (id in gains.keys.toList()) {
+                if (!activeVolumes.containsKey(id)) {
+                    val spec = SoundCatalog.byId(id)
+                    if (spec != null) {
+                        specs.add(spec)
+                        targets.add(0.0)
+                    }
+                }
+            }
         }
 
-        val activeSpecs = activeVolumes.entries.mapNotNull { (id, vol) ->
-            val spec = SoundCatalog.byId(id)
-            if (spec != null && vol > 0f) spec to vol else null
-        }
-        if (activeSpecs.isEmpty()) return output
+        if (specs.isEmpty()) return output
+        val master = masterGain.toDouble().coerceIn(0.0, 1.0)
+        if (master <= 0.0001) return output
 
         val invSr = 1.0 / sampleRate
 
@@ -62,17 +97,23 @@ class SoundSynthesizer(
             var mixL = 0.0
             var mixR = 0.0
 
-            // Compute shared noise primitives once per sample if needed
+            // Shared noise primitives, computed once per sample
             val white = random.nextDouble(-1.0, 1.0)
             val pink = nextPink(white)
             val brown = nextBrown(white)
 
-            for ((spec, vol) in activeSpecs) {
-                val v = vol.toDouble()
+            for (idx in specs.indices) {
+                val spec = specs[idx]
+                val target = targets[idx]
+                val previous = gains[spec.id] ?: 0.0
+                val g = previous + (target - previous) * smoothStep
+                gains[spec.id] = g
+                if (g <= 0.0002) continue
+
                 when (spec.type) {
                     SoundSynthesisType.PURE_SINE -> {
                         val p = phaseLeft.getOrDefault(spec.id, 0.0)
-                        val sample = sin(p) * 0.25 * v
+                        val sample = sin(p) * 0.32 * g
                         var nextP = p + twoPi * spec.freqLeftHz * invSr
                         if (nextP >= twoPi) nextP -= twoPi
                         phaseLeft[spec.id] = nextP
@@ -83,8 +124,8 @@ class SoundSynthesizer(
                     SoundSynthesisType.BINAURAL -> {
                         val pL = phaseLeft.getOrDefault(spec.id, 0.0)
                         val pR = phaseRight.getOrDefault(spec.id, 0.0)
-                        mixL += sin(pL) * 0.25 * v
-                        mixR += sin(pR) * 0.25 * v
+                        mixL += sin(pL) * 0.32 * g
+                        mixR += sin(pR) * 0.32 * g
                         var nextL = pL + twoPi * spec.freqLeftHz * invSr
                         var nextR = pR + twoPi * spec.freqRightHz * invSr
                         if (nextL >= twoPi) nextL -= twoPi
@@ -94,38 +135,38 @@ class SoundSynthesizer(
                     }
 
                     SoundSynthesisType.WHITE_NOISE -> {
-                        val s = white * 0.20 * v
+                        val s = white * 0.22 * g
                         mixL += s
                         mixR += s
                     }
 
                     SoundSynthesisType.PINK_NOISE -> {
-                        val s = pink * 0.35 * v
+                        val s = pink * 0.40 * g
                         mixL += s
                         mixR += s
                     }
 
                     SoundSynthesisType.BROWN_NOISE -> {
-                        val s = brown * 0.45 * v
+                        val s = brown * 0.50 * g
                         mixL += s
                         mixR += s
                     }
 
                     SoundSynthesisType.RAIN -> {
-                        // Soft low-passed pink noise + occasional delicate raindrop sparkle
+                        // Soft low-passed pink noise plus occasional delicate raindrop sparkle
                         rainLp = rainLp * 0.82 + pink * 0.18
                         if (random.nextDouble() < 0.0007) {
                             rainDropEnv = 0.25
                         }
                         rainDropEnv *= 0.992
                         val drop = white * rainDropEnv
-                        val s = (rainLp * 0.50 + drop * 0.28) * v
+                        val s = (rainLp * 0.55 + drop * 0.30) * g
                         mixL += s
                         mixR += s * 0.96
                     }
 
                     SoundSynthesisType.OCEAN_WAVES -> {
-                        // ~0.11 Hz wave cycle (~9 seconds swell)
+                        // ~0.11 Hz wave cycle (~9 second swell)
                         waveLfoPhase += twoPi * 0.11 * invSr
                         if (waveLfoPhase >= twoPi) waveLfoPhase -= twoPi
                         val swell = 0.30 + 0.70 * ((sin(waveLfoPhase) + 1.0) * 0.5)
@@ -133,17 +174,41 @@ class SoundSynthesizer(
                         val src = brown * 0.75 + pink * 0.25
                         waveLpLeft += cutoff * (src - waveLpLeft)
                         waveLpRight += cutoff * (src * 0.98 - waveLpRight)
-                        mixL += waveLpLeft * swell * 0.65 * v
-                        mixR += waveLpRight * swell * 0.65 * v
+                        mixL += waveLpLeft * swell * 0.85 * g
+                        mixR += waveLpRight * swell * 0.85 * g
+                    }
+
+                    SoundSynthesisType.WIND -> {
+                        // Slow gust cycle (~14 seconds) over a very soft low-passed brown noise
+                        windGustPhase += twoPi * 0.07 * invSr
+                        if (windGustPhase >= twoPi) windGustPhase -= twoPi
+                        val gust = 0.40 + 0.60 * ((sin(windGustPhase) + 1.0) * 0.5)
+                        val cutoff = 0.015 + 0.05 * gust
+                        windLp += cutoff * (brown - windLp)
+                        val s = windLp * 1.7 * gust * g
+                        mixL += s
+                        mixR += s * 0.90
                     }
                 }
             }
 
-            // Soft limiter via tanh to keep multi-track mixing gentle and distortion-free
-            val finalL = tanh(mixL * masterGain) * 32767.0
-            val finalR = tanh(mixR * masterGain) * 32767.0
+            // Gentle soft-knee limiter keeps a busy mix from clipping
+            val finalL = tanh(mixL * 1.6 * master) * 32767.0
+            val finalR = tanh(mixR * 1.6 * master) * 32767.0
             output[i * 2] = finalL.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
             output[i * 2 + 1] = finalR.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
+        }
+
+        // Forget tracks that have finished fading out
+        if (gains.isNotEmpty()) {
+            val finished = gains.filterValues { it <= 0.0005 }.keys.filter { !activeVolumes.containsKey(it) }
+            if (finished.isNotEmpty()) {
+                finished.forEach {
+                    gains.remove(it)
+                    phaseLeft.remove(it)
+                    phaseRight.remove(it)
+                }
+            }
         }
 
         return output
@@ -169,5 +234,6 @@ class SoundSynthesizer(
     fun resetPhases() {
         phaseLeft.clear()
         phaseRight.clear()
+        gains.clear()
     }
 }

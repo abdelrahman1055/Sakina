@@ -13,13 +13,17 @@ data class CountryHelpline(
 
 object HelplineCatalog {
     val countries: List<CountryHelpline> = listOf(
+        // Egypt numbers cross-checked against WHO EMRO's national hotline list
+        // (emro.who.int/mhps) and the Ministry of Health announcements.
         CountryHelpline(
             code = "EG",
             countryName = "مصر / Egypt 🇪🇬",
             lines = listOf(
                 HelplineNumber("الإسعاف الطارئ / Ambulance", "123"),
-                HelplineNumber("الخط الساخن للصحة النفسية / Mental Health Hotline", "08008880700"),
-                HelplineNumber("خط الاستشارات النفسية", "16328")
+                HelplineNumber("الخط الساخن للصحة النفسية (٢٤ ساعة) / Mental Health Hotline (24h)", "08008880700"),
+                HelplineNumber("خط أرضي للصحة النفسية (٢٤ ساعة) / Mental Health Landline (24h)", "0220816831"),
+                HelplineNumber("استشارات نفسية — وزارة الصحة / Counselling Line", "16328"),
+                HelplineNumber("دعم نفسي واجتماعي — الصحة العالمية / MHPSS (Sun-Thu 9-5)", "01062866107")
             )
         ),
         CountryHelpline(

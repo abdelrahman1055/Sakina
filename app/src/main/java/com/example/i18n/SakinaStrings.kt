@@ -204,7 +204,10 @@ data class SakinaStrings(
     val cancel: String,
     val privacyPolicyTitle: String,
     val privacyPolicyBody: String,
-    val backLabel: String
+    val backLabel: String,
+    val audioTest: String = "تجربة الصوت",
+    val audioBackgroundHint: String = "الصوت بيكمل لو الشاشة قفلت أو التطبيق في الخلفية.",
+    val audioErrorTitle: String = "مشكلة في الصوت"
 )
 
 object Localization {
@@ -603,7 +606,10 @@ object Localization {
         cancel = "Cancel",
         privacyPolicyTitle = "Privacy Policy",
         privacyPolicyBody = "Sakina stores all your personal wellness records exclusively on your device. No personal data is uploaded to any server, and there are no ads or analytics trackers.",
-        backLabel = "Back"
+        backLabel = "Back",
+        audioTest = "Test sound",
+        audioBackgroundHint = "Sound keeps playing when the screen is off or the app is in the background.",
+        audioErrorTitle = "Sound problem"
     )
 
     private val fr = en.copy(
@@ -626,7 +632,10 @@ object Localization {
         soundDisclaimer = "Ces fréquences sont destinées à la relaxation et ne traitent aucune maladie.",
         assessmentsTitle = "Auto-évaluations",
         settingsTitle = "Paramètres", languageLabel = "Langue", themeLabel = "Apparence",
-        cancel = "Annuler", backLabel = "Retour"
+        cancel = "Annuler", backLabel = "Retour",
+        audioTest = "Tester le son",
+        audioBackgroundHint = "Le son continue quand l'écran est éteint ou l'application en arrière-plan.",
+        audioErrorTitle = "Problème de son"
     )
 
     private val es = en.copy(
@@ -649,7 +658,10 @@ object Localization {
         soundDisclaimer = "Estas frecuencias son para relajación y no curan enfermedades.",
         assessmentsTitle = "Autoevaluaciones",
         settingsTitle = "Ajustes", languageLabel = "Idioma", themeLabel = "Tema",
-        cancel = "Cancelar", backLabel = "Volver"
+        cancel = "Cancelar", backLabel = "Volver",
+        audioTest = "Probar el sonido",
+        audioBackgroundHint = "El sonido sigue con la pantalla apagada o la app en segundo plano.",
+        audioErrorTitle = "Problema de sonido"
     )
 
     private val tr = en.copy(
@@ -672,7 +684,10 @@ object Localization {
         soundDisclaimer = "Bu frekanslar rahatlama içindir, herhangi bir hastalığı tedavi ettiği kanıtlanmamıştır.",
         assessmentsTitle = "Öz Değerlendirme Testleri",
         settingsTitle = "Ayarlar", languageLabel = "Dil", themeLabel = "Görünüm",
-        cancel = "İptal", backLabel = "Geri"
+        cancel = "İptal", backLabel = "Geri",
+        audioTest = "Sesi dene",
+        audioBackgroundHint = "Ekran kapalıyken veya uygulama arka plandayken ses devam eder.",
+        audioErrorTitle = "Ses sorunu"
     )
 
     private val ur = en.copy(
@@ -695,7 +710,10 @@ object Localization {
         soundDisclaimer = "یہ تعددات صرف آرام کے لیے ہیں، کسی بیماری کا علاج ثابت نہیں ہیں۔",
         assessmentsTitle = "نفسیاتی جائزہ ٹیسٹ",
         settingsTitle = "ترتیبات", languageLabel = "زبان", themeLabel = "تھیم",
-        cancel = "منسوخ", backLabel = "واپس"
+        cancel = "منسوخ", backLabel = "واپس",
+        audioTest = "آواز آزمائیں",
+        audioBackgroundHint = "اسکرین بند ہونے یا ایپ پس منظر میں ہونے پر بھی آواز چلتی رہتی ہے۔",
+        audioErrorTitle = "آواز میں مسئلہ"
     )
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {
