@@ -318,6 +318,9 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(strings.privacyPolicyTitle, style = MaterialTheme.typography.titleMedium)
                 Text(strings.privacyPolicyBody, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(modifier = Modifier.height(12.dp))
+                Text("Made by Abdelrahman Samy", style = MaterialTheme.typography.titleMedium)
+                Text("abdelrahman1055@gmail.com", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -373,3 +376,4 @@ private fun ReminderRow(
         }
     }
 }
+
