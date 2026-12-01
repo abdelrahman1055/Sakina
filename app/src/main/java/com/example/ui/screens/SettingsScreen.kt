@@ -1,0 +1,375 @@
+package com.example.ui.screens
+
+import android.Manifest
+import android.app.TimePickerDialog
+import android.content.Intent
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
+import com.example.data.SakinaRepository
+import com.example.data.UserSettings
+import com.example.i18n.AppLanguage
+import com.example.i18n.SakinaStrings
+import com.example.ui.theme.SakinaThemeMode
+import kotlinx.coroutines.launch
+import java.io.File
+import java.util.Locale
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SettingsScreen(
+    strings: SakinaStrings,
+    settings: UserSettings,
+    onSelectLanguage: (AppLanguage) -> Unit,
+    onSelectTheme: (SakinaThemeMode) -> Unit,
+    onSaveReminders: (Boolean, String, Boolean, String, Boolean, String) -> Unit,
+    onSetPin: (String?) -> Unit,
+    onSetBiometric: (Boolean) -> Unit,
+    onExportBackup: suspend () -> String,
+    onImportBackup: (String, (Boolean) -> Unit) -> Unit,
+    onWipeAll: () -> Unit,
+    onBack: () -> Unit
+) {
+    BackHandler { onBack() }
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    var bedEnabled by remember(settings) { mutableStateOf(settings.bedtimeReminderEnabled) }
+    var bedTime by remember(settings) { mutableStateOf(settings.bedtimeReminderTime) }
+    var moodEnabled by remember(settings) { mutableStateOf(settings.moodReminderEnabled) }
+    var moodTime by remember(settings) { mutableStateOf(settings.moodReminderTime) }
+    var medsEnabled by remember(settings) { mutableStateOf(settings.medsReminderEnabled) }
+    var medsTime by remember(settings) { mutableStateOf(settings.medsReminderTime) }
+
+    var pinInput by remember { mutableStateOf("") }
+    var showWipeDialog by remember { mutableStateOf(false) }
+
+    val notifLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = { /* handled silently; reminder still stored */ }
+    )
+
+    val restoreLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+        onResult = { uri ->
+            if (uri != null) {
+                runCatching {
+                    context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                }.getOrNull()?.let { json ->
+                    onImportBackup(json) { ok ->
+                        Toast.makeText(context, if (ok) strings.savedGently else "Invalid backup", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    )
+
+    fun pickTime(current: String, onPicked: (String) -> Unit) {
+        val parts = current.split(":").mapNotNull { it.toIntOrNull() }
+        TimePickerDialog(context, { _, h, m ->
+            onPicked(String.format(Locale.US, "%02d:%02d", h, m))
+        }, parts.getOrElse(0) { 22 }, parts.getOrElse(1) { 0 }, true).show()
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Language & Theme
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(strings.settingsTitle, style = MaterialTheme.typography.titleLarge)
+
+                Text(strings.languageLabel, style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    AppLanguage.entries.forEach { lang ->
+                        FilterChip(
+                            selected = settings.language == lang,
+                            onClick = { onSelectLanguage(lang) },
+                            label = { Text(lang.displayName) },
+                            modifier = Modifier.testTag("settings_lang_${lang.code}")
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(strings.themeLabel, style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(
+                        SakinaThemeMode.MIDNIGHT_BLUE to strings.themeMidnight,
+                        SakinaThemeMode.TWILIGHT_PURPLE to strings.themeTwilight,
+                        SakinaThemeMode.CALM_LIGHT to strings.themeLight
+                    ).forEach { (mode, label) ->
+                        FilterChip(
+                            selected = settings.themeMode == mode,
+                            onClick = { onSelectTheme(mode) },
+                            label = { Text(label) },
+                            modifier = Modifier.testTag("settings_theme_${mode.name}")
+                        )
+                    }
+                }
+            }
+        }
+
+        // Gentle Reminders
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(strings.remindersTitle, style = MaterialTheme.typography.titleLarge)
+                Text(strings.remindersSub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                ReminderRow(
+                    label = strings.remBedtime,
+                    enabled = bedEnabled,
+                    time = bedTime,
+                    onToggle = { bedEnabled = it },
+                    onPickTime = { pickTime(bedTime) { bedTime = it } }
+                )
+                ReminderRow(
+                    label = strings.remMood,
+                    enabled = moodEnabled,
+                    time = moodTime,
+                    onToggle = { moodEnabled = it },
+                    onPickTime = { pickTime(moodTime) { moodTime = it } }
+                )
+                ReminderRow(
+                    label = strings.remMeds,
+                    enabled = medsEnabled,
+                    time = medsTime,
+                    onToggle = { medsEnabled = it },
+                    onPickTime = { pickTime(medsTime) { medsTime = it } }
+                )
+
+                FilledTonalButton(
+                    onClick = {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            (bedEnabled || moodEnabled || medsEnabled)
+                        ) {
+                            notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                        onSaveReminders(bedEnabled, bedTime, moodEnabled, moodTime, medsEnabled, medsTime)
+                        Toast.makeText(context, strings.savedGently, Toast.LENGTH_SHORT).show()
+                    },
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_save_reminders_btn")
+                ) {
+                    Text(strings.saveReminders)
+                }
+            }
+        }
+
+        // Privacy, PIN, Biometrics, Backup & Delete
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(strings.privacyTitle, style = MaterialTheme.typography.titleLarge)
+                Text(strings.privacySub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                OutlinedTextField(
+                    value = pinInput,
+                    onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) pinInput = it },
+                    label = { Text(strings.setPinLabel) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("settings_pin_input")
+                )
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = {
+                            if (pinInput.length >= 4) {
+                                onSetPin(pinInput)
+                                pinInput = ""
+                                Toast.makeText(context, strings.savedGently, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier.weight(1f).height(48.dp).testTag("settings_set_pin_btn")
+                    ) {
+                        Text(strings.setPinBtn, maxLines = 1)
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            onSetPin(null)
+                            Toast.makeText(context, strings.savedGently, Toast.LENGTH_SHORT).show()
+                        },
+                        modifier = Modifier.weight(1f).height(48.dp).testTag("settings_clear_pin_btn")
+                    ) {
+                        Text(strings.clearPinBtn, maxLines = 1)
+                    }
+                }
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(
+                        checked = settings.biometricEnabled,
+                        onCheckedChange = onSetBiometric,
+                        modifier = Modifier.testTag("settings_bio_checkbox")
+                    )
+                    Text(strings.biometricEnable, style = MaterialTheme.typography.bodyMedium)
+                }
+
+                Button(
+                    onClick = {
+                        scope.launch {
+                            val json = onExportBackup()
+                            runCatching {
+                                val dir = File(context.cacheDir, "backups").apply { mkdirs() }
+                                val file = File(dir, "sakina-backup-${SakinaRepository.todayIso()}.json")
+                                file.writeText(json)
+                                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                                val share = Intent(Intent.ACTION_SEND).apply {
+                                    type = "application/json"
+                                    putExtra(Intent.EXTRA_STREAM, uri)
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                context.startActivity(Intent.createChooser(share, strings.exportBackup))
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_export_backup_btn")
+                ) {
+                    Text(strings.exportBackup)
+                }
+
+                OutlinedButton(
+                    onClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_import_backup_btn")
+                ) {
+                    Text(strings.importBackup)
+                }
+
+                Button(
+                    onClick = { showWipeDialog = true },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    ),
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_wipe_all_btn")
+                ) {
+                    Text(strings.wipeAllData)
+                }
+            }
+        }
+
+        // Medical Disclaimer & Privacy Policy
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(strings.disclaimerBadge, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
+                Text(
+                    text = strings.medicalDisclaimer,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.testTag("settings_medical_disclaimer")
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(strings.privacyPolicyTitle, style = MaterialTheme.typography.titleMedium)
+                Text(strings.privacyPolicyBody, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+
+    if (showWipeDialog) {
+        AlertDialog(
+            onDismissRequest = { showWipeDialog = false },
+            title = { Text(strings.wipeConfirmTitle) },
+            text = { Text(strings.wipeConfirmBody) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showWipeDialog = false
+                        onWipeAll()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text(strings.confirmDelete)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showWipeDialog = false }) {
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun ReminderRow(
+    label: String,
+    enabled: Boolean,
+    time: String,
+    onToggle: (Boolean) -> Unit,
+    onPickTime: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.weight(1f)
+        ) {
+            Switch(checked = enabled, onCheckedChange = onToggle)
+            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+            Text(label, style = MaterialTheme.typography.bodyMedium)
+        }
+        OutlinedButton(onClick = onPickTime, modifier = Modifier.height(44.dp)) {
+            Text(time)
+        }
+    }
+}

@@ -1,0 +1,380 @@
+package com.example.ui.screens
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Assignment
+import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.HourglassBottom
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.SelfImprovement
+import androidx.compose.material.icons.rounded.Sos
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.example.data.BehavioralTask
+import com.example.data.GratitudeEntry
+import com.example.data.SakinaRepository
+import com.example.i18n.SakinaStrings
+import com.example.ui.viewmodel.SakinaDestination
+
+@Composable
+fun ToolsHubScreen(
+    strings: SakinaStrings,
+    onNavigate: (SakinaDestination) -> Unit
+) {
+    val tiles = listOf(
+        Triple(SakinaDestination.ASSESSMENTS, Icons.AutoMirrored.Rounded.Assignment, strings.assessmentsTitle),
+        Triple(SakinaDestination.BREATHING, Icons.Rounded.Air, strings.breathTitle),
+        Triple(SakinaDestination.CBT, Icons.Rounded.Psychology, strings.cbtTitle),
+        Triple(SakinaDestination.WORRY_TIME, Icons.Rounded.HourglassBottom, strings.worryTitle),
+        Triple(SakinaDestination.ACTIVATION, Icons.Rounded.SelfImprovement, strings.activationTitle),
+        Triple(SakinaDestination.GRATITUDE, Icons.Rounded.Favorite, strings.gratitudeTitle),
+        Triple(SakinaDestination.SOS, Icons.Rounded.Sos, strings.sosTitle),
+        Triple(SakinaDestination.EMERGENCY, Icons.Rounded.Call, strings.emergencyTitle),
+        Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle)
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        tiles.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                pair.forEach { (dest, icon, title) ->
+                    HubTile(
+                        title = title,
+                        icon = icon,
+                        modifier = Modifier.weight(1f).testTag("hub_tile_${dest.name}"),
+                        onClick = { onNavigate(dest) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HubTile(
+    title: String,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Card(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = modifier.clickable(onClick = onClick)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Icon(icon, contentDescription = title, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2)
+        }
+    }
+}
+
+@Composable
+fun ActivationScreen(
+    strings: SakinaStrings,
+    tasks: List<BehavioralTask>,
+    streak: Int,
+    onToggleTask: (BehavioralTask) -> Unit,
+    onAddCustomTask: (String) -> Unit,
+    onBack: () -> Unit
+) {
+    BackHandler { onBack() }
+
+    val today = remember { SakinaRepository.todayIso() }
+    var customInput by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(strings.activationTitle, style = MaterialTheme.typography.titleLarge)
+                    Surface(
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        shape = RoundedCornerShape(999.dp)
+                    ) {
+                        Text(
+                            text = "🔥 $streak ${strings.daysUnit}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
+                    }
+                }
+                Text(strings.activationSubtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                tasks.forEach { task ->
+                    val doneToday = task.lastCompletedDateIso == today
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (doneToday) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                        else MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onToggleTask(task) }
+                            .testTag("activation_task_${task.id}")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (doneToday) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                                contentDescription = task.title,
+                                tint = if (doneToday) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(task.title, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OutlinedTextField(
+                        value = customInput,
+                        onValueChange = { customInput = it },
+                        label = { Text(strings.addCustomTask) },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f).testTag("activation_custom_input")
+                    )
+                    FilledTonalButton(
+                        onClick = {
+                            if (customInput.isNotBlank()) {
+                                onAddCustomTask(customInput)
+                                customInput = ""
+                            }
+                        },
+                        modifier = Modifier.height(52.dp).testTag("activation_add_btn")
+                    ) {
+                        Text(strings.add)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SosScreen(
+    strings: SakinaStrings,
+    onOpenBreathing: () -> Unit,
+    onOpenEmergency: () -> Unit,
+    onBack: () -> Unit
+) {
+    BackHandler { onBack() }
+
+    val checkedSteps = remember { mutableStateListOf(false, false, false, false, false) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f))
+        ) {
+            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(strings.sosSafeHeadline, style = MaterialTheme.typography.headlineMedium)
+                Text(strings.sosSafeSub, style = MaterialTheme.typography.bodyLarge)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Button(
+                        onClick = onOpenBreathing,
+                        modifier = Modifier.weight(1f).height(48.dp).testTag("sos_fast_breath_btn")
+                    ) {
+                        Text(strings.sosFastBreath, maxLines = 1)
+                    }
+                    Button(
+                        onClick = onOpenEmergency,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        ),
+                        modifier = Modifier.weight(1f).height(48.dp).testTag("sos_emergency_btn")
+                    ) {
+                        Text(strings.emergencyTitle, maxLines = 1)
+                    }
+                }
+            }
+        }
+
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(strings.sosGroundingTitle, style = MaterialTheme.typography.titleLarge)
+                strings.sosGroundingSteps.forEachIndexed { idx, step ->
+                    val checked = checkedSteps.getOrElse(idx) { false }
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            if (idx < checkedSteps.size) checkedSteps[idx] = !checked
+                        }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = checked,
+                                onCheckedChange = { if (idx < checkedSteps.size) checkedSteps[idx] = it }
+                            )
+                            Text(step, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GratitudeScreen(
+    strings: SakinaStrings,
+    entries: List<GratitudeEntry>,
+    onSaveGratitude: (String, String, String) -> Unit,
+    onBack: () -> Unit
+) {
+    BackHandler { onBack() }
+
+    var item1 by remember { mutableStateOf("") }
+    var item2 by remember { mutableStateOf("") }
+    var item3 by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(strings.gratitudeTitle, style = MaterialTheme.typography.titleLarge)
+                Text(strings.gratitudeSubtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedTextField(
+                    value = item1, onValueChange = { item1 = it },
+                    label = { Text("1. ${strings.gratitudePlaceholder}") },
+                    modifier = Modifier.fillMaxWidth().testTag("gratitude_1")
+                )
+                OutlinedTextField(
+                    value = item2, onValueChange = { item2 = it },
+                    label = { Text("2. ${strings.gratitudePlaceholder}") },
+                    modifier = Modifier.fillMaxWidth().testTag("gratitude_2")
+                )
+                OutlinedTextField(
+                    value = item3, onValueChange = { item3 = it },
+                    label = { Text("3. ${strings.gratitudePlaceholder}") },
+                    modifier = Modifier.fillMaxWidth().testTag("gratitude_3")
+                )
+                Button(
+                    onClick = {
+                        if (listOf(item1, item2, item3).any { it.isNotBlank() }) {
+                            onSaveGratitude(item1, item2, item3)
+                            item1 = ""; item2 = ""; item3 = ""
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().height(50.dp).testTag("gratitude_save_btn")
+                ) {
+                    Text(strings.save)
+                }
+            }
+        }
+
+        if (entries.isNotEmpty()) {
+            Card(
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(strings.gratitudeHistory, style = MaterialTheme.typography.titleMedium)
+                    entries.take(7).forEach { entry ->
+                        Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                            Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+                                Text(entry.dateIso, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                                listOf(entry.item1, entry.item2, entry.item3)
+                                    .filter { it.isNotBlank() }
+                                    .forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

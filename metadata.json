@@ -1,0 +1,6 @@
+{
+  "name": "سكينة - Sakina",
+  "description": "تطبيق سكينة لدعم الصحة النفسية والنوم، متعدد اللغات مع دعم RTL وتخزين محلي خاص بالكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
