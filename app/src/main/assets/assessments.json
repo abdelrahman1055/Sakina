@@ -1,0 +1,643 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-12-16",
+  "locale": {
+    "default": "en",
+    "additional": [
+      "ar"
+    ]
+  },
+  "disclaimer": {
+    "en": "These four questionnaires are screening tools, not diagnoses. A score describes how someone has been feeling over a set period; it cannot confirm or rule out a mental health condition. High scores mean further assessment is worth seeking from a qualified professional. If someone is in crisis or thinking about harming themselves, they should contact local emergency services or a crisis line immediately. Nothing here is medical advice.",
+    "ar": "هذه الاستبيانات الأربعة أدوات فرز وليست تشخيصاً. تصف الدرجة حال الشخص في فترة محددة، ولا تستطيع تأكيد وجود حالة نفسية أو نفيها. والدرجة المرتفعة تعني أن من المفيد طلب تقييم من مختص مؤهل. وإذا كان الشخص في أزمة أو يفكر في إيذاء نفسه، فعليه الاتصال بخدمات الطوارئ أو بخط دعم نفسي في بلده فوراً. ولا يُعد أي مما ورد هنا مشورة طبية."
+  },
+  "screeners": [
+    {
+      "id": "pss10",
+      "name": {
+        "en": "Perceived Stress Scale, 10-item version (PSS-10)",
+        "ar": "مقياس التوتر النفسي المُدرَك، النسخة المكوّنة من عشرة بنود (PSS-10)"
+      },
+      "items_count": 10,
+      "construct": {
+        "en": "Degree to which life has been perceived as unpredictable, uncontrollable and overloading during the last month.",
+        "ar": "مدى إدراك الشخص لحياته على أنها غير متوقعة وغير قابلة للتحكم ومرهقة خلال الشهر الماضي."
+      },
+      "time_frame": {
+        "en": "The last month",
+        "ar": "الشهر الماضي"
+      },
+      "instruction": {
+        "en": "The questions in this scale ask you about your feelings and thoughts during the last month. In each case, please indicate with a check how often you felt or thought a certain way.",
+        "ar": "تدور الأسئلة في هذا المقياس حول أحاسيسك وأفكارك خلال الشهر الذي مضى. الرجاء الاجابة عن كل حالة ووضع إشارة كم من الوقت شعرت او فكرت بهذه الطريقة:",
+        "source": "English: Cohen laboratory (Carnegie Mellon University) PSS-10 page. Arabic: Chaaya et al. 2010, Additional file 1 (published Arabic PSS-10)."
+      },
+      "response_options": [
+        {
+          "value": 0,
+          "label_en": "never",
+          "label_ar": "بتاتاً"
+        },
+        {
+          "value": 1,
+          "label_en": "almost never",
+          "label_ar": "شبه بتاتاً"
+        },
+        {
+          "value": 2,
+          "label_en": "sometimes",
+          "label_ar": "أحياناً"
+        },
+        {
+          "value": 3,
+          "label_en": "fairly often",
+          "label_ar": "غالباً"
+        },
+        {
+          "value": 4,
+          "label_en": "very often",
+          "label_ar": "غالباً جداً"
+        }
+      ],
+      "items": [
+        {
+          "number": 1,
+          "en": "In the last month, how often have you been upset because of something that happened unexpectedly?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت بالاضطراب نتيجة حصول حادثة غير متوقعة؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 2,
+          "en": "In the last month, how often have you felt that you were unable to control the important things in your life?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت بعدم قدرتك على التحكم بالأمور المهمة في حياتك؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 3,
+          "en": "In the last month, how often have you felt nervous and “stressed”?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت بالتوتر و“الضغط النفسي”؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 4,
+          "en": "In the last month, how often have you felt confident about your ability to handle your personal problems?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت بالثقة حيال قدرتك على التعامل مع مشاكلك الشخصية؟",
+          "reverse_scored": true
+        },
+        {
+          "number": 5,
+          "en": "In the last month, how often have you felt that things were going your way?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت أن الأمور تجري حسب مشيئتك؟",
+          "reverse_scored": true
+        },
+        {
+          "number": 6,
+          "en": "In the last month, how often have you found that you could not cope with all the things that you had to do?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت بعدم قدرتك على التكيف مع جميع الأمور التي عليك فعلها؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 7,
+          "en": "In the last month, how often have you been able to control irritations in your life?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت انك قادر على التحكم بمصادر الازعاج في حياتك؟",
+          "reverse_scored": true
+        },
+        {
+          "number": 8,
+          "en": "In the last month, how often have you felt that you were on top of things?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت انك تتحكم بجميع الأمور؟",
+          "reverse_scored": true
+        },
+        {
+          "number": 9,
+          "en": "In the last month, how often have you been angered because of things that happened that were outside of your control?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت بالغضب بسبب أمور خارجة عن سيطرتك؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 10,
+          "en": "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?",
+          "ar": "خلال الشهر الذي مضى، كم من الوقت شعرت ان المصاعب تتراكم لدرجة لا يمكنك التحكم بها؟",
+          "reverse_scored": false
+        }
+      ],
+      "scoring": {
+        "type": "sum",
+        "reverse_scored_items": [
+          4,
+          5,
+          7,
+          8
+        ],
+        "reverse_rule_en": "Reverse the four positively stated items (4, 5, 7, 8) so that 0=4, 1=3, 2=2, 3=1, 4=0, then sum all 10 items.",
+        "reverse_rule_ar": "تُعكس درجات البنود الأربعة الإيجابية (4 و5 و7 و8) بحيث تصبح 0=4 و1=3 و2=2 و3=1 و4=0، ثم تُجمع درجات البنود العشرة.",
+        "score_range": [
+          0,
+          40
+        ],
+        "published_cutoff": null,
+        "published_bands": [],
+        "author_statement_en": "The PSS is not a diagnostic instrument; the scale author published no score cut-offs. Scores are interpreted by comparison with normative samples.",
+        "author_statement_ar": "مقياس التوتر النفسي ليس أداة تشخيصية، ولم ينشر واضع المقياس أي حدود قطعية للدرجات. تُفسَّر الدرجة بمقارنتها بعينات مرجعية.",
+        "third_party_bands": [
+          {
+            "min": 0,
+            "max": 13,
+            "label_en": "low stress",
+            "label_ar": "ضغط منخفض"
+          },
+          {
+            "min": 14,
+            "max": 26,
+            "label_en": "moderate stress",
+            "label_ar": "ضغط متوسط"
+          },
+          {
+            "min": 27,
+            "max": 40,
+            "label_en": "high perceived stress",
+            "label_ar": "ضغط مُدرَك مرتفع"
+          }
+        ],
+        "third_party_bands_note_en": "Widely circulated in clinic handouts, but NOT published or endorsed by the scale author. Use only as a non-clinical descriptive label, and label it in the UI as unofficial.",
+        "third_party_bands_note_ar": "هذه الفئات شائعة في منشورات العيادات، لكنها ليست منشورة عن واضع المقياس ولا معتمدة منه. تُستخدم كوصف غير إكلينيكي فقط، ويجب توضيح أنها غير رسمية في التطبيق.",
+        "third_party_bands_source": "https://www.das.nh.gov/wellness/Docs/Percieved%20Stress%20Scale.pdf"
+      },
+      "arabic_translation": {
+        "status": "published",
+        "citation": "Chaaya M, Osman H, Naassan G, Mahfoud Z. Validation of the Arabic version of the Cohen Perceived Stress Scale (PSS-10) among pregnant and postpartum women. BMC Psychiatry. 2010;10:111.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3016315/",
+        "note_en": "Item, instruction and option wording taken verbatim from Additional file 1 of the validation study (classical Arabic chosen by the authors for cross-country use; alpha 0.74, test-retest rho 0.74).",
+        "note_ar": "نُقلت صياغة البنود والتعليمات والخيارات حرفياً من الملف الإضافي الأول لدراسة التحقق (اختار المؤلفون الفصحى لتصلح لكل الدول العربية؛ ألفا كرونباخ 0.74، وثبات الإعادة 0.74)."
+      },
+      "citation": "Cohen S, Kamarck T, Mermelstein R. A global measure of perceived stress. J Health Soc Behav. 1983;24(4):385-396. 10-item version: Cohen S, Williamson G. Perceived stress in a probability sample of the United States. In: Spacapan S, Oskamp S, eds. The Social Psychology of Health. Sage; 1988.",
+      "sources": [
+        {
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/html/pss.html",
+          "what": "Official Cohen laboratory page: PSS-10 item text and response options"
+        },
+        {
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/html/pssscoring.html",
+          "what": "Official scoring page: items 4, 5, 7, 8 reverse-scored, then sum"
+        },
+        {
+          "url": "https://www.cmu.edu/common-cold-project/measures-by-study/psychological-and-social-constructs/stress-measures/perceived-stress.html",
+          "what": "Confirms reverse items 4, 5, 7, 8 and the 0-4 anchors"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3016315/",
+          "what": "Validated Arabic PSS-10 (Chaaya et al. 2010) with Additional file 1"
+        }
+      ]
+    },
+    {
+      "id": "who5",
+      "name": {
+        "en": "World Health Organization-Five Well-Being Index (WHO-5)",
+        "ar": "مؤشر منظمة الصحة العالمية للرفاه المكوّن من خمسة بنود (WHO-5)"
+      },
+      "items_count": 5,
+      "construct": {
+        "en": "Current subjective mental well-being (positive mood, vitality, interest), over the past two weeks.",
+        "ar": "الرفاه النفسي الذاتي الحالي (المزاج الإيجابي والحيوية والاهتمام) خلال الأسبوعين الماضيين."
+      },
+      "time_frame": {
+        "en": "Over the last two weeks",
+        "ar": "خلال الأسبوعين الماضيين"
+      },
+      "instruction": {
+        "en": "Please indicate for each of the five statements which is closest to how you have been feeling over the last two weeks. Notice that higher numbers mean better well-being.",
+        "ar": "ضع من فضلك عند كل من الاسئلة الخمسة التالية علامة ضرب في المربع ( خانة ) التي هي أقرب من كيفما شعرت في الأسبوعين الماضيين. لاحظ بأن درجة أعلى هي للأفضل حالة.",
+        "example_en": "Example. If you have felt cheerful and in good spirits more than half of the time during the last two weeks, select number three.",
+        "example_ar": "مثال: إذا كنت شعرت بأنك كنت سعيدا و بمزاج جيد في أكثر بقليل من نصف الوقت من فترة الأسبوعين الماضيين، فضع علامة ضرب في المربع ذو رقم 3 الموجود في الركن العلوي اليمنى.",
+        "source": "WHO 2024 English edition and the WHO-published Arabic translation (Arabic page of the same WHO file)."
+      },
+      "response_options": [
+        {
+          "value": 5,
+          "label_en": "All of the time",
+          "label_ar": "دائما"
+        },
+        {
+          "value": 4,
+          "label_en": "Most of the time",
+          "label_ar": "أكثر الأحيان"
+        },
+        {
+          "value": 3,
+          "label_en": "More than half of the time",
+          "label_ar": "أكثر بقليل من نصف الوقت"
+        },
+        {
+          "value": 2,
+          "label_en": "Less than half of the time",
+          "label_ar": "أقل بقليل من نصف الوقت"
+        },
+        {
+          "value": 1,
+          "label_en": "Some of the time",
+          "label_ar": "قليل من الوقت (نادرا)"
+        },
+        {
+          "value": 0,
+          "label_en": "At no time",
+          "label_ar": "بتاتا"
+        }
+      ],
+      "items": [
+        {
+          "number": 1,
+          "en": "I have felt cheerful and in good spirits",
+          "ar": "كنت سعيدا و بمزاج جيد",
+          "reverse_scored": false
+        },
+        {
+          "number": 2,
+          "en": "I have felt calm and relaxed",
+          "ar": "كنت اشعر بالهدوء و الاسترخاء",
+          "reverse_scored": false
+        },
+        {
+          "number": 3,
+          "en": "I have felt active and vigorous",
+          "ar": "كنت اشعر بالحيوية و النشاط",
+          "reverse_scored": false
+        },
+        {
+          "number": 4,
+          "en": "I woke up feeling fresh and rested",
+          "ar": "كنت استيقظ نشطا و مرتاحا",
+          "reverse_scored": false
+        },
+        {
+          "number": 5,
+          "en": "My daily life has been filled with things that interest me",
+          "ar": "كانت ايامي مليئا باشياء محببة لنفسي",
+          "reverse_scored": false
+        }
+      ],
+      "items_note": "The Arabic sheet prints dot leaders before each item (\"1 .. كنت سعيدا...\"); they are typographic and were removed. Wording is otherwise untouched, including the original spelling.",
+      "scoring": {
+        "type": "sum_then_multiply",
+        "formula_en": "Sum the five answers to get a raw score (0-25), then multiply the raw score by 4 to get a percentage score (0-100). Higher is better.",
+        "formula_ar": "تُجمع الأجوبة الخمسة للحصول على درجة خام بين 0 و25، ثم تُضرب الدرجة الخام في 4 للحصول على درجة مئوية بين 0 و100. الدرجة الأعلى تعني حالاً أفضل.",
+        "raw_score_range": [
+          0,
+          25
+        ],
+        "percentage_score_range": [
+          0,
+          100
+        ],
+        "published_cutoff": {
+          "value_percentage": 50,
+          "direction": "below",
+          "value_raw": 13,
+          "meaning_en": "A percentage score below 50 (or a raw score below 13) has been suggested as a cut-off for poor mental well-being and as an indication for further assessment for a possible mental health condition (e.g., depressive disorder).",
+          "meaning_ar": "اقتُرحت الدرجة المئوية الأقل من 50 (أو الدرجة الخام الأقل من 13) كحد فاصل يدل على رفاه نفسي متدنٍ وعلى الحاجة إلى تقييم أوسع لاحتمال وجود حالة نفسية (مثل الاكتئاب)."
+        },
+        "published_bands": [
+          {
+            "min": 0,
+            "max": 49,
+            "label_en": "Below the suggested cut-off: poor well-being, further assessment indicated",
+            "label_ar": "أقل من الحد الفاصل المقترح: رفاه متدنٍ ويُستحسن تقييم أوسع"
+          },
+          {
+            "min": 50,
+            "max": 100,
+            "label_en": "At or above the suggested cut-off: no indication of poor well-being",
+            "label_ar": "عند الحد الفاصل المقترح أو أعلى: لا مؤشر على رفاه متدنٍ"
+          }
+        ],
+        "bands_note_en": "Bands are derived from the single published cut-off. WHO also notes the older 1998 sheet's rule: assess further if any item is answered 0 or 1. WHO publishes no other severity bands.",
+        "bands_note_ar": "الفئتان مشتقتان من الحد الفاصل المنشور الوحيد. وتذكر النسخة الأصلية (1998) قاعدة إضافية: يُجرى تقييم أوسع إذا كانت الإجابة عن أي بند 0 أو 1. ولا تنشر منظمة الصحة العالمية أي فئات شدة أخرى.",
+        "arithmetic_note": "Checked: 25 x 4 = 100. The two published forms are not exactly equivalent: raw 12 = 48% and raw 13 = 52%, so 'raw below 13' means 0-48% while 'percentage below 50' also includes nothing between 48% and 50% (no raw score maps there). At raw 13 (52%) the percentage test and the raw test agree that the score is not below the cut-off.",
+        "score_range": [
+          0,
+          100
+        ],
+        "primary_score": "percentage",
+        "reverse_scored_items": []
+      },
+      "arabic_translation": {
+        "status": "published",
+        "citation": "Arabic translation of the WHO-5, Psychiatric Research Unit, WHO Collaborating Centre in Mental Health, Frederiksborg General Hospital, Hillerod (1999 version), republished by WHO in 2024.",
+        "url": "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original.pdf",
+        "note_en": "This is the Arabic version WHO itself distributes (the 'Arabic' link on the WHO-5 publication page points to the file whose Arabic page this text comes from). WHO states the translation predates its 2024 copyright and that the English edition is the binding version. The Arabic WHO-5 has been validated in Arabic-speaking samples (Sibai et al. 2009 in Lebanese older adults; cross-country validation in six Arab countries, 2025).",
+        "note_ar": "هذه هي النسخة العربية التي توزعها منظمة الصحة العالمية نفسها (رابط \"Arabic\" في صفحة المنشور يشير إلى الملف الذي أُخذ منه هذا النص). وتذكر المنظمة أن الترجمة سبقت نقل حقوق النشر إليها عام 2024 وأن النسخة الإنجليزية هي المرجع الملزم. وقد جرى التحقق من خصائص النسخة العربية في عينات عربية (سيباعي وآخرون 2009 لدى مسنين لبنانيين، ودراسة عبر ست دول عربية 2025)."
+      },
+      "citation": "World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. WHO/UCN/MSD/MHE/2024.1. Licence CC BY-NC-SA 3.0 IGO.",
+      "sources": [
+        {
+          "url": "https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+          "what": "WHO publication page (2024), lists the language versions including Arabic"
+        },
+        {
+          "url": "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original.pdf",
+          "what": "WHO file: English original plus the Arabic translation page used here"
+        },
+        {
+          "url": "https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf",
+          "what": "WHO 2024 English edition: instruction, scoring, cut-off comment"
+        },
+        {
+          "url": "https://karger.com/pps/article/84/3/167/282903/The-WHO-5-Well-Being-Index-A-Systematic-Review-of",
+          "what": "Topp et al. 2015 systematic review, source of the <50 cut-off"
+        }
+      ]
+    },
+    {
+      "id": "cbi_personal",
+      "name": {
+        "en": "Copenhagen Burnout Inventory - Personal Burnout subscale (CBI-PB, 6 items)",
+        "ar": "مقياس كوبنهاغن للاحتراق الوظيفي - مقياس الاحتراق الشخصي (ستة بنود)"
+      },
+      "items_count": 6,
+      "construct": {
+        "en": "Personal burnout: a state of prolonged physical and psychological exhaustion, whatever its cause.",
+        "ar": "الاحتراق الشخصي: حالة من الإرهاق الجسدي والنفسي المطوّل، أياً كان سببه."
+      },
+      "time_frame": {
+        "en": "No fixed recall period; the published item stem is 'How often...' (present state)",
+        "ar": "لا توجد فترة استرجاع محددة؛ صيغة البنود المنشورة \"ما مدى تكرار...\" (الحالة الراهنة)"
+      },
+      "instruction": {
+        "en": "The following questions ask about your degree of fatigue and exhaustion. Please indicate how often or to what degree each statement applies to you.",
+        "ar": "تسأل الأسئلة التالية عن مدى تعبك وإرهاقك. يُرجى بيان مدى تكرار أو مدى انطباق كل عبارة عليك.",
+        "source": "PROVISIONAL: NFA's own scale sheet (cbi-scales.pdf) publishes the items, response categories and scoring but no separate instruction line. This sentence is the wording carried by the CBI questionnaire as reproduced by OpenScales (https://openscales.net/scale.php?code=CBI) and is not verified against NFA or the 2005 paper. The Arabic is ours.",
+        "verified": false
+      },
+      "response_options": [
+        {
+          "value": 100,
+          "label_en": "Always",
+          "label_ar": "دائماً"
+        },
+        {
+          "value": 75,
+          "label_en": "Often",
+          "label_ar": "غالباً"
+        },
+        {
+          "value": 50,
+          "label_en": "Sometimes",
+          "label_ar": "أحياناً"
+        },
+        {
+          "value": 25,
+          "label_en": "Seldom",
+          "label_ar": "نادراً"
+        },
+        {
+          "value": 0,
+          "label_en": "Never/almost never",
+          "label_ar": "أبداً/تقريباً أبداً"
+        }
+      ],
+      "items": [
+        {
+          "number": 1,
+          "en": "How often do you feel tired?",
+          "ar": "ما مدى تكرار شعورك بالتعب؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 2,
+          "en": "How often are you physically exhausted?",
+          "ar": "ما مدى تكرار شعورك بالإرهاق الجسدي؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 3,
+          "en": "How often are you emotionally exhausted?",
+          "ar": "ما مدى تكرار شعورك بالإرهاق العاطفي؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 4,
+          "en": "How often do you think: “I can’t take it anymore”?",
+          "ar": "ما مدى تكرار تفكيرك في أنه “لم أعد أتحمل”؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 5,
+          "en": "How often do you feel worn out?",
+          "ar": "ما مدى تكرار شعورك بالإنهاك؟",
+          "reverse_scored": false
+        },
+        {
+          "number": 6,
+          "en": "How often do you feel weak and susceptible to illness?",
+          "ar": "ما مدى تكرار شعورك بالضعف وسهولة الإصابة بالمرض؟",
+          "reverse_scored": false
+        }
+      ],
+      "scoring": {
+        "type": "mean_of_item_scores",
+        "formula_en": "Score each answer 100 (Always), 75 (Often), 50 (Sometimes), 25 (Seldom), 0 (Never/almost never). The scale score is the average of the scores on the items, giving a 0-100 score. There is no total score across the three CBI scales.",
+        "formula_ar": "تُعطى كل إجابة درجة: دائماً 100، غالباً 75، أحياناً 50، نادراً 25، أبداً/تقريباً أبداً 0. ودرجة المقياس هي متوسط درجات البنود، فتقع بين 0 و100. ولا توجد درجة كلية تجمع مقاييس الاحتراق الثلاثة.",
+        "score_range": [
+          0,
+          100
+        ],
+        "reverse_scored_items": [],
+        "missing_data_rule_en": "If fewer than three of the six questions are answered, the respondent is classified as a non-responder on this scale.",
+        "missing_data_rule_ar": "إذا أُجيب عن أقل من ثلاثة أسئلة من الستة، يُصنَّف المستجيب غير مستجيب على هذا المقياس.",
+        "published_cutoff": {
+          "value": 50,
+          "direction": "at_or_above",
+          "meaning_en": "NFA's published normative report defines a high degree of burnout as 50 points or more on a scale.",
+          "meaning_ar": "يُعرِّف التقرير المعياري المنشور عن المركز الوطني الدنماركي (NFA) درجة الاحتراق المرتفعة بأنها 50 نقطة أو أكثر على المقياس."
+        },
+        "published_bands": [
+          {
+            "min": 0,
+            "max": 49,
+            "label_en": "Below 50: not in the published 'high degree of burnout' group",
+            "label_ar": "أقل من 50: خارج فئة \"درجة الاحتراق المرتفعة\" المنشورة"
+          },
+          {
+            "min": 50,
+            "max": 100,
+            "label_en": "50 or more: high degree of burnout as defined in the published normative report",
+            "label_ar": "50 أو أكثر: درجة احتراق مرتفعة وفق التعريف الوارد في التقرير المعياري المنشور"
+          }
+        ],
+        "bands_note_en": "Only the 50-point line is published. Finer bands (moderate/high/severe) that circulate online are conventions added by later authors, not NFA or Kristensen et al. Burnout is not a DSM diagnosis; ICD-11 classifies it as an occupational phenomenon, not a medical condition.",
+        "bands_note_ar": "الحد المنشور هو 50 نقطة فقط. أما الفئات الأكثر تفصيلاً (متوسط/مرتفع/شديد) المتداولة على الإنترنت فهي اصطلاحات أضافها مؤلفون لاحقون وليست من NFA أو كريستنسن وزملائه. والاحتراق ليس تشخيصاً في الدليل التشخيصي DSM، ويصنفه التصنيف الدولي ICD-11 ظاهرة مهنية لا حالة طبية.",
+        "arithmetic_note": "Checked: 6 items x 25 = 150, and every item scores a multiple of 25, so the mean is always a multiple of 25 in 0-100 (0, 25, 50, 75, 100 for uniform answers). Range 0-100 matches the published '0 to 100'."
+      },
+      "arabic_translation": {
+        "status": "ours",
+        "citation": null,
+        "url": null,
+        "note_en": "No openly available published Arabic wording of the CBI personal burnout items was found. A validated Arabic CBI exists (Youssef et al., J Pharm Policy Pract 2022, Lebanon; Al-Zu'bi 2025, Jordanian midwives) but neither publishes the Arabic item text in an accessible form, so the Arabic here is our own translation and must be marked as such. It should be reviewed by an Arabic-speaking clinician before release.",
+        "note_ar": "لم يُعثر على صياغة عربية منشورة ومتاحة للبنود الستة. توجد نسخة عربية خضعت للتحقق (يوسف وآخرون 2022 في لبنان؛ الزعبي 2025 لدى قابلات أردنيات) لكنها لا تنشر نص البنود العربية بصورة متاحة، لذا فإن الترجمة هنا من إعدادنا ويجب وسمها بذلك، ويُستحسن مراجعتها من مختص نفسي ناطق بالعربية قبل النشر."
+      },
+      "citation": "Kristensen TS, Borritz M, Villadsen E, Christensen KB. The Copenhagen Burnout Inventory: a new tool for the assessment of burnout. Work & Stress. 2005;19(3):192-207. doi:10.1080/02678370500297720",
+      "license_note": "NFA states the CBI may be used freely for non-commercial and commercial purposes provided this source is cited: Borritz M et al. Burnout among employees in human service work: design and baseline findings of the PUMA study. Scand J Public Health. 2006;34:49-58.",
+      "sources": [
+        {
+          "url": "https://www.nfa.dk/media/a4wheblj/cbi-scales.pdf",
+          "what": "NFA English scale sheet: items, response categories, 100/75/50/25/0 scoring, average, non-responder rule"
+        },
+        {
+          "url": "https://nfa.dk/media/hl5nbers/cbi-first-edition.pdf",
+          "what": "NFA normative report (Borritz & Kristensen 2004): 'high degree of burnout, defined as 50 points or more'"
+        },
+        {
+          "url": "https://www.nfa.dk/vaerktoejer/spoergeskemaer/spoergeskema-til-maaling-af-udbraendthed-cbi/copenhagen-burnout-inventory-cbi",
+          "what": "NFA's CBI page: free use with citation"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1186/s40545-022-00419-x",
+          "what": "Arabic CBI validation (Youssef et al. 2022) - validation exists, Arabic item text not published"
+        }
+      ]
+    },
+    {
+      "id": "minispin",
+      "name": {
+        "en": "Mini-Social Phobia Inventory (Mini-SPIN)",
+        "ar": "مقياس الرهاب الاجتماعي المختصر (Mini-SPIN)"
+      },
+      "items_count": 3,
+      "construct": {
+        "en": "Brief screen for generalised social anxiety disorder (fear of embarrassment, avoidance of attention, fear of humiliation).",
+        "ar": "أداة فرز مختصرة للرهاب الاجتماعي المعمّم (الخوف من الإحراج، وتجنب لفت الانتباه، والخوف من الظهور بمظهر محرج)."
+      },
+      "time_frame": {
+        "en": "The past week",
+        "ar": "الأسبوع الماضي"
+      },
+      "instruction": {
+        "en": "How much have the following problems bothered you during the past week?",
+        "ar": "ما مدى انزعاجك من المشكلات التالية خلال الأسبوع الماضي؟",
+        "source": "PROVISIONAL: the primary paper (Depression and Anxiety 2001) is paywalled and its exact instruction line could not be read. This wording is the SPIN's own stem, given in a peer-reviewed paper as the Mini-SPIN instruction (Finnish School Health Promotion Study, BMC Psychiatry 2020), and matches the 'past week' frame used in published copies. Other published copies word it differently (e.g. 'For each question, please circle the number which best describes how you have been feeling the past week'; 'in the agreed time period'). The Arabic is ours.",
+        "verified": false
+      },
+      "response_options": [
+        {
+          "value": 0,
+          "label_en": "Not at all",
+          "label_ar": "بتاتاً"
+        },
+        {
+          "value": 1,
+          "label_en": "A little bit",
+          "label_ar": "قليلاً"
+        },
+        {
+          "value": 2,
+          "label_en": "Somewhat",
+          "label_ar": "إلى حد ما"
+        },
+        {
+          "value": 3,
+          "label_en": "Very much",
+          "label_ar": "كثيراً"
+        },
+        {
+          "value": 4,
+          "label_en": "Extremely",
+          "label_ar": "إلى حد بعيد"
+        }
+      ],
+      "items": [
+        {
+          "number": 1,
+          "en": "Fear of embarrassment causes me to avoid doing things or speaking to people.",
+          "ar": "الخوف من الإحراج يجعلني أتجنب القيام بأمور أو التحدث إلى الناس.",
+          "reverse_scored": false
+        },
+        {
+          "number": 2,
+          "en": "I avoid activities in which I am the center of attention.",
+          "ar": "أتجنب الأنشطة التي أكون فيها محط أنظار الآخرين.",
+          "reverse_scored": false
+        },
+        {
+          "number": 3,
+          "en": "Being embarrassed or looking stupid are among my worst fears.",
+          "ar": "التعرض للإحراج أو الظهور بمظهر الأحمق من أكبر مخاوفي.",
+          "reverse_scored": false
+        }
+      ],
+      "scoring": {
+        "type": "sum",
+        "formula_en": "Sum the three item ratings (each 0-4). Total range 0-12.",
+        "formula_ar": "تُجمع درجات البنود الثلاثة (كل بند من 0 إلى 4). مجموع الدرجات من 0 إلى 12.",
+        "score_range": [
+          0,
+          12
+        ],
+        "reverse_scored_items": [],
+        "published_cutoff": {
+          "value": 6,
+          "direction": "at_or_above",
+          "meaning_en": "A total of 6 or more is a positive screen for generalised social anxiety disorder (sensitivity 88.7%, specificity 90.0%, PPV 52.5%, NPV 98.5% in the original managed-care validation).",
+          "meaning_ar": "المجموع 6 أو أكثر يعني نتيجة فرز إيجابية للرهاب الاجتماعي المعمّم (الحساسية 88.7% والنوعية 90.0% والقيمة التنبؤية الإيجابية 52.5% والسلبية 98.5% في دراسة التحقق الأصلية)."
+        },
+        "published_bands": [
+          {
+            "min": 0,
+            "max": 5,
+            "label_en": "Below the cut-off: negative screen",
+            "label_ar": "أقل من الحد الفاصل: فرز سلبي"
+          },
+          {
+            "min": 6,
+            "max": 12,
+            "label_en": "6 or more: positive screen, further assessment recommended",
+            "label_ar": "6 أو أكثر: فرز إيجابي، ويُستحسن تقييم أوسع"
+          }
+        ],
+        "bands_note_en": "The paper reports sensitivity and specificity for cut-offs 4-7; 6 is the published cut-off. A positive screen is not a diagnosis: about half of positive screens did not have the disorder on interview.",
+        "bands_note_ar": "تذكر الورقة الحساسية والنوعية لحدود 4 إلى 7، والحد المنشور هو 6. والنتيجة الإيجابية ليست تشخيصاً: نحو نصف من جاءت نتيجتهم إيجابية لم يكن لديهم الاضطراب في المقابلة التشخيصية.",
+        "arithmetic_note": "Checked: 3 items x 4 = 12 maximum; cut-off 6 of 12 is exactly half the scale."
+      },
+      "arabic_translation": {
+        "status": "ours",
+        "citation": null,
+        "url": null,
+        "note_en": "No published Arabic Mini-SPIN validation was found. An Arabic validation of the full 17-item SPIN exists (Ragheb et al., Current Psychiatry 2007, Egypt; cut-off 23), but its Arabic item text is not openly available, so the Arabic here is our own translation and must be marked as such. It should be reviewed by an Arabic-speaking clinician before release.",
+        "note_ar": "لم يُعثر على تحقق منشور للنسخة العربية من Mini-SPIN. توجد نسخة عربية محقَّقة من مقياس SPIN الكامل (17 بنداً) عند راغب وآخرين (2007، مصر؛ الحد الفاصل 23)، لكن نص بنودها العربية غير متاح علناً، لذا فإن الترجمة هنا من إعدادنا ويجب وسمها بذلك، ويُستحسن مراجعتها من مختص نفسي ناطق بالعربية قبل النشر."
+      },
+      "citation": "Connor KM, Kobak KA, Churchill LE, Katzelnick D, Davidson JRT. Mini-SPIN: a brief screening assessment for generalized social anxiety disorder. Depress Anxiety. 2001;14(2):137-140. doi:10.1002/da.1055",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11668666/",
+          "what": "Primary publication record: cut-off 6, sensitivity 88.7%, specificity 90.0%"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2781035/",
+          "what": "Independent psychometric study: item text and 0-4 anchors (not at all to extremely), cut-off 6"
+        },
+        {
+          "url": "https://www.aafp.org/afp/2008/0815/p501.pdf",
+          "what": "AAFP point-of-care table adapted with permission from Connor et al.: items, 0-4 anchors, 'total score of 6 or more is a positive screen'"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7788692/",
+          "what": "Peer-reviewed paper giving the Mini-SPIN instruction as 'How much have the following problems bothered you during the past week?'"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "checked": [
+      "PSS-10: 10 items, 0-4 anchors, items 4, 5, 7 and 8 reverse-scored, sum, range 0-40 - confirmed against the Cohen laboratory pages.",
+      "WHO-5: 5 items, 0-5 anchors, raw sum x 4, cut-off below 50% / raw below 13 - confirmed against the WHO 2024 edition; 25 x 4 = 100 checked.",
+      "CBI personal burnout: 6 items, five frequency categories scored 100/75/50/25/0, mean of items, 0-100, non-responder below 3 answers, 'high degree of burnout' = 50 or more - confirmed against NFA's scale sheet and normative report.",
+      "Mini-SPIN: 3 items, 0-4 anchors, sum, range 0-12, cut-off 6 - confirmed against the primary abstract, an independent psychometric paper and the AAFP table.",
+      "Every band set checked for contiguity and for staying inside the published score range."
+    ],
+    "not_verified": [
+      "PSS-10: no cut-off exists; the 0-13/14-26/27-40 bands are a widely copied third-party convention, flagged as such in the file.",
+      "CBI: the exact published instruction line could not be read from NFA or the 2005 paper; the line in the file is provisional and flagged.",
+      "Mini-SPIN: the exact instruction line in Connor et al. 2001 could not be read (paywall); published copies differ, and the line in the file is provisional and flagged.",
+      "Arabic CBI and Arabic Mini-SPIN wording is our own translation, marked translation status 'ours'; validated Arabic versions exist for both scales but their published Arabic item text was not obtainable."
+    ]
+  }
+}
