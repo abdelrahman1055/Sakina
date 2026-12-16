@@ -11,26 +11,32 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -43,6 +49,8 @@ import com.example.audio.SoundGroup
 import com.example.audio.SoundTrackSpec
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun SoundsScreen(
@@ -52,16 +60,27 @@ fun SoundsScreen(
     onOpenSleepMode: () -> Unit
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
-        onResult = { /* audio continues regardless; notification shown if granted */ }
+        onResult = { /* audio keeps working either way */ }
     )
 
     fun toggleWithPermission(trackId: String) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !audioState.isPlaying) {
-            notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            runCatching { notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
         }
         SakinaAudioController.toggleTrack(context, trackId)
+    }
+
+    fun playTestTone() {
+        SakinaAudioController.toggleTrack(context, "freq_432", 0.6f)
+        scope.launch {
+            delay(4000)
+            if (SakinaAudioController.state.value.activeTracks.containsKey("freq_432")) {
+                SakinaAudioController.toggleTrack(context, "freq_432")
+            }
+        }
     }
 
     Column(
@@ -71,7 +90,7 @@ fun SoundsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Header & Disclaimer
+        // Header, disclaimer, quick actions
         Card(
             shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -93,7 +112,7 @@ fun SoundsScreen(
                         modifier = Modifier.weight(1f).height(48.dp).testTag("sounds_sleep_mode_btn")
                     ) {
                         Icon(Icons.Rounded.Bedtime, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(strings.sleepMode, maxLines = 1)
                     }
                     Button(
@@ -106,8 +125,84 @@ fun SoundsScreen(
                         modifier = Modifier.height(48.dp).testTag("sounds_stop_all_btn")
                     ) {
                         Icon(Icons.Rounded.Stop, contentDescription = strings.stopAll)
-                        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(strings.stopAll)
+                    }
+                }
+
+                // Test button + live engine status, so a silent device is diagnosable
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    FilledTonalButton(
+                        onClick = { playTestTone() },
+                        modifier = Modifier.height(44.dp).testTag("sounds_test_btn")
+                    ) {
+                        Icon(Icons.Rounded.VolumeUp, contentDescription = null)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(strings.audioTest, maxLines = 1)
+                    }
+                    Text(
+                        text = if (audioState.isPlaying && audioState.engineSampleRate > 0) {
+                            "${audioState.engineSampleRate / 1000} kHz"
+                        } else {
+                            "—"
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("sounds_engine_status")
+                    )
+                }
+
+                Text(
+                    text = strings.audioBackgroundHint,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        // Engine error banner: no more silent failures
+        val lastError = audioState.lastError
+        if (lastError != null) {
+            Surface(
+                color = MaterialTheme.colorScheme.errorContainer,
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.fillMaxWidth().testTag("sounds_error_banner")
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.WarningAmber,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onErrorContainer
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = strings.audioErrorTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                        Text(
+                            text = lastError,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                    }
+                    IconButton(
+                        onClick = { SakinaAudioController.clearError() },
+                        modifier = Modifier.testTag("sounds_error_dismiss")
+                    ) {
+                        Icon(
+                            Icons.Rounded.Close,
+                            contentDescription = strings.close,
+                            tint = MaterialTheme.colorScheme.onErrorContainer
+                        )
                     }
                 }
             }
@@ -133,7 +228,7 @@ fun SoundsScreen(
             onVolumeChange = SakinaAudioController::setTrackVolume
         )
 
-        // Headphone note for Binaural Beats
+        // Headphone note for binaural beats
         Surface(
             color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
             shape = RoundedCornerShape(16.dp),
@@ -204,7 +299,7 @@ private fun SoundGroupCard(
                                     imageVector = if (isActive) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                                     contentDescription = if (isActive) strings.pause else strings.play
                                 )
-                                Spacer(modifier = Modifier.padding(horizontal = 3.dp))
+                                Spacer(modifier = Modifier.width(4.dp))
                                 Text(if (isActive) strings.pause else strings.play)
                             }
                         }

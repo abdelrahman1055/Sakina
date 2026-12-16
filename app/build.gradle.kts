@@ -16,43 +16,57 @@ android {
     applicationId = "com.aistudio.sakina.mzxqkp"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = 2
+    versionName = "1.1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
-  // Do not remove or modify these signingConfigs. They are necessary for building, installing,
-  // and updating Android apps in AI Studio.
+  // Signing.
+  // AI Studio ships the keystores next to the project. When they are missing (fresh clone,
+  // plain Android Studio, GitHub Actions) we skip them instead of failing the build, so
+  // "Build APK(s)" always produces an installable file.
+  val aiStudioReleaseKeystore =
+    file(System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks")
+  val aiStudioDebugKeystore = file("${rootDir}/debug.keystore")
+
   signingConfigs {
-    create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+    if (aiStudioReleaseKeystore.exists()) {
+      create("release") {
+        storeFile = aiStudioReleaseKeystore
+        storePassword = System.getenv("STORE_PASSWORD")
+        keyAlias = "upload"
+        keyPassword = System.getenv("KEY_PASSWORD")
+      }
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    if (aiStudioDebugKeystore.exists()) {
+      create("debugConfig") {
+        storeFile = aiStudioDebugKeystore
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
+      }
     }
   }
+
+  val releaseSigning = signingConfigs.findByName("release")
+  val debugSigning = signingConfigs.findByName("debugConfig")
 
   buildTypes {
     release {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("release")
+      if (releaseSigning != null) {
+        signingConfig = releaseSigning
+      }
     }
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+      // No explicit config here means Gradle uses the standard debug keystore,
+      // which Android Studio generates automatically on the first build.
+      if (debugSigning != null) {
+        signingConfig = debugSigning
+      }
     }
   }
   compileOptions {

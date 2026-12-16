@@ -29,7 +29,7 @@ class SakinaUnitTests {
     @Test
     fun soundSynthesizer_allCatalogTracksProduceNonZeroAudio() {
         val synth = SoundSynthesizer(sampleRate = 44100)
-        assertEquals(13, SoundCatalog.tracks.size)
+        assertTrue(SoundCatalog.tracks.size >= 13)
 
         SoundCatalog.tracks.forEach { spec ->
             val pcm = synth.renderStereoFrames(

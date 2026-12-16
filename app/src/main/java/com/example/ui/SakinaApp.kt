@@ -33,6 +33,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,6 +80,12 @@ fun SakinaApp(
     var currentDestination by remember { mutableStateOf(SakinaDestination.HOME) }
 
     val strings = uiState.strings
+
+    // Keeps the playback engine and its notification in the user's chosen language.
+    LaunchedEffect(uiState.settings.language) {
+        SakinaAudioController.attach(context)
+        SakinaAudioController.setLanguageCode(uiState.settings.language.code)
+    }
 
     CompositionLocalProvider(LocalLayoutDirection provides uiState.settings.language.layoutDirection) {
         SakinaTheme(themeMode = uiState.settings.themeMode) {
