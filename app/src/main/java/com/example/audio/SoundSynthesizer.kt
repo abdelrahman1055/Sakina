@@ -7,12 +7,6 @@ import kotlin.random.Random
 
 /**
  * Pure Kotlin real-time stereo PCM 16-bit synthesizer.
- *
- * Every track is generated on the fly, so the app ships without any audio assets and
- * works at whatever sample rate the device prefers (48 kHz on most phones).
- *
- * Per-track gain is smoothed over ~45 ms, which removes the click that used to happen
- * when a sound was switched on or off mid-stream.
  */
 class SoundSynthesizer(
     private val sampleRate: Int = 44100,
@@ -20,11 +14,8 @@ class SoundSynthesizer(
 ) {
     private val twoPi = 2.0 * PI
 
-    // Phase accumulators per track ID
     private val phaseLeft = HashMap<String, Double>()
     private val phaseRight = HashMap<String, Double>()
-
-    // Smoothed gain per track ID
     private val gains = HashMap<String, Double>()
 
     // Pink noise Kellet filter state
@@ -52,9 +43,17 @@ class SoundSynthesizer(
     private var windGustPhase = 0.0
     private var windLp = 0.0
 
+    // Fireplace hearth rumble + wood crackle impulses
+    private var fireLp = 0.0
+    private var crackleEnv = 0.0
+    private var crackleBand = 0.0
+    private var cracklePan = 0.5
+
     private val smoothStep: Double = 1.0 / (0.045 * sampleRate.coerceAtLeast(8000).toDouble())
 
     val currentSampleRate: Int get() = sampleRate
+
+    fun hasFadingTracks(): Boolean = gains.values.any { it > 0.0005 }
 
     fun renderStereoFrames(
         frameCount: Int,
@@ -74,7 +73,6 @@ class SoundSynthesizer(
                 targets.add(vol.toDouble().coerceIn(0.0, 1.0))
             }
         }
-        // Keep just-removed tracks in the render pass so they fade out instead of cutting.
         if (gains.isNotEmpty()) {
             for (id in gains.keys.toList()) {
                 if (!activeVolumes.containsKey(id)) {
@@ -97,7 +95,6 @@ class SoundSynthesizer(
             var mixL = 0.0
             var mixR = 0.0
 
-            // Shared noise primitives, computed once per sample
             val white = random.nextDouble(-1.0, 1.0)
             val pink = nextPink(white)
             val brown = nextBrown(white)
@@ -153,7 +150,6 @@ class SoundSynthesizer(
                     }
 
                     SoundSynthesisType.RAIN -> {
-                        // Soft low-passed pink noise plus occasional delicate raindrop sparkle
                         rainLp = rainLp * 0.82 + pink * 0.18
                         if (random.nextDouble() < 0.0007) {
                             rainDropEnv = 0.25
@@ -166,7 +162,6 @@ class SoundSynthesizer(
                     }
 
                     SoundSynthesisType.OCEAN_WAVES -> {
-                        // ~0.11 Hz wave cycle (~9 second swell)
                         waveLfoPhase += twoPi * 0.11 * invSr
                         if (waveLfoPhase >= twoPi) waveLfoPhase -= twoPi
                         val swell = 0.30 + 0.70 * ((sin(waveLfoPhase) + 1.0) * 0.5)
@@ -179,7 +174,6 @@ class SoundSynthesizer(
                     }
 
                     SoundSynthesisType.WIND -> {
-                        // Slow gust cycle (~14 seconds) over a very soft low-passed brown noise
                         windGustPhase += twoPi * 0.07 * invSr
                         if (windGustPhase >= twoPi) windGustPhase -= twoPi
                         val gust = 0.40 + 0.60 * ((sin(windGustPhase) + 1.0) * 0.5)
@@ -189,17 +183,29 @@ class SoundSynthesizer(
                         mixL += s
                         mixR += s * 0.90
                     }
+
+                    SoundSynthesisType.FIREPLACE -> {
+                        // Warm low hearth rumble + occasional crisp wood crackles with subtle stereo pan
+                        fireLp = fireLp * 0.91 + brown * 0.09
+                        if (random.nextDouble() < 0.0014) {
+                            crackleEnv = 0.22 + random.nextDouble() * 0.48
+                            cracklePan = 0.25 + random.nextDouble() * 0.50
+                        }
+                        crackleEnv *= 0.965
+                        crackleBand = (white - crackleBand * 0.45) * crackleEnv
+                        val baseHearth = fireLp * 0.65
+                        mixL += (baseHearth + crackleBand * (1.1 - cracklePan)) * g
+                        mixR += (baseHearth * 0.96 + crackleBand * (0.1 + cracklePan)) * g
+                    }
                 }
             }
 
-            // Gentle soft-knee limiter keeps a busy mix from clipping
             val finalL = tanh(mixL * 1.6 * master) * 32767.0
             val finalR = tanh(mixR * 1.6 * master) * 32767.0
             output[i * 2] = finalL.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
             output[i * 2 + 1] = finalR.toInt().coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
         }
 
-        // Forget tracks that have finished fading out
         if (gains.isNotEmpty()) {
             val finished = gains.filterValues { it <= 0.0005 }.keys.filter { !activeVolumes.containsKey(it) }
             if (finished.isNotEmpty()) {

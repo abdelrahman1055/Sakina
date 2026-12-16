@@ -5,14 +5,19 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.media.MediaMetadata
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
@@ -23,11 +28,8 @@ import com.example.MainActivity
 import com.example.R
 
 /**
- * Background playback for the calm sounds.
- *
- * The engine deliberately keeps playing even when the foreground notification cannot be
- * posted: a missing notification is annoying, a silent app is a bug. Any real problem is
- * pushed into [SakinaAudioController] so the UI can show it instead of failing quietly.
+ * Background playback for calm sounds with MediaSession lock-screen controls,
+ * becoming-noisy protection, audio focus management, and automatic clean shutdown.
  */
 class SakinaAudioService : Service() {
 
@@ -35,6 +37,7 @@ class SakinaAudioService : Service() {
         private const val TAG = "SakinaAudio"
         const val ACTION_START = "com.example.audio.ACTION_START"
         const val ACTION_STOP = "com.example.audio.ACTION_STOP"
+        const val ACTION_TOGGLE_PAUSE = "com.example.audio.ACTION_TOGGLE_PAUSE"
         private const val CHANNEL_ID = "sakina_audio_channel"
         private const val NOTIF_ID = 7001
         private val FALLBACK_RATES = intArrayOf(48000, 44100, 22050)
@@ -46,7 +49,7 @@ class SakinaAudioService : Service() {
     private var running = false
 
     @Volatile
-    private var paused = false
+    private var focusPaused = false
 
     @Volatile
     private var ducked = false
@@ -60,20 +63,34 @@ class SakinaAudioService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var audioManager: AudioManager? = null
     private var focusRequest: AudioFocusRequest? = null
+    private var mediaSession: MediaSession? = null
     private var lastNotificationText: String? = null
+    private var noisyReceiverRegistered = false
+
+    private val noisyReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
+                Log.i(TAG, "Audio becoming noisy (headphones unplugged); pausing")
+                SakinaAudioController.setPaused(true)
+                updateMediaSessionState(isPlayingNow = false)
+                refreshNotification(SakinaAudioController.state.value, force = true)
+            }
+        }
+    }
 
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
         when (change) {
             AudioManager.AUDIOFOCUS_LOSS -> {
                 Log.i(TAG, "Audio focus lost permanently, stopping playback")
-                paused = false
+                focusPaused = false
                 SakinaAudioController.stopAll(null)
                 stopPlayback()
                 stopSelf()
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
                 Log.i(TAG, "Audio focus lost temporarily, pausing")
-                paused = true
+                focusPaused = true
+                updateMediaSessionState(isPlayingNow = false)
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
                 ducked = true
@@ -82,8 +99,9 @@ class SakinaAudioService : Service() {
             AudioManager.AUDIOFOCUS_GAIN -> {
                 Log.i(TAG, "Audio focus regained")
                 ducked = false
-                paused = false
+                focusPaused = false
                 applyVolume()
+                updateMediaSessionState(isPlayingNow = !SakinaAudioController.state.value.isPausedByUser)
             }
         }
     }
@@ -95,6 +113,8 @@ class SakinaAudioService : Service() {
         audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         SakinaAudioController.attach(this)
         SakinaAudioController.restore(this)
+        setupMediaSession()
+        registerNoisyReceiver()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -106,27 +126,111 @@ class SakinaAudioService : Service() {
                 return START_NOT_STICKY
             }
 
+            ACTION_TOGGLE_PAUSE -> {
+                val nowPaused = !SakinaAudioController.state.value.isPausedByUser
+                SakinaAudioController.setPaused(nowPaused)
+                updateMediaSessionState(isPlayingNow = !nowPaused)
+                refreshNotification(SakinaAudioController.state.value, force = true)
+                return START_STICKY
+            }
+
             else -> {
-                // A null intent means Android restarted us after the process was killed.
                 if (intent == null) {
                     SakinaAudioController.restore(this)
-                    if (!SakinaAudioController.state.value.isPlaying) {
-                        stopSelf()
-                        return START_NOT_STICKY
-                    }
                 }
                 if (!SakinaAudioController.state.value.isPlaying) {
+                    stopPlayback()
                     stopSelf()
                     return START_NOT_STICKY
                 }
                 ensureForeground()
+                updateMediaSessionState(isPlayingNow = !SakinaAudioController.state.value.isPausedByUser)
                 startAudioLoopIfNeeded()
             }
         }
         return START_STICKY
     }
 
-    // ---------------------------------------------------------------- playback
+    private fun setupMediaSession() {
+        runCatching {
+            val session = MediaSession(this, "SakinaCalmAudio").apply {
+                setCallback(object : MediaSession.Callback() {
+                    override fun onPlay() {
+                        SakinaAudioController.setPaused(false)
+                        focusPaused = false
+                        requestFocus()
+                        updateMediaSessionState(true)
+                        refreshNotification(SakinaAudioController.state.value, force = true)
+                    }
+
+                    override fun onPause() {
+                        SakinaAudioController.setPaused(true)
+                        updateMediaSessionState(false)
+                        refreshNotification(SakinaAudioController.state.value, force = true)
+                    }
+
+                    override fun onStop() {
+                        SakinaAudioController.stopAll(null)
+                        stopPlayback()
+                        stopSelf()
+                    }
+                })
+                isActive = true
+            }
+            mediaSession = session
+            updateMediaSessionMetadata()
+        }.onFailure { Log.w(TAG, "MediaSession init failed", it) }
+    }
+
+    private fun updateMediaSessionMetadata() {
+        val session = mediaSession ?: return
+        runCatching {
+            val meta = MediaMetadata.Builder()
+                .putString(MediaMetadata.METADATA_KEY_TITLE, getString(R.string.app_name))
+                .putString(
+                    MediaMetadata.METADATA_KEY_ARTIST,
+                    getString(R.string.channel_audio_name)
+                )
+                .build()
+            session.setMetadata(meta)
+        }
+    }
+
+    private fun updateMediaSessionState(isPlayingNow: Boolean) {
+        val session = mediaSession ?: return
+        runCatching {
+            val actions = PlaybackState.ACTION_PLAY or
+                PlaybackState.ACTION_PAUSE or
+                PlaybackState.ACTION_PLAY_PAUSE or
+                PlaybackState.ACTION_STOP
+            val state = if (isPlayingNow) {
+                PlaybackState.STATE_PLAYING
+            } else if (SakinaAudioController.state.value.isPlaying) {
+                PlaybackState.STATE_PAUSED
+            } else {
+                PlaybackState.STATE_STOPPED
+            }
+            val playbackState = PlaybackState.Builder()
+                .setActions(actions)
+                .setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1.0f)
+                .build()
+            session.setPlaybackState(playbackState)
+        }
+    }
+
+    private fun registerNoisyReceiver() {
+        if (noisyReceiverRegistered) return
+        runCatching {
+            val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(noisyReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                @Suppress("UnspecifiedRegisterReceiverFlag")
+                registerReceiver(noisyReceiver, filter)
+            }
+            noisyReceiverRegistered = true
+        }
+    }
 
     private fun startAudioLoopIfNeeded() {
         if (running) return
@@ -143,20 +247,34 @@ class SakinaAudioService : Service() {
         var track: AudioTrack? = null
         var synth: SoundSynthesizer? = null
         var framesPerChunk = 2048
-        var idleTicks = 0
 
         try {
             while (running) {
                 val mixer = SakinaAudioController.state.value
+                val userPaused = mixer.isPausedByUser || focusPaused
 
-                if (!mixer.isPlaying || paused) {
+                if (!mixer.isPlaying) {
+                    // Let any remaining short 45ms fade-out finish cleanly, then shut down service & WakeLock.
+                    val generator = synth
+                    if (track != null && generator != null && generator.hasFadingTracks()) {
+                        val pcm = generator.renderStereoFrames(framesPerChunk, emptyMap(), 1.0f)
+                        track.write(pcm, 0, pcm.size)
+                        continue
+                    }
                     releaseTrack(track)
                     track = null
-                    if (++idleTicks % 25 == 0) refreshNotification(mixer)
-                    Thread.sleep(80)
+                    running = false
+                    stopPlaybackFromLoop()
+                    break
+                }
+
+                if (userPaused) {
+                    releaseTrack(track)
+                    track = null
+                    refreshNotification(mixer)
+                    Thread.sleep(160)
                     continue
                 }
-                idleTicks = 0
 
                 if (track == null) {
                     val built = buildTrack()
@@ -183,7 +301,6 @@ class SakinaAudioService : Service() {
                 )
                 val written = output.write(pcm, 0, pcm.size)
                 if (written < 0) {
-                    // ERROR_DEAD_OBJECT and friends: rebuild the output and carry on.
                     Log.w(TAG, "AudioTrack write failed ($written), rebuilding output")
                     SakinaAudioController.reportError("Audio output dropped ($written)")
                     releaseTrack(track)
@@ -205,7 +322,17 @@ class SakinaAudioService : Service() {
         }
     }
 
-    /** Builds an output stream at the device's preferred rate, then at safe fallbacks. */
+    private fun stopPlaybackFromLoop() {
+        abandonFocus()
+        releaseWakeLock()
+        updateMediaSessionState(false)
+        if (foregroundReady) {
+            runCatching { ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE) }
+            foregroundReady = false
+        }
+        stopSelf()
+    }
+
     private fun buildTrack(): Pair<AudioTrack, Int>? {
         val rates = LinkedHashSet<Int>()
         val preferred = runCatching {
@@ -220,10 +347,7 @@ class SakinaAudioService : Service() {
                 AudioFormat.CHANNEL_OUT_STEREO,
                 AudioFormat.ENCODING_PCM_16BIT
             )
-            if (minBuffer <= 0) {
-                Log.w(TAG, "Rate $rate Hz rejected by getMinBufferSize ($minBuffer)")
-                continue
-            }
+            if (minBuffer <= 0) continue
             val bufferBytes = maxOf(minBuffer * 2, rate / 2 * 4)
             val built = runCatching {
                 AudioTrack.Builder()
@@ -253,7 +377,6 @@ class SakinaAudioService : Service() {
             runCatching { built?.release() }
         }
 
-        // Absolute last resort: the classic constructor.
         val legacy = runCatching {
             @Suppress("DEPRECATION")
             AudioTrack(
@@ -296,6 +419,7 @@ class SakinaAudioService : Service() {
         releaseTrack(activeTrack)
         abandonFocus()
         releaseWakeLock()
+        updateMediaSessionState(false)
         if (foregroundReady) {
             runCatching { ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE) }
             foregroundReady = false
@@ -309,14 +433,21 @@ class SakinaAudioService : Service() {
         releaseTrack(activeTrack)
         abandonFocus()
         releaseWakeLock()
+        if (noisyReceiverRegistered) {
+            runCatching { unregisterReceiver(noisyReceiver) }
+            noisyReceiverRegistered = false
+        }
+        runCatching {
+            mediaSession?.isActive = false
+            mediaSession?.release()
+        }
+        mediaSession = null
         super.onDestroy()
     }
 
-    // ---------------------------------------------------------------- audio focus
-
     private fun requestFocus() {
         val am = audioManager ?: return
-        val granted = runCatching {
+        runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val attributes = AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -331,17 +462,8 @@ class SakinaAudioService : Service() {
                 am.requestAudioFocus(request)
             } else {
                 @Suppress("DEPRECATION")
-                am.requestAudioFocus(
-                    focusListener,
-                    AudioManager.STREAM_MUSIC,
-                    AudioManager.AUDIOFOCUS_GAIN
-                )
+                am.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
             }
-        }.onFailure { Log.w(TAG, "Audio focus request failed", it) }.getOrDefault(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
-
-        if (granted != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            // Not fatal: play anyway, the user asked for sound.
-            Log.w(TAG, "Audio focus not granted ($granted), playing regardless")
         }
     }
 
@@ -357,8 +479,6 @@ class SakinaAudioService : Service() {
         }
         focusRequest = null
     }
-
-    // ---------------------------------------------------------------- wake lock
 
     private fun acquireWakeLock() {
         runCatching {
@@ -379,8 +499,6 @@ class SakinaAudioService : Service() {
         wakeLock = null
     }
 
-    // ---------------------------------------------------------------- notification
-
     private fun ensureForeground() {
         if (foregroundReady) return
         createChannelIfNeeded()
@@ -395,10 +513,10 @@ class SakinaAudioService : Service() {
             .isSuccess
     }
 
-    private fun refreshNotification(mixer: AudioMixerState) {
+    private fun refreshNotification(mixer: AudioMixerState, force: Boolean = false) {
         if (!foregroundReady) return
         val text = notificationBody(mixer)
-        if (text == lastNotificationText) return
+        if (!force && text == lastNotificationText) return
         lastNotificationText = text
         runCatching {
             val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -417,20 +535,20 @@ class SakinaAudioService : Service() {
         return AudioNotificationText.body(
             SakinaAudioController.languageCode,
             mixer.activeTracks.size,
-            timer
+            timer,
+            paused = mixer.isPausedByUser || focusPaused
         )
     }
 
     private fun createChannelIfNeeded() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val lang = SakinaAudioController.languageCode
         val channel = NotificationChannel(
             CHANNEL_ID,
-            AudioNotificationText.channelName(lang),
+            getString(R.string.channel_audio_name),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = AudioNotificationText.channelDescription(lang)
+            description = getString(R.string.channel_audio_desc)
             setShowBadge(false)
             setSound(null, null)
             enableVibration(false)
@@ -445,6 +563,12 @@ class SakinaAudioService : Service() {
             Intent(this, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+        val togglePauseIntent = PendingIntent.getService(
+            this,
+            2,
+            Intent(this, SakinaAudioService::class.java).apply { action = ACTION_TOGGLE_PAUSE },
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
         val stopIntent = PendingIntent.getService(
             this,
             1,
@@ -452,17 +576,41 @@ class SakinaAudioService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val lang = SakinaAudioController.languageCode
-        return NotificationCompat.Builder(this, CHANNEL_ID)
+        val mixer = SakinaAudioController.state.value
+        val isPaused = mixer.isPausedByUser || focusPaused
+        val pauseLabel = if (isPaused) AudioNotificationText.resumeAction(lang) else AudioNotificationText.pauseAction(lang)
+
+        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_sakina)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(notificationBody(SakinaAudioController.state.value))
-            .setOngoing(true)
+            .setContentText(notificationBody(mixer))
+            .setOngoing(!isPaused)
             .setSilent(true)
             .setShowWhen(false)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setContentIntent(openIntent)
+            .addAction(R.drawable.ic_stat_sakina, pauseLabel, togglePauseIntent)
             .addAction(R.drawable.ic_stat_sakina, AudioNotificationText.stopAction(lang), stopIntent)
-            .build()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mediaSession?.sessionToken?.let { token ->
+                val mediaStyle = Notification.MediaStyle().setMediaSession(token)
+                val platformBuilder = Notification.Builder(this, CHANNEL_ID)
+                    .setSmallIcon(R.drawable.ic_stat_sakina)
+                    .setContentTitle(getString(R.string.app_name))
+                    .setContentText(notificationBody(mixer))
+                    .setOngoing(!isPaused)
+                    .setShowWhen(false)
+                    .setCategory(Notification.CATEGORY_TRANSPORT)
+                    .setContentIntent(openIntent)
+                    .addAction(Notification.Action.Builder(null, pauseLabel, togglePauseIntent).build())
+                    .addAction(Notification.Action.Builder(null, AudioNotificationText.stopAction(lang), stopIntent).build())
+                    .setStyle(mediaStyle)
+                return platformBuilder.build()
+            }
+        }
+
+        return builder.build()
     }
 }

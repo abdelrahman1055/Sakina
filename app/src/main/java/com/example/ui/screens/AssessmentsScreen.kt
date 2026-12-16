@@ -1,9 +1,13 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,17 +21,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Assignment
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -37,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.AssessmentResult
@@ -46,20 +54,32 @@ import com.example.domain.AssessmentType
 import com.example.domain.SelfAssessmentsCatalog
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.AssessmentTrendChart
+import org.json.JSONArray
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AssessmentsScreen(
     strings: SakinaStrings,
     lang: AppLanguage,
     history: List<AssessmentResult>,
-    onSaveAssessment: (type: String, score: Int, maxScore: Int, levelKey: String) -> Unit,
+    onSaveAssessment: (
+        type: String,
+        score: Int,
+        maxScore: Int,
+        levelKey: String,
+        answersJson: String,
+        isProvisional: Boolean
+    ) -> Unit,
     onOpenEmergency: () -> Unit,
     onBack: () -> Unit
 ) {
+    val context = LocalContext.current
     var activeType by remember { mutableStateOf<AssessmentType?>(null) }
     var questionIndex by remember { mutableIntStateOf(0) }
-    val answers = remember { mutableStateListOf<Int>() }
+    val answers = remember { mutableStateListOf<Int?>() }
     var evaluation by remember { mutableStateOf<AssessmentEvaluation?>(null) }
+    var selectedFilterType by remember { mutableStateOf<String?>(null) }
 
     BackHandler {
         when {
@@ -74,7 +94,11 @@ fun AssessmentsScreen(
         }
     }
 
-    val allTests = remember(lang) { SelfAssessmentsCatalog.getAll(lang) }
+    val allTests = remember(lang, context) { SelfAssessmentsCatalog.getAll(lang, context) }
+    val globalJsonDisclaimer = remember(lang, context) {
+        SelfAssessmentsCatalog.ensureLoaded(context)
+        SelfAssessmentsCatalog.getGlobalJsonDisclaimer(lang)
+    }
 
     Column(
         modifier = Modifier
@@ -83,10 +107,9 @@ fun AssessmentsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Non-diagnostic disclaimer
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -99,11 +122,20 @@ fun AssessmentsScreen(
                     contentDescription = strings.disclaimerBadge,
                     tint = MaterialTheme.colorScheme.secondary
                 )
-                Text(
-                    text = strings.assessmentDisclaimer,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.testTag("assessment_disclaimer_text")
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = strings.assessmentDisclaimer,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.testTag("assessment_disclaimer_text")
+                    )
+                    if (!globalJsonDisclaimer.isNullOrBlank()) {
+                        Text(
+                            text = globalJsonDisclaimer,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         }
 
@@ -112,7 +144,7 @@ fun AssessmentsScreen(
 
         when {
             currentType != null && currentEval != null -> {
-                val def = SelfAssessmentsCatalog.getDefinition(currentType, lang)
+                val def = SelfAssessmentsCatalog.getDefinition(currentType, lang, context)
                 AssessmentResultCard(
                     strings = strings,
                     definition = def,
@@ -131,12 +163,35 @@ fun AssessmentsScreen(
             }
 
             currentType != null -> {
-                val def = SelfAssessmentsCatalog.getDefinition(currentType, lang)
+                val def = SelfAssessmentsCatalog.getDefinition(currentType, lang, context)
                 val q = def.questions[questionIndex]
                 val progress = (questionIndex + 1).toFloat() / def.questions.size.toFloat()
 
+                fun submitAnswer(value: Int?) {
+                    if (answers.size > questionIndex) {
+                        answers[questionIndex] = value
+                    } else {
+                        answers.add(value)
+                    }
+                    if (questionIndex < def.questions.lastIndex) {
+                        questionIndex++
+                    } else {
+                        val res = SelfAssessmentsCatalog.evaluateNullable(currentType, answers.toList(), lang, context)
+                        evaluation = res
+                        val ansJson = JSONArray(answers.toList()).toString()
+                        onSaveAssessment(
+                            currentType.name,
+                            res.totalScore,
+                            res.maxScore,
+                            res.levelKey,
+                            ansJson,
+                            def.isProvisionalInstruction || def.isInAppArabicTranslation
+                        )
+                    }
+                }
+
                 Card(
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(
@@ -144,6 +199,32 @@ fun AssessmentsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(def.title, style = MaterialTheme.typography.titleLarge)
+                        if (def.timeFrame.isNotBlank()) {
+                            Text(
+                                text = def.timeFrame,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
+                        if (def.isProvisionalInstruction) {
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)
+                            ) {
+                                Text(
+                                    text = strings.assessmentProvisionalBadge,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.padding(10.dp)
+                                )
+                            }
+                        }
+                        if (def.isInAppArabicTranslation) {
+                            Text(
+                                text = strings.assessmentTranslationOursBadge,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         LinearProgressIndicator(
                             progress = { progress },
                             modifier = Modifier.fillMaxWidth().height(8.dp)
@@ -154,30 +235,29 @@ fun AssessmentsScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(def.subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (!def.exampleText.isNullOrBlank() && questionIndex == 0) {
+                            Text(def.exampleText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                        }
                         Text(q.text, style = MaterialTheme.typography.titleMedium)
 
-                        q.options.forEachIndexed { optIdx, optLabel ->
+                        q.options.forEachIndexed { optIdx, opt ->
                             FilledTonalButton(
-                                onClick = {
-                                    if (answers.size > questionIndex) {
-                                        answers[questionIndex] = optIdx
-                                    } else {
-                                        answers.add(optIdx)
-                                    }
-                                    if (questionIndex < def.questions.lastIndex) {
-                                        questionIndex++
-                                    } else {
-                                        val res = SelfAssessmentsCatalog.evaluate(currentType, answers.toList(), lang)
-                                        evaluation = res
-                                        onSaveAssessment(currentType.name, res.totalScore, res.maxScore, res.levelKey)
-                                    }
-                                },
+                                onClick = { submitAnswer(opt.value) },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(52.dp)
                                     .testTag("assessment_option_$optIdx")
                             ) {
-                                Text(optLabel)
+                                Text(opt.label)
+                            }
+                        }
+
+                        if (def.allowSkip) {
+                            OutlinedButton(
+                                onClick = { submitAnswer(null) },
+                                modifier = Modifier.fillMaxWidth().height(48.dp).testTag("assessment_skip_btn")
+                            ) {
+                                Text(strings.assessmentSkip)
                             }
                         }
 
@@ -199,7 +279,7 @@ fun AssessmentsScreen(
 
                 allTests.forEach { def ->
                     Card(
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -212,7 +292,7 @@ fun AssessmentsScreen(
                             .testTag("assessment_card_${def.type.name}")
                     ) {
                         Row(
-                            modifier = Modifier.padding(18.dp),
+                            modifier = Modifier.padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
@@ -229,8 +309,12 @@ fun AssessmentsScreen(
                                 )
                                 Column {
                                     Text(def.title, style = MaterialTheme.typography.titleMedium)
+                                    val sub = buildString {
+                                        append("${def.questions.size} Q")
+                                        if (def.construct.isNotBlank()) append(" • ${def.construct}")
+                                    }
                                     Text(
-                                        "${def.questions.size} Q",
+                                        sub,
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -252,21 +336,55 @@ fun AssessmentsScreen(
                 }
 
                 if (history.isNotEmpty()) {
+                    val filteredHistory = if (selectedFilterType == null) history
+                    else history.filter { it.type == selectedFilterType }
+
                     Card(
-                        shape = RoundedCornerShape(22.dp),
+                        shape = RoundedCornerShape(24.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                     ) {
                         Column(
-                            modifier = Modifier.padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
+                            Text(strings.assessmentTrendsTitle, style = MaterialTheme.typography.titleMedium)
+                            val availableTypes = remember(history) { history.map { it.type }.distinct() }
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                FilterChip(
+                                    selected = selectedFilterType == null,
+                                    onClick = { selectedFilterType = null },
+                                    label = { Text(strings.assessmentFilterAll) },
+                                    modifier = Modifier.testTag("assessment_filter_ALL")
+                                )
+                                availableTypes.forEach { tName ->
+                                    val label = runCatching {
+                                        SelfAssessmentsCatalog.getDefinition(AssessmentType.valueOf(tName), lang, context).title
+                                    }.getOrDefault(tName)
+                                    FilterChip(
+                                        selected = selectedFilterType == tName,
+                                        onClick = { selectedFilterType = tName },
+                                        label = { Text(label) },
+                                        modifier = Modifier.testTag("assessment_filter_$tName")
+                                    )
+                                }
+                            }
+
+                            AssessmentTrendChart(
+                                results = filteredHistory,
+                                emptyText = strings.emptyChartMood,
+                                tapHint = strings.tapPointHint
+                            )
+
                             Text(strings.assessmentHistoryTitle, style = MaterialTheme.typography.titleMedium)
-                            history.take(8).forEach { item ->
+                            filteredHistory.take(12).forEach { item ->
                                 val title = runCatching {
-                                    SelfAssessmentsCatalog.getDefinition(AssessmentType.valueOf(item.type), lang).title
+                                    SelfAssessmentsCatalog.getDefinition(AssessmentType.valueOf(item.type), lang, context).title
                                 }.getOrDefault(item.type)
                                 Surface(
-                                    shape = RoundedCornerShape(14.dp),
+                                    shape = RoundedCornerShape(16.dp),
                                     color = MaterialTheme.colorScheme.surfaceVariant
                                 ) {
                                     Row(
@@ -303,8 +421,10 @@ private fun AssessmentResultCard(
     onRetake: () -> Unit,
     onDone: () -> Unit
 ) {
+    val context = LocalContext.current
+
     Card(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.testTag("assessment_result_card")
     ) {
@@ -315,12 +435,84 @@ private fun AssessmentResultCard(
             Text(strings.assessmentResultTitle, style = MaterialTheme.typography.titleLarge)
             Text(definition.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             Text(
-                text = "${eval.totalScore} / ${eval.maxScore}",
+                text = "${eval.totalScore}${eval.scoreSuffix} / ${eval.maxScore}${eval.scoreSuffix}",
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.secondary
             )
+            if (eval.rawScore != null) {
+                Text(
+                    text = "Raw: ${eval.rawScore} / 25",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Text(eval.levelLabel, style = MaterialTheme.typography.titleMedium)
             Text(eval.guidance, style = MaterialTheme.typography.bodyLarge)
+
+            if (eval.immediateItem9Alert) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f),
+                    modifier = Modifier.fillMaxWidth().testTag("phq9_item9_support_banner")
+                ) {
+                    Text(
+                        text = strings.phq9ImmediateSupport,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+
+            if (!eval.unofficialNote.isNullOrBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(strings.assessmentUnofficialTitle, style = MaterialTheme.typography.titleMedium)
+                        Text(eval.unofficialNote, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+
+            if (eval.extraNotes.isNotEmpty()) {
+                eval.extraNotes.forEach { note ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
+                        Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                        Text(note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+
+            if (definition.citation.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(strings.assessmentCitationLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+                        Text(definition.citation, style = MaterialTheme.typography.bodyMedium)
+                        definition.licenseNote?.let {
+                            Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        definition.sources.forEach { src ->
+                            TextButton(
+                                onClick = {
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(src.url)))
+                                    }
+                                },
+                                modifier = Modifier.height(48.dp)
+                            ) {
+                                Text("${src.what} →", style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                }
+            }
 
             if (eval.showSupportBanner) {
                 Button(

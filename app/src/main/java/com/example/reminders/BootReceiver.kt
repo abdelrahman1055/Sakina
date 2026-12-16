@@ -12,10 +12,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
- * Re-arms the gentle reminders after a reboot or an app update.
- *
- * Repeating alarms are dropped by the system when the phone restarts, so without this
- * receiver the bedtime / mood / medication reminders silently stopped working.
+ * Re-arms the gentle reminders after a reboot, app update, or clock/timezone change.
  */
 class BootReceiver : BroadcastReceiver() {
 
@@ -23,6 +20,8 @@ class BootReceiver : BroadcastReceiver() {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
             "android.intent.action.QUICKBOOT_POWERON" -> Unit
             else -> return
         }
@@ -33,6 +32,7 @@ class BootReceiver : BroadcastReceiver() {
             try {
                 val settings = SettingsPreferences(appContext).settingsFlow.first()
                 val strings = Localization.strings(settings.language)
+                val priv = settings.privacyNotificationMode
 
                 ReminderScheduler.scheduleDaily(
                     appContext,
@@ -40,7 +40,8 @@ class BootReceiver : BroadcastReceiver() {
                     settings.bedtimeReminderEnabled,
                     settings.bedtimeReminderTime,
                     strings.appName,
-                    strings.remBedtime
+                    strings.remBedtime,
+                    priv
                 )
                 ReminderScheduler.scheduleDaily(
                     appContext,
@@ -48,7 +49,8 @@ class BootReceiver : BroadcastReceiver() {
                     settings.moodReminderEnabled,
                     settings.moodReminderTime,
                     strings.appName,
-                    strings.remMood
+                    strings.remMood,
+                    priv
                 )
                 ReminderScheduler.scheduleDaily(
                     appContext,
@@ -56,10 +58,20 @@ class BootReceiver : BroadcastReceiver() {
                     settings.medsReminderEnabled,
                     settings.medsReminderTime,
                     strings.appName,
-                    strings.remMeds
+                    strings.remMeds,
+                    priv
+                )
+                ReminderScheduler.scheduleDaily(
+                    appContext,
+                    ReminderScheduler.TYPE_BREATHING,
+                    settings.breathingReminderEnabled,
+                    settings.breathingReminderTime,
+                    strings.appName,
+                    strings.remBreathing,
+                    priv
                 )
             } catch (_: Throwable) {
-                // Nothing useful to do at boot time; the user can re-save the reminders.
+                // Non-fatal; user can re-save reminders in Settings.
             } finally {
                 runCatching { pending.finish() }
             }

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -25,7 +29,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -38,9 +44,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.data.SakinaRepository
 import com.example.data.SleepEntry
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.SleepBarChart
+import java.util.Calendar
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -48,10 +56,14 @@ import kotlin.math.roundToInt
 fun SleepScreen(
     strings: SakinaStrings,
     sleepEntries: List<SleepEntry>,
-    onSaveSleep: (bedTime: String, wakeTime: String, awakenings: Int, quality: Int, caffeine: Boolean, phone: Boolean) -> Unit,
+    onSaveSleep: (bedTime: String, wakeTime: String, awakenings: Int, quality: Int, caffeine: Boolean, phone: Boolean, dateIso: String) -> Unit,
+    onUpdateSleep: (SleepEntry) -> Unit = {},
+    onDeleteSleep: (Long) -> Unit = {},
     onOpenSleepMode: () -> Unit
 ) {
     val context = LocalContext.current
+    var editingEntry by remember { mutableStateOf<SleepEntry?>(null) }
+    var selectedDateIso by remember { mutableStateOf(SakinaRepository.todayIso()) }
     var bedTime by remember { mutableStateOf("23:00") }
     var wakeTime by remember { mutableStateOf("07:00") }
     var awakenings by remember { mutableIntStateOf(0) }
@@ -70,6 +82,28 @@ fun SleepScreen(
         }, h, m, true).show()
     }
 
+    fun pickDate() {
+        val parts = selectedDateIso.split("-").mapNotNull { it.toIntOrNull() }
+        val cal = Calendar.getInstance()
+        val y = parts.getOrElse(0) { cal.get(Calendar.YEAR) }
+        val m = parts.getOrElse(1) { cal.get(Calendar.MONTH) + 1 } - 1
+        val d = parts.getOrElse(2) { cal.get(Calendar.DAY_OF_MONTH) }
+        DatePickerDialog(context, { _, year, month, day ->
+            selectedDateIso = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)
+        }, y, m, d).show()
+    }
+
+    fun resetForm() {
+        editingEntry = null
+        selectedDateIso = SakinaRepository.todayIso()
+        bedTime = "23:00"
+        wakeTime = "07:00"
+        awakenings = 0
+        quality = 4f
+        caffeine = false
+        phone = false
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -78,10 +112,10 @@ fun SleepScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -98,14 +132,24 @@ fun SleepScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = ::pickDate,
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("sleep_date_btn")
+                ) {
+                    Icon(Icons.Rounded.CalendarMonth, contentDescription = strings.selectDate)
+                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                    Text("${strings.selectDate}: $selectedDateIso")
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     OutlinedButton(
                         onClick = { pickTime(bedTime) { bedTime = it } },
-                        modifier = Modifier.weight(1f).height(54.dp).testTag("sleep_bedtime_btn")
+                        modifier = Modifier.weight(1f).height(56.dp).testTag("sleep_bedtime_btn")
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(strings.bedTime, style = MaterialTheme.typography.labelSmall)
@@ -114,7 +158,7 @@ fun SleepScreen(
                     }
                     OutlinedButton(
                         onClick = { pickTime(wakeTime) { wakeTime = it } },
-                        modifier = Modifier.weight(1f).height(54.dp).testTag("sleep_waketime_btn")
+                        modifier = Modifier.weight(1f).height(56.dp).testTag("sleep_waketime_btn")
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(strings.wakeTime, style = MaterialTheme.typography.labelSmall)
@@ -135,14 +179,14 @@ fun SleepScreen(
                             onClick = { if (awakenings > 0) awakenings-- },
                             modifier = Modifier.testTag("sleep_awake_minus")
                         ) {
-                            Icon(Icons.Rounded.Remove, contentDescription = "Decrease")
+                            Icon(Icons.Rounded.Remove, contentDescription = strings.delete)
                         }
                         Text("$awakenings", style = MaterialTheme.typography.titleLarge)
                         IconButton(
                             onClick = { if (awakenings < 20) awakenings++ },
                             modifier = Modifier.testTag("sleep_awake_plus")
                         ) {
-                            Icon(Icons.Rounded.Add, contentDescription = "Increase")
+                            Icon(Icons.Rounded.Add, contentDescription = strings.add)
                         }
                     }
                 }
@@ -178,12 +222,36 @@ fun SleepScreen(
                 Spacer(modifier = Modifier.height(14.dp))
                 Button(
                     onClick = {
-                        onSaveSleep(bedTime, wakeTime, awakenings, quality.roundToInt(), caffeine, phone)
+                        val existing = editingEntry
+                        if (existing != null) {
+                            onUpdateSleep(
+                                existing.copy(
+                                    dateIso = selectedDateIso,
+                                    bedTime = bedTime,
+                                    wakeTime = wakeTime,
+                                    awakenings = awakenings,
+                                    quality = quality.roundToInt(),
+                                    hadCaffeine = caffeine,
+                                    usedPhone = phone
+                                )
+                            )
+                            resetForm()
+                        } else {
+                            onSaveSleep(bedTime, wakeTime, awakenings, quality.roundToInt(), caffeine, phone, selectedDateIso)
+                        }
                         savedBanner = true
                     },
                     modifier = Modifier.fillMaxWidth().height(52.dp).testTag("sleep_save_btn")
                 ) {
-                    Text(strings.save)
+                    Text(if (editingEntry != null) strings.updateBtn else strings.save)
+                }
+                if (editingEntry != null) {
+                    TextButton(
+                        onClick = ::resetForm,
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text(strings.cancelEdit)
+                    }
                 }
                 if (savedBanner) {
                     Spacer(modifier = Modifier.height(8.dp))
@@ -194,10 +262,10 @@ fun SleepScreen(
 
         // Sleep Chart Card (Weekly & Monthly)
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -223,8 +291,84 @@ fun SleepScreen(
                 SleepBarChart(
                     sleepEntries = sleepEntries,
                     isMonthly = isMonthly,
-                    emptyText = strings.emptyChartSleep
+                    emptyText = strings.emptyChartSleep,
+                    tapHint = strings.tapPointHint
                 )
+            }
+        }
+
+        // Recent Sleep Logs with Edit & Delete
+        if (sleepEntries.isNotEmpty()) {
+            Card(
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(strings.recentEntries, style = MaterialTheme.typography.titleLarge)
+                    sleepEntries.take(15).forEach { entry ->
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier.fillMaxWidth().testTag("sleep_entry_${entry.id}")
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(
+                                        text = "${entry.dateIso} • ${entry.durationHours} ${strings.hoursUnit} (${entry.bedTime} → ${entry.wakeTime})",
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text(
+                                        text = "${strings.sleepQuality}: ${entry.quality}/5 • ${strings.awakenings}: ${entry.awakenings}",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    val flags = buildList {
+                                        if (entry.hadCaffeine) add(strings.caffeineBefore)
+                                        if (entry.usedPhone) add(strings.phoneBefore)
+                                    }
+                                    if (flags.isNotEmpty()) {
+                                        Text(
+                                            text = flags.joinToString(" • "),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.secondary
+                                        )
+                                    }
+                                }
+                                Row {
+                                    IconButton(
+                                        onClick = {
+                                            editingEntry = entry
+                                            selectedDateIso = entry.dateIso
+                                            bedTime = entry.bedTime
+                                            wakeTime = entry.wakeTime
+                                            awakenings = entry.awakenings
+                                            quality = entry.quality.toFloat()
+                                            caffeine = entry.hadCaffeine
+                                            phone = entry.usedPhone
+                                            savedBanner = false
+                                        },
+                                        modifier = Modifier.testTag("sleep_edit_${entry.id}")
+                                    ) {
+                                        Icon(Icons.Rounded.Edit, contentDescription = strings.edit)
+                                    }
+                                    IconButton(
+                                        onClick = {
+                                            if (editingEntry?.id == entry.id) resetForm()
+                                            onDeleteSleep(entry.id)
+                                        },
+                                        modifier = Modifier.testTag("sleep_delete_${entry.id}")
+                                    ) {
+                                        Icon(Icons.Rounded.Delete, contentDescription = strings.delete, tint = MaterialTheme.colorScheme.error)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

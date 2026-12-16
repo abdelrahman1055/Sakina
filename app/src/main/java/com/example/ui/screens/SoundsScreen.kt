@@ -17,13 +17,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -32,11 +35,18 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -47,6 +57,7 @@ import com.example.audio.SakinaAudioController
 import com.example.audio.SoundCatalog
 import com.example.audio.SoundGroup
 import com.example.audio.SoundTrackSpec
+import com.example.data.SoundPreset
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
 import kotlinx.coroutines.delay
@@ -57,10 +68,16 @@ fun SoundsScreen(
     strings: SakinaStrings,
     lang: AppLanguage,
     audioState: AudioMixerState,
+    soundPresets: List<SoundPreset> = emptyList(),
+    onSavePreset: (name: String, tracks: Map<String, Float>) -> Unit = { _, _ -> },
+    onDeletePreset: (Long) -> Unit = {},
     onOpenSleepMode: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    var showSaveDialog by remember { mutableStateOf(false) }
+    var presetName by remember { mutableStateOf("") }
+
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
         onResult = { /* audio keeps working either way */ }
@@ -90,12 +107,11 @@ fun SoundsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Header, disclaimer, quick actions
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(strings.soundMixerTitle, style = MaterialTheme.typography.titleLarge)
                 Text(
                     text = strings.soundDisclaimer,
@@ -130,7 +146,6 @@ fun SoundsScreen(
                     }
                 }
 
-                // Test button + live engine status, so a silent device is diagnosable
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -138,7 +153,7 @@ fun SoundsScreen(
                 ) {
                     FilledTonalButton(
                         onClick = { playTestTone() },
-                        modifier = Modifier.height(44.dp).testTag("sounds_test_btn")
+                        modifier = Modifier.height(48.dp).testTag("sounds_test_btn")
                     ) {
                         Icon(Icons.Rounded.VolumeUp, contentDescription = null)
                         Spacer(modifier = Modifier.width(6.dp))
@@ -164,12 +179,72 @@ fun SoundsScreen(
             }
         }
 
-        // Engine error banner: no more silent failures
+        // Saved Custom Sound Mix Presets
+        Card(
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(strings.savedPresetsTitle, style = MaterialTheme.typography.titleMedium)
+                    OutlinedButton(
+                        onClick = { showSaveDialog = true },
+                        enabled = audioState.activeTracks.isNotEmpty(),
+                        modifier = Modifier.height(48.dp).testTag("sounds_save_preset_btn")
+                    ) {
+                        Icon(Icons.Rounded.BookmarkAdd, contentDescription = null)
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(strings.savePresetBtn, maxLines = 1)
+                    }
+                }
+                if (soundPresets.isEmpty()) {
+                    Text(
+                        text = strings.noPresetsYet,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    soundPresets.forEach { preset ->
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier.fillMaxWidth().testTag("sound_preset_${preset.id}")
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(preset.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    FilledTonalButton(
+                                        onClick = { SakinaAudioController.applyEncodedMix(context, preset.tracksEncoded) },
+                                        modifier = Modifier.height(48.dp)
+                                    ) {
+                                        Icon(Icons.Rounded.PlayArrow, contentDescription = strings.play)
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(strings.play)
+                                    }
+                                    IconButton(onClick = { onDeletePreset(preset.id) }) {
+                                        Icon(Icons.Rounded.Delete, contentDescription = strings.delete, tint = MaterialTheme.colorScheme.error)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         val lastError = audioState.lastError
         if (lastError != null) {
             Surface(
                 color = MaterialTheme.colorScheme.errorContainer,
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth().testTag("sounds_error_banner")
             ) {
                 Row(
@@ -228,7 +303,6 @@ fun SoundsScreen(
             onVolumeChange = SakinaAudioController::setTrackVolume
         )
 
-        // Headphone note for binaural beats
         Surface(
             color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
             shape = RoundedCornerShape(16.dp),
@@ -254,6 +328,40 @@ fun SoundsScreen(
             onVolumeChange = SakinaAudioController::setTrackVolume
         )
     }
+
+    if (showSaveDialog) {
+        AlertDialog(
+            onDismissRequest = { showSaveDialog = false },
+            title = { Text(strings.savePresetBtn) },
+            text = {
+                OutlinedTextField(
+                    value = presetName,
+                    onValueChange = { presetName = it },
+                    label = { Text(strings.presetNameLabel) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("sound_preset_name_input")
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        if (presetName.isNotBlank() && audioState.activeTracks.isNotEmpty()) {
+                            onSavePreset(presetName, audioState.activeTracks)
+                            presetName = ""
+                            showSaveDialog = false
+                        }
+                    }
+                ) {
+                    Text(strings.save)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSaveDialog = false }) {
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
 }
 
 @Composable
@@ -267,7 +375,7 @@ private fun SoundGroupCard(
     onVolumeChange: (String, Float) -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

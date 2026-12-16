@@ -16,7 +16,8 @@ enum class SoundSynthesisType {
     BROWN_NOISE,
     RAIN,
     OCEAN_WAVES,
-    WIND
+    WIND,
+    FIREPLACE
 }
 
 data class SoundTrackSpec(
@@ -29,7 +30,7 @@ data class SoundTrackSpec(
     val freqRightHz: Double = 0.0
 ) {
     fun localizedLabel(lang: AppLanguage): String =
-        if (lang == AppLanguage.AR || lang == AppLanguage.UR) labelAr else labelEn
+        if (lang == AppLanguage.AR) labelAr else labelEn
 }
 
 object SoundCatalog {
@@ -58,7 +59,8 @@ object SoundCatalog {
         SoundTrackSpec("noise_brown", SoundGroup.NATURE_AND_NOISE, SoundSynthesisType.BROWN_NOISE, "ضوضاء بنية دافية", "Brown Noise"),
         SoundTrackSpec("nat_rain", SoundGroup.NATURE_AND_NOISE, SoundSynthesisType.RAIN, "صوت مطر هادي", "Gentle Rain"),
         SoundTrackSpec("nat_waves", SoundGroup.NATURE_AND_NOISE, SoundSynthesisType.OCEAN_WAVES, "أمواج البحر", "Ocean Waves"),
-        SoundTrackSpec("nat_wind", SoundGroup.NATURE_AND_NOISE, SoundSynthesisType.WIND, "هوا هادي", "Soft Wind")
+        SoundTrackSpec("nat_wind", SoundGroup.NATURE_AND_NOISE, SoundSynthesisType.WIND, "هوا هادي", "Soft Wind"),
+        SoundTrackSpec("nat_fireplace", SoundGroup.NATURE_AND_NOISE, SoundSynthesisType.FIREPLACE, "دفء نار هادية", "Warm Fireplace")
     )
 
     fun byId(id: String): SoundTrackSpec? = tracks.firstOrNull { it.id == id }

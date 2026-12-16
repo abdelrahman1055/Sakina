@@ -3,12 +3,14 @@ package com.example
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.audio.SoundCatalog
 import com.example.audio.SoundSynthesizer
+import com.example.data.BehavioralTask
 import com.example.data.MoodEntry
 import com.example.data.SakinaRepository
 import com.example.data.SleepEntry
 import com.example.domain.AssessmentType
 import com.example.domain.CognitiveDistortions
 import com.example.domain.HelplineCatalog
+import com.example.domain.InsightsEngine
 import com.example.domain.MoodRecommendationEngine
 import com.example.domain.RecommendationCategory
 import com.example.domain.RecommendationTarget
@@ -16,20 +18,35 @@ import com.example.domain.ReportExporter
 import com.example.domain.SelfAssessmentsCatalog
 import com.example.i18n.AppLanguage
 import com.example.i18n.Localization
+import com.example.security.SakinaSecurity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import kotlin.math.abs
 
 class SakinaUnitTests {
 
+    private fun loadAssessmentsJsonFromWorkspace() {
+        val candidates = listOf(
+            File("src/main/assets/assessments.json"),
+            File("app/src/main/assets/assessments.json")
+        )
+        val file = candidates.firstOrNull { it.exists() }
+            ?: error("Could not locate assessments.json from ${File(".").absolutePath}")
+        SelfAssessmentsCatalog.loadAdditionalFromJson(file.readText(Charsets.UTF_8))
+    }
+
     @Test
-    fun soundSynthesizer_allCatalogTracksProduceNonZeroAudio() {
+    fun soundSynthesizer_allCatalogTracksIncludingWindAndFireplaceProduceNonZeroAudio() {
         val synth = SoundSynthesizer(sampleRate = 44100)
-        assertTrue(SoundCatalog.tracks.size >= 13)
+        assertTrue(SoundCatalog.tracks.size >= 21)
+        assertNotNull(SoundCatalog.byId("nat_wind"))
+        assertNotNull(SoundCatalog.byId("nat_fireplace"))
 
         SoundCatalog.tracks.forEach { spec ->
             val pcm = synth.renderStereoFrames(
@@ -147,44 +164,54 @@ class SakinaUnitTests {
     }
 
     @Test
-    fun localization_supportsAllSixLanguagesAndRtl() {
+    fun localization_supportsOnlyArabicAndEnglishWithProperDirections() {
+        assertEquals(listOf(AppLanguage.AR, AppLanguage.EN), AppLanguage.entries)
         assertEquals(LayoutDirection.Rtl, AppLanguage.AR.layoutDirection)
-        assertEquals(LayoutDirection.Rtl, AppLanguage.UR.layoutDirection)
         assertEquals(LayoutDirection.Ltr, AppLanguage.EN.layoutDirection)
-        assertEquals(LayoutDirection.Ltr, AppLanguage.FR.layoutDirection)
-        assertEquals(LayoutDirection.Ltr, AppLanguage.ES.layoutDirection)
-        assertEquals(LayoutDirection.Ltr, AppLanguage.TR.layoutDirection)
+        assertEquals(AppLanguage.AR, AppLanguage.fromCode("fr"))
 
         AppLanguage.entries.forEach { lang ->
             val s = Localization.strings(lang)
             assertTrue(s.medicalDisclaimer.isNotBlank())
             assertTrue(s.soundDisclaimer.isNotBlank())
+            assertEquals(5, s.defaultTaskPairs.size)
             assertEquals(6, CognitiveDistortions.listFor(lang).size)
+            assertTrue(CognitiveDistortions.listFor(lang).all { it.id.isNotBlank() })
         }
     }
 
     @Test
-    fun helplines_andWeeklySummary_workCorrectly() {
+    fun helplines_andReports_workWithPrivacyRedaction() {
         val eg = HelplineCatalog.forCountry("EG")
         assertTrue(eg.lines.any { it.number == "123" })
         assertTrue(eg.lines.any { it.number == "08008880700" })
 
         val now = System.currentTimeMillis()
-        val summary = ReportExporter.computeWeeklySummary(
-            moods = listOf(
-                MoodEntry(dateIso = "2026-12-01", timestamp = now, moodScore = 4, anxietyLevel = 3, energyLevel = 7, tagsCsv = "sleep,health"),
-                MoodEntry(dateIso = "2026-11-30", timestamp = now - 86_400_000L, moodScore = 2, anxietyLevel = 7, energyLevel = 4, tagsCsv = "work,sleep")
-            ),
-            sleepEntries = listOf(
-                SleepEntry(dateIso = "2026-12-01", timestamp = now, bedTime = "23:00", wakeTime = "07:00", durationHours = 8.0f, awakenings = 0, quality = 4, hadCaffeine = false, usedPhone = false)
-            )
+        val moods = listOf(
+            MoodEntry(dateIso = "2026-12-01", timestamp = now, moodScore = 4, anxietyLevel = 3, energyLevel = 7, tagsCsv = "sleep,health"),
+            MoodEntry(dateIso = "2026-11-30", timestamp = now - 86_400_000L, moodScore = 2, anxietyLevel = 7, energyLevel = 4, tagsCsv = "work,sleep")
         )
+        val sleep = listOf(
+            SleepEntry(dateIso = "2026-12-01", timestamp = now, bedTime = "23:00", wakeTime = "07:00", durationHours = 8.0f, awakenings = 0, quality = 4, hadCaffeine = false, usedPhone = false)
+        )
+
+        val summary = ReportExporter.computeWeeklySummary(moods, sleep)
         assertEquals(2, summary.moodCount)
         assertEquals(1, summary.sleepCount)
         assertEquals("3.0", summary.avgMood)
         assertEquals("5.0", summary.avgAnxiety)
         assertEquals("8.0", summary.avgSleepHours)
         assertTrue(summary.topTags.contains("sleep"))
+
+        val redacted = ReportExporter.computeReportSummary(
+            moods = moods,
+            sleepEntries = sleep,
+            isMonthly = true,
+            lang = AppLanguage.EN,
+            privacyRedacted = true
+        )
+        assertTrue(redacted.isMonthly)
+        assertEquals("Hidden for privacy", redacted.topTags)
     }
 
     @Test
@@ -197,11 +224,15 @@ class SakinaUnitTests {
     }
 
     @Test
-    fun selfAssessments_coverDepressionAnxietyInsomniaAndAdhd() {
-        val allAr = SelfAssessmentsCatalog.getAll(AppLanguage.AR)
-        assertEquals(4, allAr.size)
+    fun selfAssessments_coverAllEightScreenersAndVerbatimJsonScoring() {
+        loadAssessmentsJsonFromWorkspace()
 
-        // Depression (PHQ-9) with positive item 9 triggers support banner
+        val allAr = SelfAssessmentsCatalog.getAll(AppLanguage.AR)
+        val allEn = SelfAssessmentsCatalog.getAll(AppLanguage.EN)
+        assertEquals(8, allAr.size)
+        assertEquals(8, allEn.size)
+
+        // PHQ-9 positive item 9 triggers immediateItem9Alert + support banner
         val depEval = SelfAssessmentsCatalog.evaluate(
             AssessmentType.DEPRESSION,
             listOf(1, 1, 1, 1, 0, 0, 0, 0, 1),
@@ -209,8 +240,9 @@ class SakinaUnitTests {
         )
         assertEquals(5, depEval.totalScore)
         assertTrue(depEval.showSupportBanner)
+        assertTrue(depEval.immediateItem9Alert)
 
-        // Anxiety (GAD-7)
+        // GAD-7
         val anxEval = SelfAssessmentsCatalog.evaluate(
             AssessmentType.ANXIETY,
             listOf(2, 2, 2, 2, 2, 2, 3),
@@ -220,7 +252,7 @@ class SakinaUnitTests {
         assertEquals("HIGH", anxEval.levelKey)
         assertTrue(anxEval.showSupportBanner)
 
-        // Insomnia (ISI)
+        // ISI
         val insEval = SelfAssessmentsCatalog.evaluate(
             AssessmentType.INSOMNIA,
             listOf(1, 1, 1, 2, 1, 1, 1),
@@ -229,12 +261,118 @@ class SakinaUnitTests {
         assertEquals(8, insEval.totalScore)
         assertEquals("MILD", insEval.levelKey)
 
-        // ADHD (ASRS-v1.1 Part A): Q1-Q3 >= 2, Q4-Q6 >= 3 -> 4 flagged triggers HIGH
+        // ADHD (ASRS-v1.1)
         val adhdEval = SelfAssessmentsCatalog.evaluate(
             AssessmentType.ADHD,
             listOf(2, 2, 2, 3, 1, 1),
             AppLanguage.AR
         )
         assertEquals("HIGH", adhdEval.levelKey)
+
+        // PSS-10: items 4,5,7,8 (0-based idx 3,4,6,7) reverse scored (0->4).
+        // If all non-reverse are 0 and reverse items are 0 -> score is 4 * 4 = 16 (MODERATE_UNOFFICIAL)
+        val pssEval = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.PSS10,
+            List(10) { 0 },
+            AppLanguage.EN
+        )
+        assertEquals(16, pssEval.totalScore)
+        assertEquals("MODERATE_UNOFFICIAL", pssEval.levelKey)
+        assertNotNull(pssEval.unofficialNote)
+
+        // WHO-5: raw 12 -> 48% (<50% cutoff)
+        val whoLow = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.WHO5,
+            listOf(3, 3, 2, 2, 2),
+            AppLanguage.EN
+        )
+        assertEquals(48, whoLow.totalScore)
+        assertEquals(12, whoLow.rawScore)
+        assertEquals("BELOW_CUTOFF", whoLow.levelKey)
+        assertTrue(whoLow.showSupportBanner)
+
+        // WHO-5: raw 15 -> 60%, all >= 2 -> AT_OR_ABOVE_CUTOFF, no support banner
+        val whoOk = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.WHO5,
+            listOf(3, 3, 3, 3, 3),
+            AppLanguage.AR
+        )
+        assertEquals(60, whoOk.totalScore)
+        assertEquals("AT_OR_ABOVE_CUTOFF", whoOk.levelKey)
+        assertFalse(whoOk.showSupportBanner)
+
+        // CBI Personal Burnout: <3 answers -> NON_RESPONDER; 3 answers of 75 -> 75 (HIGH_BURNOUT)
+        val cbiNonResponder = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.CBI_PERSONAL,
+            listOf(50, 75, null, null, null, null),
+            AppLanguage.AR
+        )
+        assertEquals("NON_RESPONDER", cbiNonResponder.levelKey)
+
+        val cbiHigh = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.CBI_PERSONAL,
+            listOf(75, 75, 75, null, null, null),
+            AppLanguage.EN
+        )
+        assertEquals(75, cbiHigh.totalScore)
+        assertEquals("HIGH_BURNOUT", cbiHigh.levelKey)
+
+        // Mini-SPIN: cutoff >= 6
+        val spinNeg = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.MINISPIN,
+            listOf(1, 2, 2),
+            AppLanguage.EN
+        )
+        assertEquals(5, spinNeg.totalScore)
+        assertEquals("NEGATIVE_SCREEN", spinNeg.levelKey)
+
+        val spinPos = SelfAssessmentsCatalog.evaluateNullable(
+            AssessmentType.MINISPIN,
+            listOf(2, 2, 2),
+            AppLanguage.AR
+        )
+        assertEquals(6, spinPos.totalScore)
+        assertEquals("POSITIVE_SCREEN", spinPos.levelKey)
+        assertTrue(spinPos.showSupportBanner)
+    }
+
+    @Test
+    fun insightsEngine_analyzesSleepAndMoodCorrelationsOffline() {
+        val sleep = listOf(
+            SleepEntry(dateIso = "2026-12-01", bedTime = "23:00", wakeTime = "07:00", durationHours = 8f, awakenings = 0, quality = 5, hadCaffeine = false, usedPhone = false),
+            SleepEntry(dateIso = "2026-12-02", bedTime = "23:00", wakeTime = "06:30", durationHours = 7.5f, awakenings = 1, quality = 4, hadCaffeine = false, usedPhone = false),
+            SleepEntry(dateIso = "2026-12-03", bedTime = "01:00", wakeTime = "06:00", durationHours = 5f, awakenings = 2, quality = 2, hadCaffeine = true, usedPhone = true)
+        )
+        val moods = listOf(
+            MoodEntry(dateIso = "2026-12-01", moodScore = 5, anxietyLevel = 2, energyLevel = 8, tagsCsv = "sleep"),
+            MoodEntry(dateIso = "2026-12-03", moodScore = 2, anxietyLevel = 8, energyLevel = 3, tagsCsv = "work")
+        )
+        val tasks = listOf(
+            BehavioralTask(title = "Walk", lastCompletedDateIso = "2026-12-01")
+        )
+        val insights = InsightsEngine.analyze(moods, sleep, tasks, AppLanguage.EN)
+        assertTrue(insights.any { it.id == "caffeine_sleep" })
+        assertTrue(insights.any { it.id == "phone_sleep" })
+        assertTrue(insights.any { it.id == "tasks_mood" })
+        assertTrue(insights.any { it.id.startsWith("top_tag_") })
+    }
+
+    @Test
+    fun backupEncryption_roundTripsWithCorrectPasswordAndRejectsWrongPassword() {
+        val sampleJson = """{"version":2,"moods":[{"moodScore":4}]}"""
+        val encrypted = SakinaSecurity.encryptBackupWithPassword(sampleJson, "SakinaPass!2026")
+        assertTrue(SakinaSecurity.isEncryptedBackupEnvelope(encrypted))
+        assertFalse(encrypted.contains("SakinaPass"))
+        assertFalse(encrypted.contains("moodScore"))
+
+        assertEquals(sampleJson, SakinaSecurity.decryptBackupWithPassword(encrypted, "SakinaPass!2026"))
+        assertNull(SakinaSecurity.decryptBackupWithPassword(encrypted, "WrongPass"))
+    }
+
+    @Test
+    fun calendarHelpers_handleLeapYearsAndMonthBoundaries() {
+        assertEquals(2, SakinaRepository.daysBetweenIso("2024-02-28", "2024-03-01"))
+        assertEquals(1, SakinaRepository.daysBetweenIso("2025-02-28", "2025-03-01"))
+        assertEquals("2026-02-28", SakinaRepository.dateDaysAgoIso(1, "2026-03-01"))
     }
 }

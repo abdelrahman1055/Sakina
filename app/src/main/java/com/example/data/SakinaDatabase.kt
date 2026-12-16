@@ -1,11 +1,17 @@
 package com.example.data
 
 import android.content.Context
+import android.os.Build
+import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.security.SakinaSecurity
+import kotlinx.coroutines.runBlocking
+import net.sqlcipher.database.SQLiteDatabase
+import net.sqlcipher.database.SupportFactory
 
 @Database(
     entities = [
@@ -15,19 +21,24 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WorryEntry::class,
         GratitudeEntry::class,
         BehavioralTask::class,
-        AssessmentResult::class
+        AssessmentResult::class,
+        SoundPreset::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class SakinaDatabase : RoomDatabase() {
     abstract fun sakinaDao(): SakinaDao
 
     companion object {
+        private const val TAG = "SakinaDatabase"
+        private const val PLAIN_DB_NAME = "sakina_local_db"
+        private const val SECURE_DB_NAME = "sakina_secure_db"
+
         @Volatile
         private var INSTANCE: SakinaDatabase? = null
 
-        private val MIGRATION_1_2 = object : Migration(1, 2) {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     """
@@ -45,17 +56,137 @@ abstract class SakinaDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `cbt_records` ADD COLUMN `distortionsCsv` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `cbt_records` ADD COLUMN `distressBefore` INTEGER")
+                db.execSQL("ALTER TABLE `cbt_records` ADD COLUMN `distressAfter` INTEGER")
+                db.execSQL("ALTER TABLE `behavioral_tasks` ADD COLUMN `taskKey` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `assessment_results` ADD COLUMN `answersJson` TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE `assessment_results` ADD COLUMN `isProvisional` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `sound_presets` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `tracksEncoded` TEXT NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
+        private fun isRobolectricHost(): Boolean =
+            Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+
         fun getInstance(context: Context): SakinaDatabase {
             return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    SakinaDatabase::class.java,
-                    "sakina_local_db"
-                )
-                    .addMigrations(MIGRATION_1_2)
+                INSTANCE?.let { return@synchronized it }
+                val appContext = context.applicationContext
+
+                if (isRobolectricHost()) {
+                    val testDb = Room.databaseBuilder(
+                        appContext,
+                        SakinaDatabase::class.java,
+                        PLAIN_DB_NAME
+                    )
+                        .allowMainThreadQueries()
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                        .build()
+                    INSTANCE = testDb
+                    return@synchronized testDb
+                }
+
+                val passphrase = SakinaSecurity.getOrCreateDbPassphrase(appContext)
+                SQLiteDatabase.loadLibs(appContext)
+
+                val usePlainFallback = !migratePlainDbToEncryptedIfNeeded(appContext, passphrase)
+                val db = if (usePlainFallback) {
+                    Room.databaseBuilder(appContext, SakinaDatabase::class.java, PLAIN_DB_NAME)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                        .build()
+                } else {
+                    Room.databaseBuilder(appContext, SakinaDatabase::class.java, SECURE_DB_NAME)
+                        .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                        .build()
+                }
+                INSTANCE = db
+                db
+            }
+        }
+
+        /**
+         * Safely migrates any legacy unencrypted [PLAIN_DB_NAME] into [SECURE_DB_NAME]
+         * without deleting the old database until all tables are verified in the encrypted copy.
+         */
+        private fun migratePlainDbToEncryptedIfNeeded(context: Context, passphrase: ByteArray): Boolean {
+            val plainFile = context.getDatabasePath(PLAIN_DB_NAME)
+            val secureFile = context.getDatabasePath(SECURE_DB_NAME)
+            if (!plainFile.exists() || secureFile.exists()) {
+                return true
+            }
+
+            var oldDb: SakinaDatabase? = null
+            var newDb: SakinaDatabase? = null
+            return try {
+                oldDb = Room.databaseBuilder(context, SakinaDatabase::class.java, PLAIN_DB_NAME)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
-                INSTANCE = instance
-                instance
+                newDb = Room.databaseBuilder(context, SakinaDatabase::class.java, SECURE_DB_NAME)
+                    .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .build()
+
+                val oldDao = oldDb.sakinaDao()
+                val newDao = newDb.sakinaDao()
+
+                runBlocking {
+                    val moods = oldDao.getAllMoodsOnce()
+                    val sleep = oldDao.getAllSleepOnce()
+                    val cbt = oldDao.getAllCbtOnce()
+                    val worries = oldDao.getAllWorriesOnce()
+                    val gratitude = oldDao.getAllGratitudeOnce()
+                    val tasks = oldDao.getAllTasksOnce()
+                    val assessments = oldDao.getAllAssessmentsOnce()
+                    val presets = oldDao.getAllSoundPresetsOnce()
+
+                    newDao.importBundleTransaction(
+                        replaceExisting = true,
+                        moods = moods,
+                        sleepEntries = sleep,
+                        cbtRecords = cbt,
+                        worries = worries,
+                        gratitude = gratitude,
+                        assessments = assessments,
+                        presets = presets
+                    )
+                    tasks.forEach { newDao.insertTask(it) }
+
+                    check(newDao.getAllMoodsOnce().size == moods.size) { "Mood count mismatch" }
+                    check(newDao.getAllSleepOnce().size == sleep.size) { "Sleep count mismatch" }
+                    check(newDao.getAllCbtOnce().size == cbt.size) { "CBT count mismatch" }
+                    check(newDao.getAllWorriesOnce().size == worries.size) { "Worry count mismatch" }
+                    check(newDao.getAllGratitudeOnce().size == gratitude.size) { "Gratitude count mismatch" }
+                    check(newDao.getAllTasksOnce().size == tasks.size) { "Task count mismatch" }
+                    check(newDao.getAllAssessmentsOnce().size == assessments.size) { "Assessment count mismatch" }
+                }
+
+                oldDb.close()
+                newDb.close()
+                oldDb = null
+                newDb = null
+
+                // Only remove the old unencrypted files after full verification succeeds.
+                context.deleteDatabase(PLAIN_DB_NAME)
+                true
+            } catch (t: Throwable) {
+                Log.e(TAG, "Plain-to-SQLCipher migration failed; preserving original database safely", t)
+                runCatching { oldDb?.close() }
+                runCatching { newDb?.close() }
+                runCatching { context.deleteDatabase(SECURE_DB_NAME) }
+                false
             }
         }
     }

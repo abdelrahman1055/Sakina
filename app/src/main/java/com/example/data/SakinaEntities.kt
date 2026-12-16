@@ -37,7 +37,10 @@ data class CbtRecord(
     val situation: String,
     val automaticThought: String,
     val feeling: String,
-    val balancedThought: String
+    val balancedThought: String,
+    val distortionsCsv: String = "",
+    val distressBefore: Int? = null,
+    val distressAfter: Int? = null
 )
 
 @Entity(tableName = "worry_entries")
@@ -64,16 +67,27 @@ data class BehavioralTask(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
     val isCustom: Boolean = false,
-    val lastCompletedDateIso: String? = null
+    val lastCompletedDateIso: String? = null,
+    val taskKey: String = ""
 )
 
 @Entity(tableName = "assessment_results")
 data class AssessmentResult(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val type: String,          // DEPRESSION, ANXIETY, INSOMNIA, ADHD
+    val type: String,          // DEPRESSION, ANXIETY, INSOMNIA, ADHD, PSS10, WHO5, CBI_PERSONAL, MINISPIN
     val score: Int,
     val maxScore: Int,
-    val levelKey: String,      // MINIMAL, MILD, MODERATE, HIGH
+    val levelKey: String,      // MINIMAL, MILD, MODERATE, HIGH, NON_RESPONDER, etc.
     val dateIso: String,
-    val timestamp: Long = System.currentTimeMillis()
+    val timestamp: Long = System.currentTimeMillis(),
+    val answersJson: String = "",
+    val isProvisional: Boolean = false
+)
+
+@Entity(tableName = "sound_presets")
+data class SoundPreset(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val tracksEncoded: String, // e.g. "freq_432=0.45;nat_rain=0.60"
+    val createdAt: Long = System.currentTimeMillis()
 )

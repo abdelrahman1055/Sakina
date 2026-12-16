@@ -1,5 +1,6 @@
 package com.example.i18n
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.LayoutDirection
 
 enum class AppLanguage(
@@ -7,12 +8,8 @@ enum class AppLanguage(
     val displayName: String,
     val layoutDirection: LayoutDirection
 ) {
-    AR("ar", "العربية (عامية)", LayoutDirection.Rtl),
-    EN("en", "English", LayoutDirection.Ltr),
-    FR("fr", "Français", LayoutDirection.Ltr),
-    ES("es", "Español", LayoutDirection.Ltr),
-    TR("tr", "Türkçe", LayoutDirection.Ltr),
-    UR("ur", "اردو", LayoutDirection.Rtl);
+    AR("ar", "العربية", LayoutDirection.Rtl),
+    EN("en", "English", LayoutDirection.Ltr);
 
     companion object {
         fun fromCode(code: String?): AppLanguage =
@@ -20,708 +17,823 @@ enum class AppLanguage(
     }
 }
 
-data class SakinaStrings(
-    val appName: String,
-    val appTagline: String,
-    val disclaimerBadge: String,
-    val medicalDisclaimer: String,
-    val continueBtn: String,
-    val navHome: String,
-    val navMood: String,
-    val navSleep: String,
-    val navSounds: String,
-    val navTools: String,
-    val navSettings: String,
-    val sosBadge: String,
-    val sosTitle: String,
-    val enterPin: String,
-    val unlock: String,
-    val useBiometric: String,
-    val wrongPin: String,
-    val homeWelcomeTitle: String,
-    val homeWelcomeSubtitle: String,
-    val logMoodAction: String,
-    val sleepMode: String,
-    val quickSummary: String,
-    val noMoodYet: String,
-    val noSleepYet: String,
-    val streakLabel: String,
-    val daysUnit: String,
-    val hoursUnit: String,
-    val recommendedForYou: String,
-    val recLowMoodTitle: String,
-    val recLowMoodSubtitle: String,
-    val recNeutralTitle: String,
-    val recNeutralSubtitle: String,
-    val recPositiveTitle: String,
-    val recPositiveSubtitle: String,
-    val recBreath478Title: String,
-    val recBreath478Desc: String,
-    val recBreath46Title: String,
-    val recBreath46Desc: String,
-    val recCbtTitle: String,
-    val recCbtDesc: String,
-    val recSoundCalmTitle: String,
-    val recSoundCalmDesc: String,
-    val recGratitudeTitle: String,
-    val recGratitudeDesc: String,
-    val recActivationTitle: String,
-    val recActivationDesc: String,
-    val recSleepPrepTitle: String,
-    val recSleepPrepDesc: String,
-    val openTool: String,
-    val moodPrompt: String,
-    val anxietyLevel: String,
-    val energyLevel: String,
-    val tagsLabel: String,
-    val tagWork: String,
-    val tagFamily: String,
-    val tagHealth: String,
-    val tagSleep: String,
-    val noteOptional: String,
-    val notePlaceholder: String,
-    val save: String,
-    val savedGently: String,
-    val moodTrendTitle: String,
-    val moodChartLegendMood: String,
-    val moodChartLegendAnxiety: String,
-    val emptyChartMood: String,
-    val sleepLogTitle: String,
-    val bedTime: String,
-    val wakeTime: String,
-    val awakenings: String,
-    val sleepQuality: String,
-    val caffeineBefore: String,
-    val phoneBefore: String,
-    val sleepChartTitle: String,
-    val weekly: String,
-    val monthly: String,
-    val emptyChartSleep: String,
-    val sleepModeHint: String,
-    val exitSleepMode: String,
-    val cancelTimer: String,
-    val timerMinutes: String,
-    val breathTitle: String,
-    val breath46: String,
-    val breathBox: String,
-    val breath478: String,
-    val breathIn: String,
-    val breathHold: String,
-    val breathOut: String,
-    val breathReady: String,
-    val vibrateCue: String,
-    val start: String,
-    val stop: String,
-    val soundMixerTitle: String,
-    val soundDisclaimer: String,
-    val stopAll: String,
-    val headphoneHint: String,
-    val groupNature: String,
-    val groupFreq: String,
-    val groupBinaural: String,
-    val play: String,
-    val pause: String,
-    val cbtTitle: String,
-    val cbtSituation: String,
-    val cbtThought: String,
-    val cbtFeeling: String,
-    val cbtBalanced: String,
-    val cbtDistortionsTitle: String,
-    val cbtPastRecords: String,
-    val worryTitle: String,
-    val worrySubtitle: String,
-    val worryPlaceholder: String,
-    val worryControllable: String,
-    val worryUncontrollable: String,
-    val worryTimerStart: String,
-    val worryTimerPause: String,
-    val worryTimerDone: String,
-    val activationTitle: String,
-    val activationSubtitle: String,
-    val addCustomTask: String,
-    val add: String,
-    val defaultTasks: List<String>,
-    val gratitudeTitle: String,
-    val gratitudeSubtitle: String,
-    val gratitudePlaceholder: String,
-    val gratitudeHistory: String,
-    val sosSafeHeadline: String,
-    val sosSafeSub: String,
-    val sosGroundingTitle: String,
-    val sosGroundingSteps: List<String>,
-    val sosFastBreath: String,
-    val emergencyTitle: String,
-    val emergencySupportMsg: String,
-    val selectCountry: String,
-    val callNow: String,
-    val gentleCareTitle: String,
-    val lowMoodAlertText: String,
-    val viewHelplines: String,
-    val close: String,
-    val reportTitle: String,
-    val reportSubtitle: String,
-    val avgMood: String,
-    val avgAnxiety: String,
-    val avgSleep: String,
-    val avgQuality: String,
-    val topTags: String,
-    val exportPdf: String,
-    val exportImage: String,
-    val reportNotice: String,
-    val assessmentsTitle: String,
-    val assessmentsSubtitle: String,
-    val assessmentDisclaimer: String,
-    val assessmentStart: String,
-    val assessmentNext: String,
-    val assessmentFinish: String,
-    val assessmentResultTitle: String,
-    val assessmentHistoryTitle: String,
-    val assessmentRetake: String,
-    val settingsTitle: String,
-    val languageLabel: String,
-    val themeLabel: String,
-    val themeMidnight: String,
-    val themeTwilight: String,
-    val themeLight: String,
-    val remindersTitle: String,
-    val remindersSub: String,
-    val remBedtime: String,
-    val remMood: String,
-    val remMeds: String,
-    val saveReminders: String,
-    val privacyTitle: String,
-    val privacySub: String,
-    val setPinLabel: String,
-    val setPinBtn: String,
-    val clearPinBtn: String,
-    val biometricEnable: String,
-    val exportBackup: String,
-    val importBackup: String,
-    val wipeAllData: String,
-    val wipeConfirmTitle: String,
-    val wipeConfirmBody: String,
-    val confirmDelete: String,
-    val cancel: String,
-    val privacyPolicyTitle: String,
-    val privacyPolicyBody: String,
-    val backLabel: String,
-    val audioTest: String = "تجربة الصوت",
-    val audioBackgroundHint: String = "الصوت بيكمل لو الشاشة قفلت أو التطبيق في الخلفية.",
-    val audioErrorTitle: String = "مشكلة في الصوت"
-)
+@Immutable
+interface SakinaStrings {
+    val appName: String
+    val appTagline: String
+    val disclaimerBadge: String
+    val medicalDisclaimer: String
+    val continueBtn: String
+    val goalTitle: String
+    val goalSubtitle: String
+    val goalSleep: String
+    val goalAnxiety: String
+    val goalMood: String
+    val goalRoutine: String
+    val goalStartBtn: String
+    val navHome: String
+    val navMood: String
+    val navSleep: String
+    val navSounds: String
+    val navTools: String
+    val navSettings: String
+    val sosBadge: String
+    val sosTitle: String
+    val enterPin: String
+    val unlock: String
+    val useBiometric: String
+    val wrongPin: String
+    val lockoutWaitTemplate: String
+    val tempLocked: String
+    val homeWelcomeTitle: String
+    val homeWelcomeSubtitle: String
+    val logMoodAction: String
+    val sleepMode: String
+    val quickSummary: String
+    val noMoodYet: String
+    val noSleepYet: String
+    val streakLabel: String
+    val daysUnit: String
+    val hoursUnit: String
+    val recommendedForYou: String
+    val recLowMoodTitle: String
+    val recLowMoodSubtitle: String
+    val recNeutralTitle: String
+    val recNeutralSubtitle: String
+    val recPositiveTitle: String
+    val recPositiveSubtitle: String
+    val recBreath478Title: String
+    val recBreath478Desc: String
+    val recBreath46Title: String
+    val recBreath46Desc: String
+    val recCbtTitle: String
+    val recCbtDesc: String
+    val recSoundCalmTitle: String
+    val recSoundCalmDesc: String
+    val recGratitudeTitle: String
+    val recGratitudeDesc: String
+    val recActivationTitle: String
+    val recActivationDesc: String
+    val recSleepPrepTitle: String
+    val recSleepPrepDesc: String
+    val openTool: String
+    val insightsTitle: String
+    val insightsEmpty: String
+    val moodPrompt: String
+    val anxietyLevel: String
+    val energyLevel: String
+    val tagsLabel: String
+    val tagWork: String
+    val tagFamily: String
+    val tagHealth: String
+    val tagSleep: String
+    val noteOptional: String
+    val notePlaceholder: String
+    val save: String
+    val updateBtn: String
+    val savedGently: String
+    val moodTrendTitle: String
+    val moodChartLegendMood: String
+    val moodChartLegendAnxiety: String
+    val emptyChartMood: String
+    val recentEntries: String
+    val selectDate: String
+    val todayLabel: String
+    val edit: String
+    val delete: String
+    val cancelEdit: String
+    val sleepLogTitle: String
+    val bedTime: String
+    val wakeTime: String
+    val awakenings: String
+    val sleepQuality: String
+    val caffeineBefore: String
+    val phoneBefore: String
+    val sleepChartTitle: String
+    val weekly: String
+    val monthly: String
+    val emptyChartSleep: String
+    val sleepModeHint: String
+    val exitSleepMode: String
+    val cancelTimer: String
+    val timerMinutes: String
+    val breathTitle: String
+    val breath46: String
+    val breathBox: String
+    val breath478: String
+    val breathIn: String
+    val breathHold: String
+    val breathOut: String
+    val breathReady: String
+    val vibrateCue: String
+    val chimeCue: String
+    val breathDurationLabel: String
+    val breathDur2: String
+    val breathDur5: String
+    val breathDur10: String
+    val breathDurContinuous: String
+    val breathCompletedMsg: String
+    val distressBefore: String
+    val distressAfter: String
+    val start: String
+    val stop: String
+    val soundMixerTitle: String
+    val soundDisclaimer: String
+    val stopAll: String
+    val headphoneHint: String
+    val groupNature: String
+    val groupFreq: String
+    val groupBinaural: String
+    val play: String
+    val pause: String
+    val savedPresetsTitle: String
+    val savePresetBtn: String
+    val presetNameLabel: String
+    val noPresetsYet: String
+    val cbtTitle: String
+    val cbtSituation: String
+    val cbtThought: String
+    val cbtFeeling: String
+    val cbtBalanced: String
+    val cbtDistortionsTitle: String
+    val cbtDistortionsHint: String
+    val cbtGuideQuestionsTitle: String
+    val cbtGuideEvidence: String
+    val cbtGuideFriend: String
+    val cbtPastRecords: String
+    val worryTitle: String
+    val worrySubtitle: String
+    val worryPlaceholder: String
+    val worryControllable: String
+    val worryUncontrollable: String
+    val worryTimerStart: String
+    val worryTimerPause: String
+    val worryTimerDone: String
+    val activationTitle: String
+    val activationSubtitle: String
+    val addCustomTask: String
+    val add: String
+    val defaultTaskPairs: List<Pair<String, String>>
+    val defaultTasks: List<String>
+    val gratitudeTitle: String
+    val gratitudeSubtitle: String
+    val gratitudePlaceholder: String
+    val gratitudeHistory: String
+    val pmrTitle: String
+    val pmrSubtitle: String
+    val pmrStart: String
+    val pmrStop: String
+    val pmrTenseLabel: String
+    val pmrReleaseLabel: String
+    val pmrDone: String
+    val sosSafeHeadline: String
+    val sosSafeSub: String
+    val sosGroundingTitle: String
+    val sosGroundingSteps: List<String>
+    val sosFastBreath: String
+    val emergencyTitle: String
+    val emergencySupportMsg: String
+    val selectCountry: String
+    val callNow: String
+    val gentleCareTitle: String
+    val lowMoodAlertText: String
+    val viewHelplines: String
+    val close: String
+    val reportTitle: String
+    val reportMonthlyTitle: String
+    val reportSubtitle: String
+    val avgMood: String
+    val avgAnxiety: String
+    val avgSleep: String
+    val avgQuality: String
+    val topTags: String
+    val reportPrivacyToggle: String
+    val reportAssessmentsTitle: String
+    val exportPdf: String
+    val exportImage: String
+    val reportNotice: String
+    val assessmentsTitle: String
+    val assessmentsSubtitle: String
+    val assessmentDisclaimer: String
+    val assessmentStart: String
+    val assessmentNext: String
+    val assessmentFinish: String
+    val assessmentSkip: String
+    val assessmentResultTitle: String
+    val assessmentHistoryTitle: String
+    val assessmentTrendsTitle: String
+    val assessmentFilterAll: String
+    val assessmentRetake: String
+    val assessmentCitationLabel: String
+    val assessmentUnofficialTitle: String
+    val assessmentProvisionalBadge: String
+    val assessmentTranslationOursBadge: String
+    val phq9ImmediateSupport: String
+    val settingsTitle: String
+    val languageLabel: String
+    val themeLabel: String
+    val themeMidnight: String
+    val themeTwilight: String
+    val themeLight: String
+    val remindersTitle: String
+    val remindersSub: String
+    val remBedtime: String
+    val remMood: String
+    val remMeds: String
+    val remBreathing: String
+    val saveReminders: String
+    val privacyTitle: String
+    val privacySub: String
+    val setPinLabel: String
+    val setPinBtn: String
+    val clearPinBtn: String
+    val biometricEnable: String
+    val blockScreenshotsLabel: String
+    val privacyNotifLabel: String
+    val exportBackup: String
+    val importBackup: String
+    val backupPasswordTitle: String
+    val backupPasswordHint: String
+    val backupEncryptBtn: String
+    val backupPlainBtn: String
+    val backupEnterPassword: String
+    val backupImportTitle: String
+    val backupMergeBtn: String
+    val backupReplaceBtn: String
+    val backupInvalidMsg: String
+    val wipeAllData: String
+    val wipeConfirmTitle: String
+    val wipeConfirmBody: String
+    val confirmDelete: String
+    val cancel: String
+    val privacyPolicyTitle: String
+    val privacyPolicyBody: String
+    val aboutAppTitle: String
+    val backLabel: String
+    val audioTest: String
+    val audioBackgroundHint: String
+    val audioErrorTitle: String
+    val tapPointHint: String
+
+    fun localizedTaskTitle(taskKey: String, fallback: String): String =
+        defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
+}
 
 object Localization {
-    private val ar = SakinaStrings(
-        appName = "سكينة",
-        appTagline = "مساحتك الهادية للدعم النفسي والنوم",
-        disclaimerBadge = "تنبيه مهم أوي",
-        medicalDisclaimer = "تطبيق «سكينة» معمول عشان يساعدك تهدى وتتابع نفسك بس، ومش علاج طبي ولا بديل أبداً عن الدكتور أو المختص النفسي. التطبيق مش بيشخّص أي مرض ومش بيوصف أي دوا أو جرعة.",
-        continueBtn = "تمام فهمت، يلا نكمل",
-        navHome = "الرئيسية",
-        navMood = "المزاج",
-        navSleep = "النوم",
-        navSounds = "الأصوات",
-        navTools = "التمارين",
-        navSettings = "الإعدادات",
-        sosBadge = "تهدئة SOS",
-        sosTitle = "تهدئة سريعة (SOS)",
-        enterPin = "اكتب رمز القفل",
-        unlock = "فتح",
-        useBiometric = "افتح بالبصمة",
-        wrongPin = "الرمز ده غلط، جرب تاني",
-        homeWelcomeTitle = "أهلاً بيك في مساحتك الهادية",
-        homeWelcomeSubtitle = "خد نفس بالراحة. أي خطوة صغيرة بتعملها عشان تهتم بنفسك بتفرق بجد.",
-        logMoodAction = "سجّل مزاجك",
-        sleepMode = "وضع النوم",
-        quickSummary = "ملخص سريع ليومك",
-        noMoodYet = "لسه مسجلتش مزاجك النهارده",
-        noSleepYet = "لسه مسجلتش نومك",
-        streakLabel = "أيام الاستمرار",
-        daysUnit = "أيام",
-        hoursUnit = "ساعة",
-        recommendedForYou = "مقترح ليك دلوقتي",
-        recLowMoodTitle = "حاجات هادية تسندك دلوقتي",
-        recLowMoodSubtitle = "حسب آخر تسجيل ليك، التمارين دي ممكن تريحك وتهدّي بالك:",
-        recNeutralTitle = "خطوات بسيطة تنشط يومك",
-        recNeutralSubtitle = "مزاجك متوازن دلوقتي — جرب حاجة لطيفة من دول:",
-        recPositiveTitle = "حافظ على هدوءك",
-        recPositiveSubtitle = "إنت في حالة كويسة، كملها بالامتنان أو جهّز نفسك لنوم مريح:",
-        recBreath478Title = "تمرين تنفس 4-7-8",
-        recBreath478Desc = "بيهدّي الأعصاب ويفك التوتر والقلق بسرعة.",
-        recBreath46Title = "تمرين تنفس 4-6 الهادي",
-        recBreath46Desc = "الزفير الأطول بيريح الجسم ويقلل الضغط بالتدريج.",
-        recCbtTitle = "سجل الأفكار (CBT)",
-        recCbtDesc = "فصّص الفكرة اللي مضايقاك وبدّلها بنظرة أهدى وأقرب للواقع.",
-        recSoundCalmTitle = "أصوات هادية (432 هرتز + مطر)",
-        recSoundCalmDesc = "ميكس صوتي مريح يصفّي دماغك ويقلل الدوشة.",
-        recGratitudeTitle = "يوميات الامتنان",
-        recGratitudeDesc = "اكتب 3 حاجات بسيطة مبسوط بوجودهم النهارده.",
-        recActivationTitle = "تنشيط سلوكي بسيط",
-        recActivationDesc = "خطوة صغيرة زي مشي 10 دقايق أو قعدة في الشمس ترفع طاقتك.",
-        recSleepPrepTitle = "وضع النوم الهادي",
-        recSleepPrepDesc = "شاشة سودا خافتة بمؤقت يطفّي الصوت بالراحة عشان تنام أعمق.",
-        openTool = "ابدأ",
-        moodPrompt = "إزيك دلوقتي؟ حاسس بإيه؟",
-        anxietyLevel = "مستوى القلق (1 - 10)",
-        energyLevel = "مستوى الطاقة (1 - 10)",
-        tagsLabel = "ايه السبب أو الجو العام؟",
-        tagWork = "شغل",
-        tagFamily = "عيلة",
-        tagHealth = "صحة",
-        tagSleep = "نوم",
-        noteOptional = "كلمة لنفسك (اختياري)",
-        notePlaceholder = "فضفض براحتك، كل ده محفوظ على موبايلك بس...",
-        save = "احفظ",
-        savedGently = "اتحفظ بالراحة ✓",
-        moodTrendTitle = "تغيّر المزاج والقلق",
-        moodChartLegendMood = "المزاج (1-5)",
-        moodChartLegendAnxiety = "القلق (1-10)",
-        emptyChartMood = "سجّل مزاجك عشان الرسم البياني يظهر هنا",
-        sleepLogTitle = "متابعة النوم",
-        bedTime = "نمت الساعة كام",
-        wakeTime = "صحيت الساعة كام",
-        awakenings = "صحيت كام مرة بالليل",
-        sleepQuality = "جودة نومك (1 - 5)",
-        caffeineBefore = "شربت قهوة أو كافيين قبل النوم",
-        phoneBefore = "استخدمت الموبايل قبل النوم",
-        sleepChartTitle = "رسم النوم البياني",
-        weekly = "أسبوعي",
-        monthly = "شهري",
-        emptyChartSleep = "سجّل نومك عشان تشوف الرسم الأسبوعي والشهري",
-        sleepModeHint = "شاشة خافتة جداً — الصوت هيوطى ويقفل لوحده لما الوقت يخلص",
-        exitSleepMode = "اخرج من وضع النوم",
-        cancelTimer = "إلغاء المؤقت",
-        timerMinutes = "دقيقة",
-        breathTitle = "تنفس وتهدئة",
-        breath46 = "تنفس 4-6",
-        breathBox = "تنفس الصندوق 4-4-4-4",
-        breath478 = "تنفس 4-7-8",
-        breathIn = "خد نفس بالراحة",
-        breathHold = "اكتم النفس شوية",
-        breathOut = "طلّع النفس بهدوء",
-        breathReady = "جاهز",
-        vibrateCue = "هزة خفيفة مع كل خطوة",
-        start = "ابدأ",
-        stop = "وقّف",
-        soundMixerTitle = "مازج الأصوات الهادية",
-        soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض.",
-        stopAll = "وقّف الكل",
-        headphoneHint = "الأحسن تلبس سماعات الأذن عشان تسمع موجات Binaural Beats صح.",
-        groupNature = "أصوات طبيعية وضوضاء هادية",
-        groupFreq = "نغمات نقية بترددات معينة",
-        groupBinaural = "موجات Binaural Beats",
-        play = "شغّل",
-        pause = "وقّف",
-        cbtTitle = "تمارين CBT وسجل الأفكار",
-        cbtSituation = "ايه اللي حصل؟ (الموقف)",
-        cbtThought = "ايه الفكرة اللي جت في دماغك علطول؟",
-        cbtFeeling = "حسيت بإيه وقتها؟",
-        cbtBalanced = "ايه الفكرة الأهدى والأكتر توازناً؟",
-        cbtDistortionsTitle = "أخطاء التفكير المنتشرة",
-        cbtPastRecords = "اللي سجلته قبل كده",
-        worryTitle = "تفريغ القلق (10 دقايق)",
-        worrySubtitle = "خد 10 دقايق اكتب فيهم اللي قلقك وصنّفه عشان تريح دماغك باقي اليوم.",
-        worryPlaceholder = "ايه اللي شاغل بالك ومقلقك دلوقتي؟",
-        worryControllable = "أقدر أتحكم فيه",
-        worryUncontrollable = "مش في إيدي",
-        worryTimerStart = "ابدأ 10 دقايق",
-        worryTimerPause = "وقّف مؤقت",
-        worryTimerDone = "الوقت خلص — سيب القلق دلوقتي وارتاح",
-        activationTitle = "تنشيط سلوكي يومي",
-        activationSubtitle = "حاجات صغيرة أوي بس بتكسر الكسل وتحسسك بالإنجاز من غير ضغط.",
-        addCustomTask = "زوّد مهمة صغيرة من عندك",
-        add = "إضافة",
-        defaultTasks = listOf(
+    private object ArSakinaStrings : SakinaStrings {
+        override val appName = "سكينة"
+        override val appTagline = "مساحتك الهادية للدعم النفسي والنوم"
+        override val disclaimerBadge = "تنبيه مهم"
+        override val medicalDisclaimer = "تطبيق «سكينة» معمول عشان يساعدك تهدى وتتابع نفسك بس، ومش علاج طبي ولا بديل أبداً عن الدكتور أو المختص النفسي. التطبيق مش بيشخّص أي مرض ومش بيوصف أي دوا أو جرعة."
+        override val continueBtn = "تمام فهمت، يلا نكمل"
+        override val goalTitle = "إيه أكتر حاجة نفسك تهتم بيها دلوقتي؟"
+        override val goalSubtitle = "اختيارك هيرتّبلك الشاشة الرئيسية على حسب أولويتك، وتقدر تغيره في أي وقت."
+        override val goalSleep = "نوم أهدى وأعمق"
+        override val goalAnxiety = "تهدئة القلق والتوتر"
+        override val goalMood = "متابعة المزاج والمشاعر"
+        override val goalRoutine = "بناء روتين يومي بسيط"
+        override val goalStartBtn = "ابدأ مساحتك"
+        override val navHome = "الرئيسية"
+        override val navMood = "المزاج"
+        override val navSleep = "النوم"
+        override val navSounds = "الأصوات"
+        override val navTools = "التمارين"
+        override val navSettings = "الإعدادات"
+        override val sosBadge = "تهدئة SOS"
+        override val sosTitle = "تهدئة سريعة (SOS)"
+        override val enterPin = "اكتب رمز القفل"
+        override val unlock = "فتح"
+        override val useBiometric = "افتح بالبصمة"
+        override val wrongPin = "الرمز غلط، جرب تاني"
+        override val lockoutWaitTemplate = "محاولات غلط كتير. استنى %d ثانية..."
+        override val tempLocked = "مقفول مؤقتاً"
+        override val homeWelcomeTitle = "أهلاً بيك في مساحتك الهادية"
+        override val homeWelcomeSubtitle = "خد نفس بالراحة. أي خطوة صغيرة بتعملها عشان تهتم بنفسك بتفرق بجد."
+        override val logMoodAction = "سجّل مزاجك"
+        override val sleepMode = "وضع النوم"
+        override val quickSummary = "ملخص سريع ليومك"
+        override val noMoodYet = "لسه مسجلتش مزاجك النهارده"
+        override val noSleepYet = "لسه مسجلتش نومك"
+        override val streakLabel = "أيام الاستمرار"
+        override val daysUnit = "أيام"
+        override val hoursUnit = "ساعة"
+        override val recommendedForYou = "مقترح ليك دلوقتي"
+        override val recLowMoodTitle = "حاجات هادية تسندك دلوقتي"
+        override val recLowMoodSubtitle = "حسب آخر تسجيل ليك، التمارين دي ممكن تريحك وتهدّي بالك:"
+        override val recNeutralTitle = "خطوات بسيطة تنشط يومك"
+        override val recNeutralSubtitle = "مزاجك متوازن دلوقتي — جرب حاجة لطيفة من دول:"
+        override val recPositiveTitle = "حافظ على هدوءك"
+        override val recPositiveSubtitle = "إنت في حالة كويسة، كملها بالامتنان أو جهّز نفسك لنوم مريح:"
+        override val recBreath478Title = "تمرين تنفس 4-7-8"
+        override val recBreath478Desc = "بيهدّي الأعصاب ويفك التوتر والقلق بسرعة."
+        override val recBreath46Title = "تمرين تنفس 4-6 الهادي"
+        override val recBreath46Desc = "الزفير الأطول بيريح الجسم ويقلل الضغط بالتدريج."
+        override val recCbtTitle = "سجل الأفكار (CBT)"
+        override val recCbtDesc = "فصّص الفكرة اللي مضايقاك وبدّلها بنظرة أهدى وأقرب للواقع."
+        override val recSoundCalmTitle = "أصوات هادية (432 هرتز + مطر)"
+        override val recSoundCalmDesc = "ميكس صوتي مريح يصفّي دماغك ويقلل الدوشة."
+        override val recGratitudeTitle = "يوميات الامتنان"
+        override val recGratitudeDesc = "اكتب 3 حاجات بسيطة مبسوط بوجودهم النهارده."
+        override val recActivationTitle = "تنشيط سلوكي بسيط"
+        override val recActivationDesc = "خطوة صغيرة زي مشي 10 دقايق أو قعدة في الشمس ترفع طاقتك."
+        override val recSleepPrepTitle = "وضع النوم الهادي"
+        override val recSleepPrepDesc = "شاشة سودا خافتة بمؤقت يطفّي الصوت بالراحة عشان تنام أعمق."
+        override val openTool = "ابدأ"
+        override val insightsTitle = "أنماط وملاحظات من سجلاتك"
+        override val insightsEmpty = "سجّل مزاجك ونومك كام يوم عشان تبان لك الأنماط المرتبطة براحتك هنا."
+        override val moodPrompt = "إزيك دلوقتي؟ حاسس بإيه؟"
+        override val anxietyLevel = "مستوى القلق (1 - 10)"
+        override val energyLevel = "مستوى الطاقة (1 - 10)"
+        override val tagsLabel = "إيه السبب أو الجو العام؟"
+        override val tagWork = "شغل"
+        override val tagFamily = "عيلة"
+        override val tagHealth = "صحة"
+        override val tagSleep = "نوم"
+        override val noteOptional = "كلمة لنفسك (اختياري)"
+        override val notePlaceholder = "فضفض براحتك، كل ده محفوظ على موبايلك بس..."
+        override val save = "احفظ"
+        override val updateBtn = "تحديث"
+        override val savedGently = "اتحفظ بالراحة ✓"
+        override val moodTrendTitle = "تغيّر المزاج والقلق"
+        override val moodChartLegendMood = "المزاج (1-5)"
+        override val moodChartLegendAnxiety = "القلق (1-10)"
+        override val emptyChartMood = "سجّل مزاجك عشان الرسم البياني يظهر هنا"
+        override val recentEntries = "السجلات الأخيرة"
+        override val selectDate = "تاريخ التسجيل"
+        override val todayLabel = "النهارده"
+        override val edit = "تعديل"
+        override val delete = "حذف"
+        override val cancelEdit = "إلغاء التعديل"
+        override val sleepLogTitle = "متابعة النوم"
+        override val bedTime = "نمت الساعة كام"
+        override val wakeTime = "صحيت الساعة كام"
+        override val awakenings = "صحيت كام مرة بالليل"
+        override val sleepQuality = "جودة نومك (1 - 5)"
+        override val caffeineBefore = "شربت قهوة أو كافيين قبل النوم"
+        override val phoneBefore = "استخدمت الموبايل قبل النوم"
+        override val sleepChartTitle = "رسم النوم البياني"
+        override val weekly = "أسبوعي"
+        override val monthly = "شهري"
+        override val emptyChartSleep = "سجّل نومك عشان تشوف الرسم الأسبوعي والشهري"
+        override val sleepModeHint = "شاشة خافتة جداً — الصوت هيوطى ويقفل لوحده لما الوقت يخلص"
+        override val exitSleepMode = "اخرج من وضع النوم"
+        override val cancelTimer = "إلغاء المؤقت"
+        override val timerMinutes = "دقيقة"
+        override val breathTitle = "تنفس وتهدئة"
+        override val breath46 = "تنفس 4-6"
+        override val breathBox = "الصندوق 4-4-4-4"
+        override val breath478 = "تنفس 4-7-8"
+        override val breathIn = "خد نفس بالراحة"
+        override val breathHold = "اكتم النفس شوية"
+        override val breathOut = "طلّع النفس بهدوء"
+        override val breathReady = "جاهز"
+        override val vibrateCue = "هزة خفيفة مع كل خطوة"
+        override val chimeCue = "نغمة هادية عند تغيير المرحلة"
+        override val breathDurationLabel = "مدة الجلسة"
+        override val breathDur2 = "2 د"
+        override val breathDur5 = "5 د"
+        override val breathDur10 = "10 د"
+        override val breathDurContinuous = "مفتوح"
+        override val breathCompletedMsg = "عاش! خلّصت الجلسة بالراحة ✓"
+        override val distressBefore = "التوتر قبل التمرين (1-10)"
+        override val distressAfter = "التوتر بعد التمرين (1-10)"
+        override val start = "ابدأ"
+        override val stop = "وقّف"
+        override val soundMixerTitle = "مازج الأصوات الهادية"
+        override val soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض."
+        override val stopAll = "وقّف الكل"
+        override val headphoneHint = "الأحسن تلبس سماعات الأذن عشان تسمع موجات Binaural Beats صح."
+        override val groupNature = "أصوات طبيعية وضوضاء هادية"
+        override val groupFreq = "نغمات نقية بترددات معينة"
+        override val groupBinaural = "موجات Binaural Beats"
+        override val play = "شغّل"
+        override val pause = "وقّف"
+        override val savedPresetsTitle = "ميكساتك المحفوظة"
+        override val savePresetBtn = "احفظ الميكس الحالي"
+        override val presetNameLabel = "اسم الميكس"
+        override val noPresetsYet = "شغّل صوت أو أكتر واضغط حفظ عشان ترجعله بضغطة واحدة."
+        override val cbtTitle = "تمارين CBT وسجل الأفكار"
+        override val cbtSituation = "إيه اللي حصل؟ (الموقف)"
+        override val cbtThought = "إيه الفكرة اللي جت في دماغك علطول؟"
+        override val cbtFeeling = "حسيت بإيه وقتها؟"
+        override val cbtBalanced = "إيه الفكرة الأهدى والأكتر توازناً؟"
+        override val cbtDistortionsTitle = "أخطاء التفكير المنتشرة (اختر لو منطبقة)"
+        override val cbtDistortionsHint = "اختيار نمط التفكير بيساعدك تفصل نفسك عن الفكرة المزعجة."
+        override val cbtGuideQuestionsTitle = "أسئلة تساعدك تهدّي الفكرة:"
+        override val cbtGuideEvidence = "• إيه الدليل الواقعي اللي عكس الفكرة دي؟"
+        override val cbtGuideFriend = "• لو صاحبك في نفس الموقف، هتقوله إيه بلطف؟"
+        override val cbtPastRecords = "اللي سجلته قبل كده"
+        override val worryTitle = "تفريغ القلق (10 دقايق)"
+        override val worrySubtitle = "خد 10 دقايق اكتب فيهم اللي قلقك وصنّفه عشان تريح دماغك باقي اليوم."
+        override val worryPlaceholder = "إيه اللي شاغل بالك ومقلقك دلوقتي؟"
+        override val worryControllable = "أقدر أتحكم فيه"
+        override val worryUncontrollable = "مش في إيدي"
+        override val worryTimerStart = "ابدأ 10 دقايق"
+        override val worryTimerPause = "وقّف مؤقت"
+        override val worryTimerDone = "الوقت خلص — سيب القلق دلوقتي وارتاح"
+        override val activationTitle = "تنشيط سلوكي يومي"
+        override val activationSubtitle = "حاجات صغيرة أوي بس بتكسر الكسل وتحسسك بالإنجاز من غير ضغط."
+        override val addCustomTask = "زوّد مهمة صغيرة من عندك"
+        override val add = "إضافة"
+        override val defaultTaskPairs = listOf(
+            "walk_10" to "تمشية 10 دقايق بالراحة",
+            "call_friend" to "تكلم صاحبك أو حد بتحبه",
+            "tidy_corner" to "تروّق ركن صغير في أوضتك",
+            "sunlight_10" to "تقعد في الشمس 10 دقايق",
+            "water_stretch" to "تشرب كوباية مية وتفرد جسمك"
+        )
+        override val defaultTasks = listOf(
             "تمشية 10 دقايق بالراحة",
             "تكلم صاحبك أو حد بتحبه",
             "تروّق ركن صغير في أوضتك",
             "تقعد في الشمس 10 دقايق",
             "تشرب كوباية مية وتفرد جسمك"
-        ),
-        gratitudeTitle = "يوميات الامتنان",
-        gratitudeSubtitle = "اكتب 3 حاجات حلوة أو بسيطة مبسوط بيهم النهارده:",
-        gratitudePlaceholder = "حاجة ممتن ليها...",
-        gratitudeHistory = "أيام الامتنان اللي فاتت",
-        sosSafeHeadline = "اطمن، إنت في أمان دلوقتي",
-        sosSafeSub = "نوبة القلق أو الضيق مؤقتة وهتعدي زي ما غيرها عدى. ركز على اللي حواليك دلوقتي.",
-        sosGroundingTitle = "تمرين التأريض 5-4-3-2-1",
-        sosGroundingSteps = listOf(
+        )
+        override val gratitudeTitle = "يوميات الامتنان"
+        override val gratitudeSubtitle = "اكتب 3 حاجات حلوة أو بسيطة مبسوط بيهم النهارده:"
+        override val gratitudePlaceholder = "حاجة ممتن ليها..."
+        override val gratitudeHistory = "أيام الامتنان اللي فاتت"
+        override val pmrTitle = "استرخاء العضلات ومسح الجسم"
+        override val pmrSubtitle = "شد خفيف لمدة 5 ثواني وبعدها راحة كاملة 10 ثواني من الكتفين للقدمين."
+        override val pmrStart = "ابدأ الجلسة"
+        override val pmrStop = "إنهاء"
+        override val pmrTenseLabel = "شد خفيف بالراحة"
+        override val pmrReleaseLabel = "سيب الشد واتنفس بعمق"
+        override val pmrDone = "انتهى تمرين استرخاء الجسم ✓"
+        override val sosSafeHeadline = "اطمن، إنت في أمان دلوقتي"
+        override val sosSafeSub = "نوبة القلق أو الضيق مؤقتة وهتعدي زي ما غيرها عدى. ركز على اللي حواليك دلوقتي."
+        override val sosGroundingTitle = "تمرين التأريض 5-4-3-2-1"
+        override val sosGroundingSteps = listOf(
             "5 حاجات شايفها بعينك حواليك دلوقتي",
             "4 حاجات تقدر تلمسها بإيدك",
             "3 أصوات سامعها حواليك",
             "ريحتين تقدر تشمهم",
             "حاجة واحدة تحس بطعمها أو إحساسها"
-        ),
-        sosFastBreath = "تنفس سريع 4-6",
-        emergencyTitle = "أرقام الطوارئ والمساعدة",
-        emergencySupportMsg = "إنك تطلب مساعدة دي شجاعة مش ضعف أبداً. مش لازم تشيل كل ده لوحدك — كلم حد قريب منك أو مختص.",
-        selectCountry = "اختار البلد",
-        callNow = "اتصل دلوقتي",
-        gentleCareTitle = "إحنا جنبك وبنهتم بيك",
-        lowMoodAlertText = "لاحظنا إن مزاجك كان نازل أوي كام يوم ورا بعض. مفيش أي مشكلة إنك تطلب مساندة — الكلام مع حد بتثق فيه أو دكتور ممكن يفرق معاك كتير.",
-        viewHelplines = "شوف أرقام المساعدة",
-        close = "اقفل",
-        reportTitle = "التقرير الأسبوعي",
-        reportSubtitle = "ملخص آخر 7 أيام عشان تشاركه مع دكتورك",
-        avgMood = "متوسط المزاج",
-        avgAnxiety = "متوسط القلق",
-        avgSleep = "متوسط النوم",
-        avgQuality = "جودة النوم",
-        topTags = "أكتر الحاجات المتكررة",
-        exportPdf = "تصدير ومشاركة PDF",
-        exportImage = "تصدير ومشاركة صورة PNG",
-        reportNotice = "الملخص ده للمتابعة الشخصية مع الدكتور ومش تشخيص طبي.",
-        assessmentsTitle = "اختبارات نفسية استرشادية",
-        assessmentsSubtitle = "مقاييس بسيطة للاكتئاب والقلق والأرق وتشتت الانتباه (ADHD)",
-        assessmentDisclaimer = "تنبيه مهم: الاختبارات دي مجرد أداة استرشادية لمتابعة نفسك ومش تشخيص طبي أبداً، ولا بتوصف أي دوا. لو النتيجة عالية يفضل تستشير دكتور مختص.",
-        assessmentStart = "ابدأ الاختبار",
-        assessmentNext = "السؤال اللي بعده",
-        assessmentFinish = "عرض النتيجة",
-        assessmentResultTitle = "نتيجتك الاسترشادية",
-        assessmentHistoryTitle = "نتائجك السابقة",
-        assessmentRetake = "إعادة الاختبار",
-        settingsTitle = "الإعدادات",
-        languageLabel = "اللغة",
-        themeLabel = "شكل الألوان",
-        themeMidnight = "أزرق ليلي غامق (افتراضي)",
-        themeTwilight = "بنفسجي هادي",
-        themeLight = "نهاري ناعم",
-        remindersTitle = "تذكيرات لطيفة",
-        remindersSub = "من غير إزعاج. تذكير الدوا بيفكرك بس بميعاد الدوا اللي كاتبهولك الدكتور من غير أي توصية مننا.",
-        remBedtime = "ميعاد النوم",
-        remMood = "تسجيل المزاج",
-        remMeds = "ميعاد الدوا (حسب كلام الدكتور)",
-        saveReminders = "احفظ التذكيرات",
-        privacyTitle = "الخصوصية والأمان",
-        privacySub = "كل بياناتك متسجلة على موبايلك إنت بس. مفيش إعلانات ومفيش أي تتبع.",
-        setPinLabel = "رمز القفل (4 لـ 6 أرقام)",
-        setPinBtn = "احفظ الرمز",
-        clearPinBtn = "الغي القفل",
-        biometricEnable = "افتح ببصمة الصباع",
-        exportBackup = "اعمل نسخة احتياطية (JSON)",
-        importBackup = "رجّع نسخة احتياطية",
-        wipeAllData = "امسح كل البيانات نهائياً",
-        wipeConfirmTitle = "متأكد إنك عايز تمسح كله؟",
-        wipeConfirmBody = "كل سجلات المزاج والنوم والاختبارات واليوميات هتتمسح من الموبايل نهائياً.",
-        confirmDelete = "أيوة، امسح الكل",
-        cancel = "إلغاء",
-        privacyPolicyTitle = "سياسة الخصوصية",
-        privacyPolicyBody = "تطبيق سكينة بيحفظ كل بياناتك الشخصية جوا موبايلك بس، ومش بيبعت أي حاجة لأي سيرفر بره، ومفهوش إعلانات أو تتبع خالص.",
-        backLabel = "رجوع"
-    )
+        )
+        override val sosFastBreath = "تنفس سريع 4-6"
+        override val emergencyTitle = "أرقام الطوارئ والمساعدة"
+        override val emergencySupportMsg = "إنك تطلب مساعدة دي شجاعة مش ضعف أبداً. مش لازم تشيل كل ده لوحدك — كلم حد قريب منك أو مختص."
+        override val selectCountry = "اختار البلد"
+        override val callNow = "اتصل دلوقتي"
+        override val gentleCareTitle = "إحنا جنبك وبنهتم بيك"
+        override val lowMoodAlertText = "لاحظنا إن مزاجك كان نازل أوي كام يوم ورا بعض. مفيش أي مشكلة إنك تطلب مساندة — الكلام مع حد بتثق فيه أو دكتور ممكن يفرق معاك كتير."
+        override val viewHelplines = "شوف أرقام المساعدة"
+        override val close = "اقفل"
+        override val reportTitle = "التقرير الأسبوعي"
+        override val reportMonthlyTitle = "التقرير الشهري"
+        override val reportSubtitle = "ملخص آخر 7 أيام عشان تشاركه مع دكتورك"
+        override val avgMood = "متوسط المزاج"
+        override val avgAnxiety = "متوسط القلق"
+        override val avgSleep = "متوسط النوم"
+        override val avgQuality = "جودة النوم"
+        override val topTags = "أكتر الحاجات المتكررة"
+        override val reportPrivacyToggle = "إخفاء الملاحظات الحساسة والتفاصيل الشخصية عند التصدير"
+        override val reportAssessmentsTitle = "ملخص المقاييس الاسترشادية الأخيرة"
+        override val exportPdf = "تصدير ومشاركة PDF"
+        override val exportImage = "تصدير ومشاركة صورة PNG"
+        override val reportNotice = "الملخص ده للمتابعة الشخصية مع الدكتور ومش تشخيص طبي."
+        override val assessmentsTitle = "مقاييس نفسية استرشادية"
+        override val assessmentsSubtitle = "مقاييس معيارية للمزاج والقلق والأرق والتوتر والرفاه والاحتراق"
+        override val assessmentDisclaimer = "تنبيه مهم: الاستبيانات دي أدوات فرز استرشادية لمتابعة نفسك ومش تشخيص طبي أبداً، ولا بتوصف أي دوا. لو النتيجة مرتفعة يفضل تستشير مختص مؤهل."
+        override val assessmentStart = "ابدأ"
+        override val assessmentNext = "السؤال اللي بعده"
+        override val assessmentFinish = "عرض النتيجة"
+        override val assessmentSkip = "تخطي السؤال"
+        override val assessmentResultTitle = "نتيجتك الاسترشادية"
+        override val assessmentHistoryTitle = "نتائجك السابقة"
+        override val assessmentTrendsTitle = "تطوّر النتائج بمرور الوقت"
+        override val assessmentFilterAll = "الكل"
+        override val assessmentRetake = "إعادة"
+        override val assessmentCitationLabel = "المرجع والمصدر:"
+        override val assessmentUnofficialTitle = "ملاحظة حول الفئات:"
+        override val assessmentProvisionalBadge = "ملاحظة: صيغة التعليمة الافتتاحية غير موثّقة من الورقة الأصلية (معلّمة كصيغة تمهيدية)."
+        override val assessmentTranslationOursBadge = "ملاحظة: الترجمة العربية لهذا المقياس مُعدّة داخل التطبيق وليست نصاً منشوراً رسمياً."
+        override val phq9ImmediateSupport = "ملاحظة دافئة: إجابتك في السؤال التاسع تستحق دعم لطيف وفوري. إنت مش لوحدك — تقدر تشوف أرقام الدعم المتاحة في بلدك من هنا."
+        override val settingsTitle = "الإعدادات"
+        override val languageLabel = "اللغة"
+        override val themeLabel = "شكل الألوان"
+        override val themeMidnight = "أزرق ليلي غامق (افتراضي)"
+        override val themeTwilight = "بنفسجي هادي"
+        override val themeLight = "نهاري ناعم"
+        override val remindersTitle = "تذكيرات لطيفة"
+        override val remindersSub = "من غير إزعاج. تذكير الدوا بيفكرك بس بميعاد الدوا اللي كاتبهولك الدكتور من غير أي توصية مننا."
+        override val remBedtime = "ميعاد النوم"
+        override val remMood = "تسجيل المزاج"
+        override val remMeds = "ميعاد الدوا (حسب كلام الدكتور)"
+        override val remBreathing = "استراحة تنفس هادية"
+        override val saveReminders = "احفظ التذكيرات"
+        override val privacyTitle = "الخصوصية والأمان"
+        override val privacySub = "كل بياناتك متسجلة محلياً ومشفّرة على موبايلك إنت بس. مفيش إنترنت ومفيش أي تتبع."
+        override val setPinLabel = "رمز القفل (4 لـ 6 أرقام)"
+        override val setPinBtn = "احفظ الرمز"
+        override val clearPinBtn = "الغي القفل"
+        override val biometricEnable = "افتح ببصمة الصباع"
+        override val blockScreenshotsLabel = "منع تصوير الشاشة (FLAG_SECURE)"
+        override val privacyNotifLabel = "إخفاء التفاصيل الحساسة من إشعارات شاشة القفل"
+        override val exportBackup = "تصدير نسخة احتياطية مشفّرة"
+        override val importBackup = "استرجاع نسخة احتياطية"
+        override val backupPasswordTitle = "حماية النسخة الاحتياطية"
+        override val backupPasswordHint = "كلمة سر اختيارية لتشفير الملف بـ AES-256"
+        override val backupEncryptBtn = "تصدير مشفّر"
+        override val backupPlainBtn = "تصدير JSON عادي"
+        override val backupEnterPassword = "ادخل كلمة سر النسخة الاحتياطية"
+        override val backupImportTitle = "طريقة الاسترجاع"
+        override val backupMergeBtn = "دمج مع بياناتي الحالية"
+        override val backupReplaceBtn = "استبدال البيانات بالكامل"
+        override val backupInvalidMsg = "ملف النسخة الاحتياطية مش سليم أو كلمة السر غلط"
+        override val wipeAllData = "امسح كل البيانات نهائياً"
+        override val wipeConfirmTitle = "متأكد إنك عايز تمسح كله؟"
+        override val wipeConfirmBody = "كل سجلات المزاج والنوم والاختبارات واليوميات هتتمسح من الموبايل نهائياً."
+        override val confirmDelete = "أيوة، امسح الكل"
+        override val cancel = "إلغاء"
+        override val privacyPolicyTitle = "سياسة الخصوصية"
+        override val privacyPolicyBody = "تطبيق سكينة يشتغل 100% بدون إنترنت، ويحفظ كل بياناتك محلياً داخل قاعدة بيانات مشفّرة على جهازك فقط من غير أي تتبع أو إعلانات."
+        override val aboutAppTitle = "عن التطبيق"
+        override val backLabel = "رجوع"
+        override val audioTest = "تجربة الصوت"
+        override val audioBackgroundHint = "الصوت بيكمل لو الشاشة قفلت أو التطبيق في الخلفية."
+        override val audioErrorTitle = "مشكلة في الصوت"
+        override val tapPointHint = "اضغط على أي نقطة في الرسم لعرض تفاصيلها"
+    }
 
-    private val en = SakinaStrings(
-        appName = "Sakina",
-        appTagline = "Your calm space for mental wellness & sleep",
-        disclaimerBadge = "Important Notice",
-        medicalDisclaimer = "Sakina is a self-support and relaxation tool only. It is NOT a medical treatment or a substitute for a doctor or therapist. It does not diagnose conditions or recommend any medication or dosage.",
-        continueBtn = "I Understand, Continue",
-        navHome = "Home",
-        navMood = "Mood",
-        navSleep = "Sleep",
-        navSounds = "Sounds",
-        navTools = "Tools",
-        navSettings = "Settings",
-        sosBadge = "SOS Calm",
-        sosTitle = "Instant Calm (SOS)",
-        enterPin = "Enter PIN",
-        unlock = "Unlock",
-        useBiometric = "Unlock with Biometrics",
-        wrongPin = "Incorrect PIN",
-        homeWelcomeTitle = "Welcome to your calm space",
-        homeWelcomeSubtitle = "Take a slow breath. Small daily steps toward caring for yourself matter.",
-        logMoodAction = "Log Mood",
-        sleepMode = "Sleep Mode",
-        quickSummary = "Quick Summary",
-        noMoodYet = "No mood logged today yet",
-        noSleepYet = "No sleep logged yet",
-        streakLabel = "Streak",
-        daysUnit = "days",
-        hoursUnit = "h",
-        recommendedForYou = "Recommended for you",
-        recLowMoodTitle = "Gentle support for how you feel",
-        recLowMoodSubtitle = "Based on your latest check-in, these calming tools may help:",
-        recNeutralTitle = "Steady steps to lift your day",
-        recNeutralSubtitle = "Your mood is balanced — try one of these gentle habits:",
-        recPositiveTitle = "Nurture your calm",
-        recPositiveSubtitle = "Keep your peaceful momentum with gratitude or restful sleep prep:",
-        recBreath478Title = "4-7-8 Breathing",
-        recBreath478Desc = "Calms your nervous system and eases high anxiety.",
-        recBreath46Title = "4-6 Gentle Breathing",
-        recBreath46Desc = "A longer exhale helps soothe low mood and tension.",
-        recCbtTitle = "CBT Thought Record",
-        recCbtDesc = "Reframe heavy thoughts into a balanced perspective.",
-        recSoundCalmTitle = "Calm Soundscape (432 Hz + Rain)",
-        recSoundCalmDesc = "Synthesized soothing tones to quiet a busy mind.",
-        recGratitudeTitle = "Gratitude Journal",
-        recGratitudeDesc = "Write 3 small things you appreciate today.",
-        recActivationTitle = "Behavioral Activation",
-        recActivationDesc = "Pick one tiny achievable step like a 10-min walk or sunlight.",
-        recSleepPrepTitle = "Dim Sleep Mode",
-        recSleepPrepDesc = "Near-black screen with gentle audio fade-out timer.",
-        openTool = "Open",
-        moodPrompt = "How are you feeling right now?",
-        anxietyLevel = "Anxiety Level (1 - 10)",
-        energyLevel = "Energy Level (1 - 10)",
-        tagsLabel = "Tags",
-        tagWork = "Work",
-        tagFamily = "Family",
-        tagHealth = "Health",
-        tagSleep = "Sleep",
-        noteOptional = "Optional note",
-        notePlaceholder = "Write freely in your private local space...",
-        save = "Save",
-        savedGently = "Saved gently ✓",
-        moodTrendTitle = "Mood & Anxiety Trend",
-        moodChartLegendMood = "Mood (1-5)",
-        moodChartLegendAnxiety = "Anxiety (1-10)",
-        emptyChartMood = "Log your mood to see your trend chart",
-        sleepLogTitle = "Sleep Tracker",
-        bedTime = "Bedtime",
-        wakeTime = "Wake time",
-        awakenings = "Night awakenings",
-        sleepQuality = "Sleep quality (1 - 5)",
-        caffeineBefore = "Caffeine before bed",
-        phoneBefore = "Used phone before bed",
-        sleepChartTitle = "Sleep Chart",
-        weekly = "Weekly",
-        monthly = "Monthly",
-        emptyChartSleep = "Log sleep entries to see weekly and monthly charts",
-        sleepModeHint = "Dim screen — audio fades out smoothly when timer ends",
-        exitSleepMode = "Exit Sleep Mode",
-        cancelTimer = "Cancel timer",
-        timerMinutes = "min",
-        breathTitle = "Breathing & Calm",
-        breath46 = "4-6 Breathing",
-        breathBox = "Box 4-4-4-4",
-        breath478 = "4-7-8 Breathing",
-        breathIn = "Inhale slowly",
-        breathHold = "Hold gently",
-        breathOut = "Exhale slowly",
-        breathReady = "Ready",
-        vibrateCue = "Gentle vibration on phase change",
-        start = "Start",
-        stop = "Stop",
-        soundMixerTitle = "Calm Sound Mixer",
-        soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease.",
-        stopAll = "Stop All",
-        headphoneHint = "Use headphones for Binaural Beats.",
-        groupNature = "Synthesized Noise & Nature",
-        groupFreq = "Pure Tone Frequencies",
-        groupBinaural = "Binaural Beats",
-        play = "Play",
-        pause = "Stop",
-        cbtTitle = "CBT Thought Record",
-        cbtSituation = "Situation",
-        cbtThought = "Automatic Thought",
-        cbtFeeling = "Feeling",
-        cbtBalanced = "More Balanced Alternative Thought",
-        cbtDistortionsTitle = "Common Cognitive Distortions",
-        cbtPastRecords = "Recent Records",
-        worryTitle = "Worry Time (10 min)",
-        worrySubtitle = "Spend 10 minutes writing your worries and sorting what you can control.",
-        worryPlaceholder = "What is worrying you right now?",
-        worryControllable = "I can control this",
-        worryUncontrollable = "Outside my control",
-        worryTimerStart = "Start 10 min",
-        worryTimerPause = "Pause",
-        worryTimerDone = "Worry time finished — let it rest now",
-        activationTitle = "Behavioral Activation",
-        activationSubtitle = "Tiny daily actions that gently build momentum.",
-        addCustomTask = "Add your own small task",
-        add = "Add",
-        defaultTasks = listOf(
+    private object EnSakinaStrings : SakinaStrings {
+        override val appName = "Sakina"
+        override val appTagline = "Your calm space for mental wellness & sleep"
+        override val disclaimerBadge = "Important Notice"
+        override val medicalDisclaimer = "Sakina is a self-support and relaxation tool only. It is NOT a medical treatment or a substitute for a doctor or therapist. It does not diagnose conditions or recommend any medication or dosage."
+        override val continueBtn = "I Understand, Continue"
+        override val goalTitle = "What matters most to you right now?"
+        override val goalSubtitle = "Your choice highlights relevant tools on Home. You can change this anytime."
+        override val goalSleep = "Better & Deeper Sleep"
+        override val goalAnxiety = "Calm Anxiety & Stress"
+        override val goalMood = "Track Mood & Emotions"
+        override val goalRoutine = "Build a Gentle Daily Routine"
+        override val goalStartBtn = "Enter Your Space"
+        override val navHome = "Home"
+        override val navMood = "Mood"
+        override val navSleep = "Sleep"
+        override val navSounds = "Sounds"
+        override val navTools = "Tools"
+        override val navSettings = "Settings"
+        override val sosBadge = "SOS Calm"
+        override val sosTitle = "Instant Calm (SOS)"
+        override val enterPin = "Enter PIN"
+        override val unlock = "Unlock"
+        override val useBiometric = "Unlock with Biometrics"
+        override val wrongPin = "Incorrect PIN"
+        override val lockoutWaitTemplate = "Too many attempts. Please wait %d seconds..."
+        override val tempLocked = "Temporarily Locked"
+        override val homeWelcomeTitle = "Welcome to your calm space"
+        override val homeWelcomeSubtitle = "Take a slow breath. Small daily steps toward caring for yourself matter."
+        override val logMoodAction = "Log Mood"
+        override val sleepMode = "Sleep Mode"
+        override val quickSummary = "Quick Summary"
+        override val noMoodYet = "No mood logged today yet"
+        override val noSleepYet = "No sleep logged yet"
+        override val streakLabel = "Streak"
+        override val daysUnit = "days"
+        override val hoursUnit = "h"
+        override val recommendedForYou = "Recommended for you"
+        override val recLowMoodTitle = "Gentle support for how you feel"
+        override val recLowMoodSubtitle = "Based on your latest check-in, these calming tools may help:"
+        override val recNeutralTitle = "Steady steps to lift your day"
+        override val recNeutralSubtitle = "Your mood is balanced — try one of these gentle habits:"
+        override val recPositiveTitle = "Nurture your calm"
+        override val recPositiveSubtitle = "Keep your peaceful momentum with gratitude or restful sleep prep:"
+        override val recBreath478Title = "4-7-8 Breathing"
+        override val recBreath478Desc = "Calms your nervous system and eases high anxiety."
+        override val recBreath46Title = "4-6 Gentle Breathing"
+        override val recBreath46Desc = "A longer exhale helps soothe low mood and tension."
+        override val recCbtTitle = "CBT Thought Record"
+        override val recCbtDesc = "Reframe heavy thoughts into a balanced perspective."
+        override val recSoundCalmTitle = "Calm Soundscape (432 Hz + Rain)"
+        override val recSoundCalmDesc = "Synthesized soothing tones to quiet a busy mind."
+        override val recGratitudeTitle = "Gratitude Journal"
+        override val recGratitudeDesc = "Write 3 small things you appreciate today."
+        override val recActivationTitle = "Behavioral Activation"
+        override val recActivationDesc = "Pick one tiny achievable step like a 10-min walk or sunlight."
+        override val recSleepPrepTitle = "Dim Sleep Mode"
+        override val recSleepPrepDesc = "Near-black screen with gentle audio fade-out timer."
+        override val openTool = "Open"
+        override val insightsTitle = "Insights & Patterns"
+        override val insightsEmpty = "Log mood and sleep across a few days to discover offline personal patterns here."
+        override val moodPrompt = "How are you feeling right now?"
+        override val anxietyLevel = "Anxiety Level (1 - 10)"
+        override val energyLevel = "Energy Level (1 - 10)"
+        override val tagsLabel = "Tags"
+        override val tagWork = "Work"
+        override val tagFamily = "Family"
+        override val tagHealth = "Health"
+        override val tagSleep = "Sleep"
+        override val noteOptional = "Optional note"
+        override val notePlaceholder = "Write freely in your private local space..."
+        override val save = "Save"
+        override val updateBtn = "Update"
+        override val savedGently = "Saved gently ✓"
+        override val moodTrendTitle = "Mood & Anxiety Trend"
+        override val moodChartLegendMood = "Mood (1-5)"
+        override val moodChartLegendAnxiety = "Anxiety (1-10)"
+        override val emptyChartMood = "Log your mood to see your trend chart"
+        override val recentEntries = "Recent Entries"
+        override val selectDate = "Entry Date"
+        override val todayLabel = "Today"
+        override val edit = "Edit"
+        override val delete = "Delete"
+        override val cancelEdit = "Cancel edit"
+        override val sleepLogTitle = "Sleep Tracker"
+        override val bedTime = "Bedtime"
+        override val wakeTime = "Wake time"
+        override val awakenings = "Night awakenings"
+        override val sleepQuality = "Sleep quality (1 - 5)"
+        override val caffeineBefore = "Caffeine before bed"
+        override val phoneBefore = "Used phone before bed"
+        override val sleepChartTitle = "Sleep Chart"
+        override val weekly = "Weekly"
+        override val monthly = "Monthly"
+        override val emptyChartSleep = "Log sleep entries to see weekly and monthly charts"
+        override val sleepModeHint = "Dim screen — audio fades out smoothly when timer ends"
+        override val exitSleepMode = "Exit Sleep Mode"
+        override val cancelTimer = "Cancel timer"
+        override val timerMinutes = "min"
+        override val breathTitle = "Breathing & Calm"
+        override val breath46 = "4-6 Breathing"
+        override val breathBox = "Box 4-4-4-4"
+        override val breath478 = "4-7-8 Breathing"
+        override val breathIn = "Inhale slowly"
+        override val breathHold = "Hold gently"
+        override val breathOut = "Exhale slowly"
+        override val breathReady = "Ready"
+        override val vibrateCue = "Gentle vibration on phase change"
+        override val chimeCue = "Soft transition chime"
+        override val breathDurationLabel = "Session length"
+        override val breathDur2 = "2m"
+        override val breathDur5 = "5m"
+        override val breathDur10 = "10m"
+        override val breathDurContinuous = "Open"
+        override val breathCompletedMsg = "Well done! Session finished calmly ✓"
+        override val distressBefore = "Distress before (1-10)"
+        override val distressAfter = "Distress after (1-10)"
+        override val start = "Start"
+        override val stop = "Stop"
+        override val soundMixerTitle = "Calm Sound Mixer"
+        override val soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease."
+        override val stopAll = "Stop All"
+        override val headphoneHint = "Use headphones for Binaural Beats."
+        override val groupNature = "Synthesized Noise & Nature"
+        override val groupFreq = "Pure Tone Frequencies"
+        override val groupBinaural = "Binaural Beats"
+        override val play = "Play"
+        override val pause = "Stop"
+        override val savedPresetsTitle = "Saved Mix Presets"
+        override val savePresetBtn = "Save current mix"
+        override val presetNameLabel = "Preset name"
+        override val noPresetsYet = "Play one or more sounds and save your favorite mix for 1-tap replay."
+        override val cbtTitle = "CBT Thought Record"
+        override val cbtSituation = "Situation"
+        override val cbtThought = "Automatic Thought"
+        override val cbtFeeling = "Feeling"
+        override val cbtBalanced = "More Balanced Alternative Thought"
+        override val cbtDistortionsTitle = "Cognitive Distortions (tap any that apply)"
+        override val cbtDistortionsHint = "Spotting thinking patterns creates gentle distance from heavy thoughts."
+        override val cbtGuideQuestionsTitle = "Guiding prompts for a balanced thought:"
+        override val cbtGuideEvidence = "• What real evidence contradicts this thought?"
+        override val cbtGuideFriend = "• What kind thing would you tell a close friend in this spot?"
+        override val cbtPastRecords = "Recent Records"
+        override val worryTitle = "Worry Time (10 min)"
+        override val worrySubtitle = "Spend 10 minutes writing your worries and sorting what you can control."
+        override val worryPlaceholder = "What is worrying you right now?"
+        override val worryControllable = "I can control this"
+        override val worryUncontrollable = "Outside my control"
+        override val worryTimerStart = "Start 10 min"
+        override val worryTimerPause = "Pause"
+        override val worryTimerDone = "Worry time finished — let it rest now"
+        override val activationTitle = "Behavioral Activation"
+        override val activationSubtitle = "Tiny daily actions that gently build momentum."
+        override val addCustomTask = "Add your own small task"
+        override val add = "Add"
+        override val defaultTaskPairs = listOf(
+            "walk_10" to "10-minute gentle walk",
+            "call_friend" to "Call a friend or loved one",
+            "tidy_corner" to "Tidy one small corner of your room",
+            "sunlight_10" to "Sit in sunlight for 10 minutes",
+            "water_stretch" to "Drink a glass of water & stretch"
+        )
+        override val defaultTasks = listOf(
             "10-minute gentle walk",
             "Call a friend or loved one",
             "Tidy one small corner of your room",
             "Sit in sunlight for 10 minutes",
             "Drink a glass of water & stretch"
-        ),
-        gratitudeTitle = "Gratitude Journal",
-        gratitudeSubtitle = "Write 3 small things you feel grateful for today:",
-        gratitudePlaceholder = "Something I appreciate...",
-        gratitudeHistory = "Past Gratitude Entries",
-        sosSafeHeadline = "You are safe right now",
-        sosSafeSub = "Panic and intense anxiety are temporary and will pass. Anchor to your senses.",
-        sosGroundingTitle = "5-4-3-2-1 Grounding",
-        sosGroundingSteps = listOf(
+        )
+        override val gratitudeTitle = "Gratitude Journal"
+        override val gratitudeSubtitle = "Write 3 small things you feel grateful for today:"
+        override val gratitudePlaceholder = "Something I appreciate..."
+        override val gratitudeHistory = "Past Gratitude Entries"
+        override val pmrTitle = "Muscle Relaxation & Body Scan"
+        override val pmrSubtitle = "Gently tense each muscle group for 5s, then release fully for 10s."
+        override val pmrStart = "Start Session"
+        override val pmrStop = "Finish"
+        override val pmrTenseLabel = "Gently tense"
+        override val pmrReleaseLabel = "Release & breathe out"
+        override val pmrDone = "Body relaxation session complete ✓"
+        override val sosSafeHeadline = "You are safe right now"
+        override val sosSafeSub = "Panic and intense anxiety are temporary and will pass. Anchor to your senses."
+        override val sosGroundingTitle = "5-4-3-2-1 Grounding"
+        override val sosGroundingSteps = listOf(
             "5 things you can see around you",
             "4 things you can physically touch",
             "3 sounds you can hear",
             "2 scents you can smell",
             "1 thing you can taste or feel"
-        ),
-        sosFastBreath = "Fast 4-6 Breathing",
-        emergencyTitle = "Emergency & Helplines",
-        emergencySupportMsg = "Reaching out takes courage. You do not have to carry everything alone.",
-        selectCountry = "Select Country",
-        callNow = "Call",
-        gentleCareTitle = "We care about you",
-        lowMoodAlertText = "We noticed your mood has been very low for several consecutive days. Talking with someone close to you or a qualified specialist can help.",
-        viewHelplines = "View Helplines",
-        close = "Close",
-        reportTitle = "Weekly Report",
-        reportSubtitle = "Last 7 days summary to share with your doctor",
-        avgMood = "Avg Mood",
-        avgAnxiety = "Avg Anxiety",
-        avgSleep = "Avg Sleep",
-        avgQuality = "Sleep Quality",
-        topTags = "Top Tags",
-        exportPdf = "Export & Share PDF",
-        exportImage = "Export & Share PNG",
-        reportNotice = "Personal self-tracking summary for clinical discussion — not a diagnosis.",
-        assessmentsTitle = "Self-Check Screeners",
-        assessmentsSubtitle = "Standard questionnaires for Depression, Anxiety, Insomnia & ADHD",
-        assessmentDisclaimer = "Important: These screeners are for personal awareness only—NOT a medical diagnosis and do not recommend medication. Consult a professional for elevated scores.",
-        assessmentStart = "Start Check",
-        assessmentNext = "Next",
-        assessmentFinish = "See Result",
-        assessmentResultTitle = "Your Self-Check Summary",
-        assessmentHistoryTitle = "Past Results",
-        assessmentRetake = "Retake",
-        settingsTitle = "Settings",
-        languageLabel = "Language",
-        themeLabel = "Appearance",
-        themeMidnight = "Midnight Blue Dark (Default)",
-        themeTwilight = "Soft Purple Twilight",
-        themeLight = "Calm Soft Light",
-        remindersTitle = "Gentle Reminders",
-        remindersSub = "No annoying alerts. Medication reminder only reminds you of what your doctor prescribed.",
-        remBedtime = "Bedtime",
-        remMood = "Mood Check-in",
-        remMeds = "Doctor-Prescribed Medication",
-        saveReminders = "Save Reminders",
-        privacyTitle = "Privacy & Security",
-        privacySub = "All personal data stays locally on your device. Zero ads, zero tracking.",
-        setPinLabel = "PIN Lock (4-6 digits)",
-        setPinBtn = "Set PIN",
-        clearPinBtn = "Remove Lock",
-        biometricEnable = "Enable Biometric Unlock",
-        exportBackup = "Export Backup (JSON)",
-        importBackup = "Restore Backup",
-        wipeAllData = "Delete All Data",
-        wipeConfirmTitle = "Confirm Data Deletion",
-        wipeConfirmBody = "All local mood, sleep, journal records and settings will be permanently erased.",
-        confirmDelete = "Delete Everything",
-        cancel = "Cancel",
-        privacyPolicyTitle = "Privacy Policy",
-        privacyPolicyBody = "Sakina stores all your personal wellness records exclusively on your device. No personal data is uploaded to any server, and there are no ads or analytics trackers.",
-        backLabel = "Back",
-        audioTest = "Test sound",
-        audioBackgroundHint = "Sound keeps playing when the screen is off or the app is in the background.",
-        audioErrorTitle = "Sound problem"
-    )
-
-    private val fr = en.copy(
-        appName = "Sakina",
-        appTagline = "Votre espace apaisant pour le bien-être et le sommeil",
-        disclaimerBadge = "Avis important",
-        medicalDisclaimer = "Sakina est uniquement un outil d'auto-soutien et de relaxation. Ce n'est PAS un traitement médical ni un substitut à un médecin. Il ne pose aucun diagnostic et ne recommande aucun médicament.",
-        continueBtn = "J'ai compris, continuer",
-        navHome = "Accueil", navMood = "Humeur", navSleep = "Sommeil", navSounds = "Sons", navTools = "Outils", navSettings = "Paramètres",
-        sosTitle = "Calme immédiat (SOS)",
-        enterPin = "Entrez le code PIN", unlock = "Déverrouiller", useBiometric = "Biométrie", wrongPin = "PIN incorrect",
-        homeWelcomeTitle = "Bienvenue dans votre espace calme",
-        recommendedForYou = "Recommandé pour vous",
-        moodPrompt = "Comment vous sentez-vous ?",
-        anxietyLevel = "Anxiété (1 - 10)", energyLevel = "Énergie (1 - 10)",
-        save = "Enregistrer", savedGently = "Enregistré ✓",
-        sleepLogTitle = "Suivi du sommeil", bedTime = "Coucher", wakeTime = "Réveil",
-        sleepMode = "Mode Sommeil",
-        soundMixerTitle = "Mixeur sonore apaisant",
-        soundDisclaimer = "Ces fréquences sont destinées à la relaxation et ne traitent aucune maladie.",
-        assessmentsTitle = "Auto-évaluations",
-        settingsTitle = "Paramètres", languageLabel = "Langue", themeLabel = "Apparence",
-        cancel = "Annuler", backLabel = "Retour",
-        audioTest = "Tester le son",
-        audioBackgroundHint = "Le son continue quand l'écran est éteint ou l'application en arrière-plan.",
-        audioErrorTitle = "Problème de son"
-    )
-
-    private val es = en.copy(
-        appName = "Sakina",
-        appTagline = "Tu espacio sereno para el bienestar y el sueño",
-        disclaimerBadge = "Aviso importante",
-        medicalDisclaimer = "Sakina es solo una herramienta de autoayuda y relajación. NO es un tratamiento médico ni sustituye a un médico. No diagnostica ni recomienda medicamentos.",
-        continueBtn = "Entendido, continuar",
-        navHome = "Inicio", navMood = "Ánimo", navSleep = "Sueño", navSounds = "Sonidos", navTools = "Herramientas", navSettings = "Ajustes",
-        sosTitle = "Calma inmediata (SOS)",
-        enterPin = "Ingresa el PIN", unlock = "Desbloquear", useBiometric = "Biometría", wrongPin = "PIN incorrecto",
-        homeWelcomeTitle = "Bienvenido a tu espacio tranquilo",
-        recommendedForYou = "Recomendado para ti",
-        moodPrompt = "¿Cómo te sientes ahora?",
-        anxietyLevel = "Ansiedad (1 - 10)", energyLevel = "Energía (1 - 10)",
-        save = "Guardar", savedGently = "Guardado ✓",
-        sleepLogTitle = "Seguimiento del sueño", bedTime = "Hora de dormir", wakeTime = "Despertar",
-        sleepMode = "Modo Sueño",
-        soundMixerTitle = "Mezclador de sonidos",
-        soundDisclaimer = "Estas frecuencias son para relajación y no curan enfermedades.",
-        assessmentsTitle = "Autoevaluaciones",
-        settingsTitle = "Ajustes", languageLabel = "Idioma", themeLabel = "Tema",
-        cancel = "Cancelar", backLabel = "Volver",
-        audioTest = "Probar el sonido",
-        audioBackgroundHint = "El sonido sigue con la pantalla apagada o la app en segundo plano.",
-        audioErrorTitle = "Problema de sonido"
-    )
-
-    private val tr = en.copy(
-        appName = "Sakina",
-        appTagline = "Ruh sağlığı ve uyku için sakin alanınız",
-        disclaimerBadge = "Önemli Uyarı",
-        medicalDisclaimer = "Sakina yalnızca bir öz-destek ve rahatlama aracıdır. Tıbbi tedavi veya doktor yerine geçmez. Teşhis koymaz ve ilaç ya da doz önermez.",
-        continueBtn = "Anladım, Devam Et",
-        navHome = "Ana Sayfa", navMood = "Ruh Hali", navSleep = "Uyku", navSounds = "Sesler", navTools = "Araçlar", navSettings = "Ayarlar",
-        sosTitle = "Anlık Sakinleşme (SOS)",
-        enterPin = "PIN Girin", unlock = "Kilidi Aç", useBiometric = "Biyometrik", wrongPin = "Hatalı PIN",
-        homeWelcomeTitle = "Sakin alanınıza hoş geldiniz",
-        recommendedForYou = "Sizin için önerilenler",
-        moodPrompt = "Şu an nasıl hissediyorsunuz?",
-        anxietyLevel = "Kaygı (1 - 10)", energyLevel = "Enerji (1 - 10)",
-        save = "Kaydet", savedGently = "Kaydedildi ✓",
-        sleepLogTitle = "Uyku Takibi", bedTime = "Yatış saati", wakeTime = "Uyanış saati",
-        sleepMode = "Uyku Modu",
-        soundMixerTitle = "Ses Karıştırıcı",
-        soundDisclaimer = "Bu frekanslar rahatlama içindir, herhangi bir hastalığı tedavi ettiği kanıtlanmamıştır.",
-        assessmentsTitle = "Öz Değerlendirme Testleri",
-        settingsTitle = "Ayarlar", languageLabel = "Dil", themeLabel = "Görünüm",
-        cancel = "İptal", backLabel = "Geri",
-        audioTest = "Sesi dene",
-        audioBackgroundHint = "Ekran kapalıyken veya uygulama arka plandayken ses devam eder.",
-        audioErrorTitle = "Ses sorunu"
-    )
-
-    private val ur = en.copy(
-        appName = "سکینہ",
-        appTagline = "ذہنی سکون اور نیند کے لیے آپ کی پُرسکون جگہ",
-        disclaimerBadge = "اہم اطلاع",
-        medicalDisclaimer = "سکینہ صرف ذاتی سہارے اور آرام کا ایک ذریعہ ہے، یہ طبی علاج یا ڈاکٹر کا متبادل نہیں ہے۔ یہ کوئی تشخیص نہیں کرتا اور نہ ہی کسی دوا یا خوراک کا مشورہ دیتا ہے۔",
-        continueBtn = "میں سمجھ گیا، جاری رکھیں",
-        navHome = "ہوم", navMood = "مزاج", navSleep = "نیند", navSounds = "آوازیں", navTools = "مشقیں", navSettings = "ترتیبات",
-        sosBadge = "SOS سکون", sosTitle = "فوری سکون (SOS)",
-        enterPin = "PIN درج کریں", unlock = "کھولیں", useBiometric = "بایومیٹرک سے کھولیں", wrongPin = "غلط PIN",
-        homeWelcomeTitle = "اپنی پُرسکون جگہ میں خوش آمدید",
-        recommendedForYou = "آپ کے لیے تجویز کردہ",
-        moodPrompt = "آپ اس وقت کیسا محسوس کر رہے ہیں؟",
-        anxietyLevel = "بےچینی کی سطح (1 - 10)", energyLevel = "توانائی کی سطح (1 - 10)",
-        save = "محفوظ کریں", savedGently = "محفوظ ہو گیا ✓",
-        sleepLogTitle = "نیند کا ریکارڈ", bedTime = "سونے کا وقت", wakeTime = "جاگنے کا وقت",
-        sleepMode = "نیند موڈ",
-        soundMixerTitle = "پُرسکون ساؤنڈ مکسر",
-        soundDisclaimer = "یہ تعددات صرف آرام کے لیے ہیں، کسی بیماری کا علاج ثابت نہیں ہیں۔",
-        assessmentsTitle = "نفسیاتی جائزہ ٹیسٹ",
-        settingsTitle = "ترتیبات", languageLabel = "زبان", themeLabel = "تھیم",
-        cancel = "منسوخ", backLabel = "واپس",
-        audioTest = "آواز آزمائیں",
-        audioBackgroundHint = "اسکرین بند ہونے یا ایپ پس منظر میں ہونے پر بھی آواز چلتی رہتی ہے۔",
-        audioErrorTitle = "آواز میں مسئلہ"
-    )
+        )
+        override val sosFastBreath = "Fast 4-6 Breathing"
+        override val emergencyTitle = "Emergency & Helplines"
+        override val emergencySupportMsg = "Reaching out takes courage. You do not have to carry everything alone."
+        override val selectCountry = "Select Country"
+        override val callNow = "Call"
+        override val gentleCareTitle = "We care about you"
+        override val lowMoodAlertText = "We noticed your mood has been very low for several consecutive days. Talking with someone close to you or a qualified specialist can help."
+        override val viewHelplines = "View Helplines"
+        override val close = "Close"
+        override val reportTitle = "Weekly Report"
+        override val reportMonthlyTitle = "Monthly Report"
+        override val reportSubtitle = "Last 7 days summary to share with your doctor"
+        override val avgMood = "Avg Mood"
+        override val avgAnxiety = "Avg Anxiety"
+        override val avgSleep = "Avg Sleep"
+        override val avgQuality = "Sleep Quality"
+        override val topTags = "Top Tags"
+        override val reportPrivacyToggle = "Hide sensitive personal notes & triggers on export"
+        override val reportAssessmentsTitle = "Recent Self-Check Scores"
+        override val exportPdf = "Export & Share PDF"
+        override val exportImage = "Export & Share PNG"
+        override val reportNotice = "Personal self-tracking summary for clinical discussion — not a diagnosis."
+        override val assessmentsTitle = "Self-Check Screeners"
+        override val assessmentsSubtitle = "Validated screeners for Mood, Anxiety, Sleep, Stress, Well-Being & Burnout"
+        override val assessmentDisclaimer = "Important: These questionnaires are screening tools only—NOT medical diagnoses and do not recommend medication. Seek qualified evaluation for elevated scores."
+        override val assessmentStart = "Start"
+        override val assessmentNext = "Next"
+        override val assessmentFinish = "See Result"
+        override val assessmentSkip = "Skip item"
+        override val assessmentResultTitle = "Your Self-Check Summary"
+        override val assessmentHistoryTitle = "Past Results"
+        override val assessmentTrendsTitle = "Score Trends Over Time"
+        override val assessmentFilterAll = "All"
+        override val assessmentRetake = "Retake"
+        override val assessmentCitationLabel = "Source & Citation:"
+        override val assessmentUnofficialTitle = "Bands Note:"
+        override val assessmentProvisionalBadge = "Note: Introductory instruction wording is provisional (not verified from original paper)."
+        override val assessmentTranslationOursBadge = "Note: Arabic wording for this scale was prepared in-app rather than an openly published Arabic validation."
+        override val phq9ImmediateSupport = "Gentle care note: Your response on item 9 deserves immediate, kind support. You are not alone — local support helplines are right here."
+        override val settingsTitle = "Settings"
+        override val languageLabel = "Language"
+        override val themeLabel = "Appearance"
+        override val themeMidnight = "Midnight Blue Dark (Default)"
+        override val themeTwilight = "Soft Purple Twilight"
+        override val themeLight = "Calm Soft Light"
+        override val remindersTitle = "Gentle Reminders"
+        override val remindersSub = "No annoying alerts. Medication reminder only reminds you of what your doctor prescribed."
+        override val remBedtime = "Bedtime"
+        override val remMood = "Mood Check-in"
+        override val remMeds = "Doctor-Prescribed Medication"
+        override val remBreathing = "Calm Breathing Break"
+        override val saveReminders = "Save Reminders"
+        override val privacyTitle = "Privacy & Security"
+        override val privacySub = "All personal data is stored locally and encrypted on your device. Zero internet, zero tracking."
+        override val setPinLabel = "PIN Lock (4-6 digits)"
+        override val setPinBtn = "Set PIN"
+        override val clearPinBtn = "Remove Lock"
+        override val biometricEnable = "Enable Biometric Unlock"
+        override val blockScreenshotsLabel = "Block Screenshots (FLAG_SECURE)"
+        override val privacyNotifLabel = "Hide sensitive details on lock-screen notifications"
+        override val exportBackup = "Export Encrypted Backup"
+        override val importBackup = "Restore Backup"
+        override val backupPasswordTitle = "Protect Your Backup"
+        override val backupPasswordHint = "Optional password for AES-256 encryption"
+        override val backupEncryptBtn = "Export Encrypted"
+        override val backupPlainBtn = "Export Plain JSON"
+        override val backupEnterPassword = "Enter backup password"
+        override val backupImportTitle = "Restore Mode"
+        override val backupMergeBtn = "Merge with existing data"
+        override val backupReplaceBtn = "Replace all current data"
+        override val backupInvalidMsg = "Invalid backup file or incorrect password"
+        override val wipeAllData = "Delete All Data"
+        override val wipeConfirmTitle = "Confirm Data Deletion"
+        override val wipeConfirmBody = "All local mood, sleep, journal records and settings will be permanently erased."
+        override val confirmDelete = "Delete Everything"
+        override val cancel = "Cancel"
+        override val privacyPolicyTitle = "Privacy Policy"
+        override val privacyPolicyBody = "Sakina operates 100% offline. All personal records are stored locally in an encrypted database on your device with zero servers, zero ads, and zero tracking."
+        override val aboutAppTitle = "About the App"
+        override val backLabel = "Back"
+        override val audioTest = "Test sound"
+        override val audioBackgroundHint = "Sound keeps playing when the screen is off or the app is in the background."
+        override val audioErrorTitle = "Sound problem"
+        override val tapPointHint = "Tap any data point to inspect details"
+    }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {
-        AppLanguage.AR -> ar
-        AppLanguage.EN -> en
-        AppLanguage.FR -> fr
-        AppLanguage.ES -> es
-        AppLanguage.TR -> tr
-        AppLanguage.UR -> ur
+        AppLanguage.AR -> ArSakinaStrings
+        AppLanguage.EN -> EnSakinaStrings
     }
 }

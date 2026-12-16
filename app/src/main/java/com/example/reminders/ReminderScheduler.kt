@@ -10,6 +10,7 @@ object ReminderScheduler {
     const val TYPE_BEDTIME = 101
     const val TYPE_MOOD = 102
     const val TYPE_MEDS = 103
+    const val TYPE_BREATHING = 104
 
     fun scheduleDaily(
         context: Context,
@@ -17,13 +18,15 @@ object ReminderScheduler {
         enabled: Boolean,
         timeHHmm: String,
         title: String,
-        body: String
+        body: String,
+        privacyMode: Boolean = false
     ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java).apply {
             putExtra("notif_id", typeId)
             putExtra("title", title)
             putExtra("body", body)
+            putExtra("privacy_mode", privacyMode)
         }
         val pi = PendingIntent.getBroadcast(
             context,

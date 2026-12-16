@@ -81,15 +81,16 @@ private val CalmLightColorScheme = lightColorScheme(
 )
 
 val SakinaShapes = Shapes(
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
+    small = RoundedCornerShape(16.dp),
+    medium = RoundedCornerShape(16.dp),
     large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    extraLarge = RoundedCornerShape(24.dp)
 )
 
 @Composable
 fun SakinaTheme(
     themeMode: SakinaThemeMode = SakinaThemeMode.MIDNIGHT_BLUE,
+    language: com.example.i18n.AppLanguage = com.example.i18n.AppLanguage.AR,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when (themeMode) {
@@ -97,10 +98,11 @@ fun SakinaTheme(
         SakinaThemeMode.TWILIGHT_PURPLE -> TwilightColorScheme
         SakinaThemeMode.CALM_LIGHT -> CalmLightColorScheme
     }
+    val fontFamily = if (language == com.example.i18n.AppLanguage.AR) CairoFontFamily else PlusJakartaFontFamily
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = SakinaTypography,
+        typography = typographyFor(fontFamily),
         shapes = SakinaShapes,
         content = content
     )

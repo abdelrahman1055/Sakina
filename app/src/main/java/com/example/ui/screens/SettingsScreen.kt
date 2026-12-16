@@ -49,10 +49,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import com.example.data.BackupPreview
 import com.example.data.SakinaRepository
 import com.example.data.UserSettings
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.security.SakinaSecurity
 import com.example.ui.theme.SakinaThemeMode
 import kotlinx.coroutines.launch
 import java.io.File
@@ -65,11 +67,13 @@ fun SettingsScreen(
     settings: UserSettings,
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (SakinaThemeMode) -> Unit,
-    onSaveReminders: (Boolean, String, Boolean, String, Boolean, String) -> Unit,
+    onSaveReminders: (Boolean, String, Boolean, String, Boolean, String, Boolean, String) -> Unit,
     onSetPin: (String?) -> Unit,
     onSetBiometric: (Boolean) -> Unit,
-    onExportBackup: suspend () -> String,
-    onImportBackup: (String, (Boolean) -> Unit) -> Unit,
+    onSetBlockScreenshots: (Boolean) -> Unit,
+    onSetPrivacyNotification: (Boolean) -> Unit,
+    onExportBackup: suspend (password: String?) -> String,
+    onImportBackup: (rawContent: String, password: String?, replaceExisting: Boolean, (Boolean) -> Unit) -> Unit,
     onWipeAll: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -84,14 +88,41 @@ fun SettingsScreen(
     var moodTime by remember(settings) { mutableStateOf(settings.moodReminderTime) }
     var medsEnabled by remember(settings) { mutableStateOf(settings.medsReminderEnabled) }
     var medsTime by remember(settings) { mutableStateOf(settings.medsReminderTime) }
+    var breathingEnabled by remember(settings) { mutableStateOf(settings.breathingReminderEnabled) }
+    var breathingTime by remember(settings) { mutableStateOf(settings.breathingReminderTime) }
 
     var pinInput by remember { mutableStateOf("") }
     var showWipeDialog by remember { mutableStateOf(false) }
+
+    // Backup export password dialog
+    var showExportDialog by remember { mutableStateOf(false) }
+    var exportPassword by remember { mutableStateOf("") }
+
+    // Backup import dialogs
+    var pendingImportRaw by remember { mutableStateOf<String?>(null) }
+    var importPasswordNeeded by remember { mutableStateOf(false) }
+    var importPassword by remember { mutableStateOf("") }
+    var importPreview by remember { mutableStateOf<BackupPreview?>(null) }
 
     val notifLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
         onResult = { /* handled silently; reminder still stored */ }
     )
+
+    fun shareBackupText(content: String) {
+        runCatching {
+            val dir = File(context.cacheDir, "backups").apply { mkdirs() }
+            val file = File(dir, "sakina-backup-${SakinaRepository.todayIso()}.json")
+            file.writeText(content)
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val share = Intent(Intent.ACTION_SEND).apply {
+                type = "application/json"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(share, strings.exportBackup))
+        }
+    }
 
     val restoreLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -99,9 +130,21 @@ fun SettingsScreen(
             if (uri != null) {
                 runCatching {
                     context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                }.getOrNull()?.let { json ->
-                    onImportBackup(json) { ok ->
-                        Toast.makeText(context, if (ok) strings.savedGently else "Invalid backup", Toast.LENGTH_SHORT).show()
+                }.getOrNull()?.let { raw ->
+                    if (SakinaSecurity.isEncryptedBackupEnvelope(raw)) {
+                        pendingImportRaw = raw
+                        importPasswordNeeded = true
+                        importPassword = ""
+                        importPreview = null
+                    } else {
+                        val preview = SakinaRepository.previewPlainBackup(raw)
+                        if (preview != null) {
+                            pendingImportRaw = raw
+                            importPasswordNeeded = false
+                            importPreview = preview
+                        } else {
+                            Toast.makeText(context, strings.backupInvalidMsg, Toast.LENGTH_SHORT).show()
+                        }
                     }
                 }
             }
@@ -124,10 +167,10 @@ fun SettingsScreen(
     ) {
         // Language & Theme
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(strings.settingsTitle, style = MaterialTheme.typography.titleLarge)
 
                 Text(strings.languageLabel, style = MaterialTheme.typography.titleMedium)
@@ -161,12 +204,12 @@ fun SettingsScreen(
             }
         }
 
-        // Gentle Reminders
+        // Gentle Reminders (4 categories)
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(strings.remindersTitle, style = MaterialTheme.typography.titleLarge)
                 Text(strings.remindersSub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
@@ -185,6 +228,13 @@ fun SettingsScreen(
                     onPickTime = { pickTime(moodTime) { moodTime = it } }
                 )
                 ReminderRow(
+                    label = strings.remBreathing,
+                    enabled = breathingEnabled,
+                    time = breathingTime,
+                    onToggle = { breathingEnabled = it },
+                    onPickTime = { pickTime(breathingTime) { breathingTime = it } }
+                )
+                ReminderRow(
                     label = strings.remMeds,
                     enabled = medsEnabled,
                     time = medsTime,
@@ -195,11 +245,16 @@ fun SettingsScreen(
                 FilledTonalButton(
                     onClick = {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                            (bedEnabled || moodEnabled || medsEnabled)
+                            (bedEnabled || moodEnabled || medsEnabled || breathingEnabled)
                         ) {
                             notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
-                        onSaveReminders(bedEnabled, bedTime, moodEnabled, moodTime, medsEnabled, medsTime)
+                        onSaveReminders(
+                            bedEnabled, bedTime,
+                            moodEnabled, moodTime,
+                            medsEnabled, medsTime,
+                            breathingEnabled, breathingTime
+                        )
                         Toast.makeText(context, strings.savedGently, Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_save_reminders_btn")
@@ -209,12 +264,12 @@ fun SettingsScreen(
             }
         }
 
-        // Privacy, PIN, Biometrics, Backup & Delete
+        // Privacy, PIN, Biometrics, Screenshots, Notifs, Encrypted Backup & Delete
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(strings.privacyTitle, style = MaterialTheme.typography.titleLarge)
                 Text(strings.privacySub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
@@ -260,23 +315,44 @@ fun SettingsScreen(
                     Text(strings.biometricEnable, style = MaterialTheme.typography.bodyMedium)
                 }
 
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = strings.blockScreenshotsLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = settings.blockScreenshots,
+                        onCheckedChange = onSetBlockScreenshots,
+                        modifier = Modifier.testTag("settings_block_screenshots_switch")
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = strings.privacyNotifLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = settings.privacyNotificationMode,
+                        onCheckedChange = onSetPrivacyNotification,
+                        modifier = Modifier.testTag("settings_privacy_notif_switch")
+                    )
+                }
+
                 Button(
                     onClick = {
-                        scope.launch {
-                            val json = onExportBackup()
-                            runCatching {
-                                val dir = File(context.cacheDir, "backups").apply { mkdirs() }
-                                val file = File(dir, "sakina-backup-${SakinaRepository.todayIso()}.json")
-                                file.writeText(json)
-                                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-                                val share = Intent(Intent.ACTION_SEND).apply {
-                                    type = "application/json"
-                                    putExtra(Intent.EXTRA_STREAM, uri)
-                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                }
-                                context.startActivity(Intent.createChooser(share, strings.exportBackup))
-                            }
-                        }
+                        exportPassword = ""
+                        showExportDialog = true
                     },
                     modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_export_backup_btn")
                 ) {
@@ -303,12 +379,12 @@ fun SettingsScreen(
             }
         }
 
-        // Medical Disclaimer & Privacy Policy
+        // Medical Disclaimer, Privacy Policy & About App
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(strings.disclaimerBadge, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
                 Text(
                     text = strings.medicalDisclaimer,
@@ -318,11 +394,128 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(strings.privacyPolicyTitle, style = MaterialTheme.typography.titleMedium)
                 Text(strings.privacyPolicyBody, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(modifier = Modifier.height(12.dp))
-                Text("Made by Abdelrahman Samy", style = MaterialTheme.typography.titleMedium)
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(strings.aboutAppTitle, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text("Abdelrahman Samy", style = MaterialTheme.typography.titleMedium)
                 Text("abdelrahman1055@gmail.com", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+    }
+
+    if (showExportDialog) {
+        AlertDialog(
+            onDismissRequest = { showExportDialog = false },
+            title = { Text(strings.backupPasswordTitle) },
+            text = {
+                OutlinedTextField(
+                    value = exportPassword,
+                    onValueChange = { exportPassword = it },
+                    label = { Text(strings.backupPasswordHint) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val pwd = exportPassword.trim()
+                        showExportDialog = false
+                        scope.launch {
+                            val out = onExportBackup(pwd.takeIf { it.isNotEmpty() })
+                            shareBackupText(out)
+                        }
+                    }
+                ) {
+                    Text(if (exportPassword.isNotBlank()) strings.backupEncryptBtn else strings.backupPlainBtn)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExportDialog = false }) {
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
+
+    if (pendingImportRaw != null && importPasswordNeeded) {
+        AlertDialog(
+            onDismissRequest = { pendingImportRaw = null },
+            title = { Text(strings.backupEnterPassword) },
+            text = {
+                OutlinedTextField(
+                    value = importPassword,
+                    onValueChange = { importPassword = it },
+                    label = { Text(strings.backupPasswordHint) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val raw = pendingImportRaw ?: return@Button
+                        val dec = SakinaSecurity.decryptBackupWithPassword(raw, importPassword.trim())
+                        val preview = dec?.let { SakinaRepository.previewPlainBackup(it) }
+                        if (preview != null) {
+                            importPasswordNeeded = false
+                            importPreview = preview
+                        } else {
+                            Toast.makeText(context, strings.backupInvalidMsg, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                ) {
+                    Text(strings.unlock)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingImportRaw = null }) {
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
+
+    if (pendingImportRaw != null && !importPasswordNeeded && importPreview != null) {
+        val raw = pendingImportRaw!!
+        val preview = importPreview!!
+        AlertDialog(
+            onDismissRequest = { pendingImportRaw = null },
+            title = { Text(strings.backupImportTitle) },
+            text = {
+                Text(
+                    text = "${preview.totalRecords} (${preview.moodsCount} • ${preview.sleepCount} • ${preview.cbtCount} • ${preview.assessmentsCount})",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val pwd = importPassword.trim().takeIf { it.isNotEmpty() }
+                        pendingImportRaw = null
+                        onImportBackup(raw, pwd, false) { ok ->
+                            Toast.makeText(context, if (ok) strings.savedGently else strings.backupInvalidMsg, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                ) {
+                    Text(strings.backupMergeBtn)
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        val pwd = importPassword.trim().takeIf { it.isNotEmpty() }
+                        pendingImportRaw = null
+                        onImportBackup(raw, pwd, true) { ok ->
+                            Toast.makeText(context, if (ok) strings.savedGently else strings.backupInvalidMsg, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                ) {
+                    Text(strings.backupReplaceBtn)
+                }
+            }
+        )
     }
 
     if (showWipeDialog) {
@@ -371,9 +564,8 @@ private fun ReminderRow(
             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
             Text(label, style = MaterialTheme.typography.bodyMedium)
         }
-        OutlinedButton(onClick = onPickTime, modifier = Modifier.height(44.dp)) {
+        OutlinedButton(onClick = onPickTime, modifier = Modifier.height(48.dp)) {
             Text(time)
         }
     }
 }
-

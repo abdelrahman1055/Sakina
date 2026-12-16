@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +31,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -37,7 +40,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -55,13 +60,20 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.example.R
+import com.example.data.OnboardingGoal
 import com.example.i18n.SakinaStrings
+import kotlinx.coroutines.delay
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SplashDisclaimerScreen(
     strings: SakinaStrings,
+    selectedGoal: OnboardingGoal? = null,
+    onSelectGoal: (OnboardingGoal) -> Unit = {},
     onContinue: () -> Unit
 ) {
+    var chosenGoal by remember(selectedGoal) { mutableStateOf(selectedGoal ?: OnboardingGoal.MOOD) }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -76,7 +88,7 @@ fun SplashDisclaimerScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(28.dp)
+            shape = RoundedCornerShape(24.dp)
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -88,10 +100,10 @@ fun SplashDisclaimerScreen(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(160.dp)
-                        .clip(RoundedCornerShape(20.dp))
+                        .height(150.dp)
+                        .clip(RoundedCornerShape(16.dp))
                 )
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(16.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -115,10 +127,10 @@ fun SplashDisclaimerScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(16.dp))
                 Surface(
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                    shape = RoundedCornerShape(18.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -146,9 +158,45 @@ fun SplashDisclaimerScreen(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.height(22.dp))
+
+                Spacer(modifier = Modifier.height(16.dp))
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(strings.goalTitle, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = strings.goalSubtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        listOf(
+                            OnboardingGoal.SLEEP to strings.goalSleep,
+                            OnboardingGoal.ANXIETY to strings.goalAnxiety,
+                            OnboardingGoal.MOOD to strings.goalMood,
+                            OnboardingGoal.ROUTINE to strings.goalRoutine
+                        ).forEach { (goal, label) ->
+                            FilterChip(
+                                selected = chosenGoal == goal,
+                                onClick = {
+                                    chosenGoal = goal
+                                    onSelectGoal(goal)
+                                },
+                                label = { Text(label) },
+                                modifier = Modifier.testTag("splash_goal_${goal.name}")
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
                 Button(
-                    onClick = onContinue,
+                    onClick = {
+                        onSelectGoal(chosenGoal)
+                        onContinue()
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp)
@@ -166,12 +214,22 @@ fun SplashDisclaimerScreen(
 fun LockScreen(
     strings: SakinaStrings,
     biometricEnabled: Boolean,
-    onVerifyPin: (String) -> Boolean,
+    onVerifyPin: (String) -> Pair<Boolean, Long>,
     onBiometricSuccess: () -> Unit
 ) {
     val context = LocalContext.current
     var pinInput by remember { mutableStateOf("") }
     var errorMsg by remember { mutableStateOf<String?>(null) }
+    var lockoutMs by remember { mutableLongStateOf(0L) }
+
+    LaunchedEffect(lockoutMs) {
+        if (lockoutMs > 0) {
+            while (lockoutMs > 0) {
+                delay(1000L)
+                lockoutMs = (lockoutMs - 1000L).coerceAtLeast(0L)
+            }
+        }
+    }
 
     val canUseBiometric = remember(biometricEnabled) {
         if (!biometricEnabled) false
@@ -209,15 +267,23 @@ fun LockScreen(
                 Spacer(modifier = Modifier.height(14.dp))
                 OutlinedTextField(
                     value = pinInput,
-                    onValueChange = { if (it.length <= 6 && it.all(Char::isDigit)) pinInput = it },
+                    onValueChange = { if (it.length <= 6 && it.all(Char::isDigit) && lockoutMs <= 0) pinInput = it },
                     singleLine = true,
+                    enabled = lockoutMs <= 0,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("lock_pin_input")
                 )
-                if (errorMsg != null) {
+                if (lockoutMs > 0) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = String.format(strings.lockoutWaitTemplate, (lockoutMs / 1000L).toInt().coerceAtLeast(1)),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                } else if (errorMsg != null) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = errorMsg!!,
@@ -228,16 +294,24 @@ fun LockScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
                     onClick = {
-                        if (!onVerifyPin(pinInput)) {
-                            errorMsg = strings.wrongPin
+                        if (lockoutMs <= 0) {
+                            val (ok, remainingMs) = onVerifyPin(pinInput)
+                            if (!ok) {
+                                if (remainingMs > 0) {
+                                    lockoutMs = remainingMs
+                                } else {
+                                    errorMsg = strings.wrongPin
+                                }
+                            }
                         }
                     },
+                    enabled = lockoutMs <= 0,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp)
                         .testTag("lock_unlock_button")
                 ) {
-                    Text(strings.unlock)
+                    Text(if (lockoutMs > 0) strings.tempLocked else strings.unlock)
                 }
                 if (canUseBiometric && context is FragmentActivity) {
                     Spacer(modifier = Modifier.height(10.dp))

@@ -25,8 +25,10 @@ class ReminderReceiver : BroadcastReceiver() {
         }
 
         val id = intent.getIntExtra("notif_id", 100)
-        val title = intent.getStringExtra("title") ?: context.getString(R.string.app_name)
+        val appTitle = context.getString(R.string.app_name)
+        val title = intent.getStringExtra("title") ?: appTitle
         val body = intent.getStringExtra("body") ?: ""
+        val privacyMode = intent.getBooleanExtra("privacy_mode", false)
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channelId = "sakina_gentle_reminders"
@@ -34,10 +36,10 @@ class ReminderReceiver : BroadcastReceiver() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
                 channelId,
-                "Gentle Reminders",
+                context.getString(R.string.channel_reminders_name),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Calm non-intrusive reminders"
+                description = context.getString(R.string.channel_reminders_desc)
             }
             nm.createNotificationChannel(ch)
         }
@@ -49,15 +51,25 @@ class ReminderReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
-        val notif = NotificationCompat.Builder(context, channelId)
+        val publicVersion = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(R.drawable.ic_stat_sakina)
+            .setContentTitle(appTitle)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .build()
+
+        val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_stat_sakina)
             .setContentTitle(title)
-            .setContentText(body)
+            .setContentText(if (privacyMode) "" else body)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setAutoCancel(true)
             .setContentIntent(openPi)
-            .build()
+            .setVisibility(
+                if (privacyMode) NotificationCompat.VISIBILITY_PRIVATE
+                else NotificationCompat.VISIBILITY_PUBLIC
+            )
+            .setPublicVersion(publicVersion)
 
-        nm.notify(id, notif)
+        nm.notify(id, builder.build())
     }
 }

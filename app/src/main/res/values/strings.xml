@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">سكينة</string>
+    <string name="channel_audio_name">أصوات سكينة الهادية</string>
+    <string name="channel_audio_desc">تشغيل الأصوات الهادية في الخلفية</string>
+    <string name="channel_reminders_name">تذكيرات لطيفة</string>
+    <string name="channel_reminders_desc">تذكيرات هادئة من غير إزعاج</string>
 </resources>

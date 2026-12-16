@@ -1,5 +1,9 @@
 package com.example.ui
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.view.WindowManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -33,10 +37,12 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +50,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audio.SakinaAudioController
@@ -57,6 +66,7 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LockScreen
 import com.example.ui.screens.LowMoodCareDialog
 import com.example.ui.screens.MoodScreen
+import com.example.ui.screens.PmrScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SleepModeOverlay
 import com.example.ui.screens.SleepScreen
@@ -77,7 +87,47 @@ fun SakinaApp(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var currentDestination by remember { mutableStateOf(SakinaDestination.HOME) }
+
+    var backStack by rememberSaveable(
+        stateSaver = listSaver(
+            save = { list -> list.map { it.name } },
+            restore = { saved ->
+                saved.mapNotNull { runCatching { SakinaDestination.valueOf(it) }.getOrNull() }
+                    .ifEmpty { listOf(SakinaDestination.HOME) }
+            }
+        )
+    ) {
+        mutableStateOf(listOf(SakinaDestination.HOME))
+    }
+
+    val currentDestination = backStack.lastOrNull() ?: SakinaDestination.HOME
+
+    fun switchPrimaryTab(tab: SakinaDestination) {
+        backStack = listOf(tab)
+    }
+
+    fun navigateTo(dest: SakinaDestination) {
+        val primaryTabs = setOf(
+            SakinaDestination.HOME,
+            SakinaDestination.MOOD,
+            SakinaDestination.SLEEP,
+            SakinaDestination.SOUNDS,
+            SakinaDestination.TOOLS
+        )
+        if (dest in primaryTabs) {
+            backStack = listOf(dest)
+        } else if (backStack.lastOrNull() != dest) {
+            backStack = backStack + dest
+        }
+    }
+
+    fun popBackStack() {
+        backStack = if (backStack.size > 1) {
+            backStack.dropLast(1)
+        } else {
+            listOf(SakinaDestination.HOME)
+        }
+    }
 
     val strings = uiState.strings
 
@@ -87,8 +137,35 @@ fun SakinaApp(
         SakinaAudioController.setLanguageCode(uiState.settings.language.code)
     }
 
+    // Apply or clear FLAG_SECURE for screenshot privacy.
+    LaunchedEffect(uiState.settings.blockScreenshots) {
+        val window = context.findActivity()?.window ?: return@LaunchedEffect
+        if (uiState.settings.blockScreenshots) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    // Auto-lock PIN session when the app moves into the background.
+    DisposableEffect(Unit) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                viewModel.onAppBackgrounded()
+            }
+        }
+        val lifecycle = runCatching { ProcessLifecycleOwner.get().lifecycle }.getOrNull()
+        lifecycle?.addObserver(observer)
+        onDispose {
+            lifecycle?.removeObserver(observer)
+        }
+    }
+
     CompositionLocalProvider(LocalLayoutDirection provides uiState.settings.language.layoutDirection) {
-        SakinaTheme(themeMode = uiState.settings.themeMode) {
+        SakinaTheme(
+            themeMode = uiState.settings.themeMode,
+            language = uiState.settings.language
+        ) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -102,6 +179,8 @@ fun SakinaApp(
                     !uiState.settings.disclaimerAccepted -> {
                         SplashDisclaimerScreen(
                             strings = strings,
+                            selectedGoal = uiState.settings.onboardingGoal,
+                            onSelectGoal = viewModel::setOnboardingGoal,
                             onContinue = viewModel::acceptDisclaimer
                         )
                     }
@@ -135,6 +214,7 @@ fun SakinaApp(
                             SakinaDestination.WORRY_TIME -> strings.worryTitle
                             SakinaDestination.ACTIVATION -> strings.activationTitle
                             SakinaDestination.GRATITUDE -> strings.gratitudeTitle
+                            SakinaDestination.PMR -> strings.pmrTitle
                             SakinaDestination.SOS -> strings.sosTitle
                             SakinaDestination.EMERGENCY -> strings.emergencyTitle
                             SakinaDestination.REPORT -> strings.reportTitle
@@ -153,7 +233,7 @@ fun SakinaApp(
                                     navigationIcon = {
                                         if (!isPrimaryTab) {
                                             IconButton(
-                                                onClick = { currentDestination = SakinaDestination.HOME },
+                                                onClick = ::popBackStack,
                                                 modifier = Modifier.testTag("top_back_btn")
                                             ) {
                                                 Icon(
@@ -169,7 +249,7 @@ fun SakinaApp(
                                     actions = {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Surface(
-                                                onClick = { currentDestination = SakinaDestination.SOS },
+                                                onClick = { navigateTo(SakinaDestination.SOS) },
                                                 color = MaterialTheme.colorScheme.errorContainer,
                                                 shape = MaterialTheme.shapes.large,
                                                 modifier = Modifier.testTag("top_sos_btn")
@@ -188,7 +268,7 @@ fun SakinaApp(
                                             }
                                             Spacer(modifier = Modifier.size(6.dp))
                                             FilledTonalIconButton(
-                                                onClick = { currentDestination = SakinaDestination.SETTINGS },
+                                                onClick = { navigateTo(SakinaDestination.SETTINGS) },
                                                 modifier = Modifier.testTag("top_settings_btn")
                                             ) {
                                                 Icon(
@@ -214,7 +294,7 @@ fun SakinaApp(
                                     navItems.forEach { (dest, icon, label) ->
                                         NavigationBarItem(
                                             selected = currentDestination == dest,
-                                            onClick = { currentDestination = dest },
+                                            onClick = { switchPrimaryTab(dest) },
                                             icon = { Icon(icon, contentDescription = label) },
                                             label = { Text(label, maxLines = 1) },
                                             modifier = Modifier.testTag("nav_${dest.name}")
@@ -237,25 +317,27 @@ fun SakinaApp(
                                     when (currentDestination) {
                                         SakinaDestination.HOME -> HomeScreen(
                                             uiState = uiState,
-                                            onNavigate = { currentDestination = it },
+                                            onNavigate = ::navigateTo,
                                             onOpenSleepMode = { viewModel.setSleepModeVisible(true) },
                                             onRecommendationClick = { target ->
-                                                viewModel.handleRecommendationAction(context, target) { dest ->
-                                                    currentDestination = dest
-                                                }
+                                                viewModel.handleRecommendationAction(context, target, ::navigateTo)
                                             }
                                         )
 
                                         SakinaDestination.MOOD -> MoodScreen(
                                             strings = strings,
                                             moods = uiState.moods,
-                                            onSaveMood = viewModel::saveMood
+                                            onSaveMood = viewModel::saveMood,
+                                            onUpdateMood = viewModel::updateMood,
+                                            onDeleteMood = viewModel::deleteMood
                                         )
 
                                         SakinaDestination.SLEEP -> SleepScreen(
                                             strings = strings,
                                             sleepEntries = uiState.sleepEntries,
                                             onSaveSleep = viewModel::saveSleep,
+                                            onUpdateSleep = viewModel::updateSleep,
+                                            onDeleteSleep = viewModel::deleteSleep,
                                             onOpenSleepMode = { viewModel.setSleepModeVisible(true) }
                                         )
 
@@ -263,19 +345,28 @@ fun SakinaApp(
                                             strings = strings,
                                             lang = uiState.settings.language,
                                             audioState = uiState.audioState,
+                                            soundPresets = uiState.soundPresets,
+                                            onSavePreset = viewModel::saveSoundPreset,
+                                            onDeletePreset = viewModel::deleteSoundPreset,
                                             onOpenSleepMode = { viewModel.setSleepModeVisible(true) }
                                         )
 
                                         SakinaDestination.TOOLS -> ToolsHubScreen(
                                             strings = strings,
-                                            onNavigate = { currentDestination = it }
+                                            onNavigate = ::navigateTo
                                         )
 
                                         SakinaDestination.BREATHING -> BreathingScreen(
                                             strings = strings,
                                             selectedPattern = uiState.selectedBreathingPattern,
                                             onSelectPattern = viewModel::selectBreathingPattern,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onBack = ::popBackStack
+                                        )
+
+                                        SakinaDestination.PMR -> PmrScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.CBT -> CbtScreen(
@@ -283,14 +374,17 @@ fun SakinaApp(
                                             lang = uiState.settings.language,
                                             records = uiState.cbtRecords,
                                             onSaveRecord = viewModel::saveCbtRecord,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onUpdateRecord = viewModel::updateCbtRecord,
+                                            onDeleteRecord = viewModel::deleteCbtRecord,
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.WORRY_TIME -> WorryTimeScreen(
                                             strings = strings,
                                             worries = uiState.worries,
                                             onSaveWorry = viewModel::saveWorry,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onDeleteWorry = viewModel::deleteWorry,
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.ACTIVATION -> ActivationScreen(
@@ -299,34 +393,40 @@ fun SakinaApp(
                                             streak = uiState.settings.activationStreak,
                                             onToggleTask = viewModel::toggleTask,
                                             onAddCustomTask = viewModel::addCustomTask,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onDeleteCustomTask = viewModel::deleteCustomTask,
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.GRATITUDE -> GratitudeScreen(
                                             strings = strings,
                                             entries = uiState.gratitudeEntries,
                                             onSaveGratitude = viewModel::saveGratitude,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onDeleteGratitude = viewModel::deleteGratitude,
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.SOS -> SosScreen(
                                             strings = strings,
-                                            onOpenBreathing = { currentDestination = SakinaDestination.BREATHING },
-                                            onOpenEmergency = { currentDestination = SakinaDestination.EMERGENCY },
-                                            onBack = { currentDestination = SakinaDestination.HOME }
+                                            onOpenBreathing = { navigateTo(SakinaDestination.BREATHING) },
+                                            onOpenEmergency = { navigateTo(SakinaDestination.EMERGENCY) },
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.EMERGENCY -> EmergencyScreen(
                                             strings = strings,
                                             selectedCountryCode = uiState.settings.countryCode,
                                             onSelectCountry = viewModel::setCountryCode,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.REPORT -> WeeklyReportScreen(
                                             strings = strings,
-                                            summary = uiState.weeklySummary,
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            lang = uiState.settings.language,
+                                            moods = uiState.moods,
+                                            sleepEntries = uiState.sleepEntries,
+                                            assessments = uiState.assessments,
+                                            insights = uiState.insights,
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.ASSESSMENTS -> AssessmentsScreen(
@@ -334,8 +434,8 @@ fun SakinaApp(
                                             lang = uiState.settings.language,
                                             history = uiState.assessments,
                                             onSaveAssessment = viewModel::saveAssessment,
-                                            onOpenEmergency = { currentDestination = SakinaDestination.EMERGENCY },
-                                            onBack = { currentDestination = SakinaDestination.TOOLS }
+                                            onOpenEmergency = { navigateTo(SakinaDestination.EMERGENCY) },
+                                            onBack = ::popBackStack
                                         )
 
                                         SakinaDestination.SETTINGS -> SettingsScreen(
@@ -343,18 +443,20 @@ fun SakinaApp(
                                             settings = uiState.settings,
                                             onSelectLanguage = viewModel::setLanguage,
                                             onSelectTheme = viewModel::setTheme,
-                                            onSaveReminders = { bOn, bT, mOn, mT, mdOn, mdT ->
-                                                viewModel.saveReminders(context, bOn, bT, mOn, mT, mdOn, mdT)
+                                            onSaveReminders = { bOn, bT, mOn, mT, mdOn, mdT, brOn, brT ->
+                                                viewModel.saveReminders(context, bOn, bT, mOn, mT, mdOn, mdT, brOn, brT)
                                             },
                                             onSetPin = viewModel::setPin,
                                             onSetBiometric = viewModel::setBiometricEnabled,
+                                            onSetBlockScreenshots = viewModel::setBlockScreenshots,
+                                            onSetPrivacyNotification = viewModel::setPrivacyNotificationMode,
                                             onExportBackup = viewModel::exportBackupJson,
                                             onImportBackup = viewModel::importBackupJson,
                                             onWipeAll = {
                                                 viewModel.wipeAllData()
-                                                currentDestination = SakinaDestination.HOME
+                                                backStack = listOf(SakinaDestination.HOME)
                                             },
-                                            onBack = { currentDestination = SakinaDestination.HOME }
+                                            onBack = ::popBackStack
                                         )
                                     }
                                 }
@@ -366,7 +468,7 @@ fun SakinaApp(
                                 strings = strings,
                                 onViewHelplines = {
                                     viewModel.dismissLowMoodAlert()
-                                    currentDestination = SakinaDestination.EMERGENCY
+                                    navigateTo(SakinaDestination.EMERGENCY)
                                 },
                                 onDismiss = viewModel::dismissLowMoodAlert
                             )
@@ -386,4 +488,10 @@ fun SakinaApp(
             }
         }
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

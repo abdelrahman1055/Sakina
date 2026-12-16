@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -25,7 +26,7 @@ import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Mood
+import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.Sos
@@ -39,21 +40,28 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.OnboardingGoal
 import com.example.domain.RecommendationCategory
 import com.example.domain.RecommendationTarget
 import com.example.ui.viewmodel.SakinaDestination
 import com.example.ui.viewmodel.SakinaUiState
+
+private data class HomeTileItem(
+    val tag: String,
+    val title: String,
+    val icon: ImageVector,
+    val dest: SakinaDestination
+)
 
 @Composable
 fun HomeScreen(
@@ -66,6 +74,45 @@ fun HomeScreen(
     val latestMood = uiState.moods.firstOrNull()
     val latestSleep = uiState.sleepEntries.firstOrNull()
     val moodEmojis = listOf("", "😔", "😕", "😐", "🙂", "😌")
+    val goal = uiState.settings.onboardingGoal
+
+    val orderedTiles = remember(strings, goal) {
+        val base = listOf(
+            HomeTileItem("home_tile_breathing", strings.breathTitle, Icons.Rounded.Air, SakinaDestination.BREATHING),
+            HomeTileItem("home_tile_sounds", strings.navSounds, Icons.Rounded.GraphicEq, SakinaDestination.SOUNDS),
+            HomeTileItem("home_tile_gratitude", strings.gratitudeTitle, Icons.Rounded.Favorite, SakinaDestination.GRATITUDE),
+            HomeTileItem("home_tile_report", strings.reportTitle, Icons.Rounded.Description, SakinaDestination.REPORT),
+            HomeTileItem("home_tile_assessments", strings.assessmentsTitle, Icons.AutoMirrored.Rounded.Assignment, SakinaDestination.ASSESSMENTS),
+            HomeTileItem("home_tile_emergency", strings.emergencyTitle, Icons.Rounded.Call, SakinaDestination.EMERGENCY)
+        )
+        when (goal) {
+            OnboardingGoal.SLEEP -> listOf(
+                HomeTileItem("home_tile_sounds", strings.navSounds, Icons.Rounded.GraphicEq, SakinaDestination.SOUNDS),
+                HomeTileItem("home_tile_breathing", strings.breathTitle, Icons.Rounded.Air, SakinaDestination.BREATHING),
+                HomeTileItem("home_tile_report", strings.reportTitle, Icons.Rounded.Description, SakinaDestination.REPORT),
+                HomeTileItem("home_tile_gratitude", strings.gratitudeTitle, Icons.Rounded.Favorite, SakinaDestination.GRATITUDE),
+                HomeTileItem("home_tile_assessments", strings.assessmentsTitle, Icons.AutoMirrored.Rounded.Assignment, SakinaDestination.ASSESSMENTS),
+                HomeTileItem("home_tile_emergency", strings.emergencyTitle, Icons.Rounded.Call, SakinaDestination.EMERGENCY)
+            )
+            OnboardingGoal.ANXIETY -> listOf(
+                HomeTileItem("home_tile_breathing", strings.breathTitle, Icons.Rounded.Air, SakinaDestination.BREATHING),
+                HomeTileItem("home_tile_assessments", strings.assessmentsTitle, Icons.AutoMirrored.Rounded.Assignment, SakinaDestination.ASSESSMENTS),
+                HomeTileItem("home_tile_sounds", strings.navSounds, Icons.Rounded.GraphicEq, SakinaDestination.SOUNDS),
+                HomeTileItem("home_tile_gratitude", strings.gratitudeTitle, Icons.Rounded.Favorite, SakinaDestination.GRATITUDE),
+                HomeTileItem("home_tile_report", strings.reportTitle, Icons.Rounded.Description, SakinaDestination.REPORT),
+                HomeTileItem("home_tile_emergency", strings.emergencyTitle, Icons.Rounded.Call, SakinaDestination.EMERGENCY)
+            )
+            OnboardingGoal.ROUTINE -> listOf(
+                HomeTileItem("home_tile_gratitude", strings.gratitudeTitle, Icons.Rounded.Favorite, SakinaDestination.GRATITUDE),
+                HomeTileItem("home_tile_breathing", strings.breathTitle, Icons.Rounded.Air, SakinaDestination.BREATHING),
+                HomeTileItem("home_tile_sounds", strings.navSounds, Icons.Rounded.GraphicEq, SakinaDestination.SOUNDS),
+                HomeTileItem("home_tile_report", strings.reportTitle, Icons.Rounded.Description, SakinaDestination.REPORT),
+                HomeTileItem("home_tile_assessments", strings.assessmentsTitle, Icons.AutoMirrored.Rounded.Assignment, SakinaDestination.ASSESSMENTS),
+                HomeTileItem("home_tile_emergency", strings.emergencyTitle, Icons.Rounded.Call, SakinaDestination.EMERGENCY)
+            )
+            else -> base
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -95,7 +142,7 @@ fun HomeScreen(
                             .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                     )
                 }
-                Column(modifier = Modifier.padding(18.dp)) {
+                Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = strings.homeWelcomeTitle,
                         style = MaterialTheme.typography.titleLarge,
@@ -154,7 +201,7 @@ fun HomeScreen(
         // Dynamic Recommendation Engine Section
         AnimatedVisibility(
             visible = uiState.recommendation != null,
-            enter = fadeIn()
+            enter = fadeIn(tween(200))
         ) {
             uiState.recommendation?.let { rec ->
                 val containerColor = when (rec.category) {
@@ -163,14 +210,14 @@ fun HomeScreen(
                     RecommendationCategory.POSITIVE -> MaterialTheme.colorScheme.surfaceVariant
                 }
                 Card(
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = containerColor),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("recommended_for_you_section")
                 ) {
                     Column(
-                        modifier = Modifier.padding(18.dp),
+                        modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Row(
@@ -246,12 +293,56 @@ fun HomeScreen(
             }
         }
 
+        // Insights & Patterns Card (Offline engine)
+        Card(
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            modifier = Modifier.fillMaxWidth().testTag("home_insights_card")
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(Icons.Rounded.Insights, contentDescription = strings.insightsTitle, tint = MaterialTheme.colorScheme.secondary)
+                    Text(strings.insightsTitle, style = MaterialTheme.typography.titleMedium)
+                }
+                if (uiState.insights.isEmpty()) {
+                    Text(
+                        text = strings.insightsEmpty,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    uiState.insights.forEach { insight ->
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+                                Text(
+                                    text = insight.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = if (insight.isPositive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = insight.detail,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Quick Summary
         Card(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(strings.quickSummary, style = MaterialTheme.typography.titleMedium)
                 val moodLine = if (latestMood != null) {
                     val em = moodEmojis.getOrElse(latestMood.moodScore) { "😐" }
@@ -272,48 +363,18 @@ fun HomeScreen(
             }
         }
 
-        // Quick Tools Grid
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile(
-                title = strings.breathTitle,
-                icon = Icons.Rounded.Air,
-                modifier = Modifier.weight(1f).testTag("home_tile_breathing"),
-                onClick = { onNavigate(SakinaDestination.BREATHING) }
-            )
-            QuickTile(
-                title = strings.navSounds,
-                icon = Icons.Rounded.GraphicEq,
-                modifier = Modifier.weight(1f).testTag("home_tile_sounds"),
-                onClick = { onNavigate(SakinaDestination.SOUNDS) }
-            )
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile(
-                title = strings.gratitudeTitle,
-                icon = Icons.Rounded.Favorite,
-                modifier = Modifier.weight(1f).testTag("home_tile_gratitude"),
-                onClick = { onNavigate(SakinaDestination.GRATITUDE) }
-            )
-            QuickTile(
-                title = strings.reportTitle,
-                icon = Icons.Rounded.Description,
-                modifier = Modifier.weight(1f).testTag("home_tile_report"),
-                onClick = { onNavigate(SakinaDestination.REPORT) }
-            )
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            QuickTile(
-                title = strings.assessmentsTitle,
-                icon = Icons.AutoMirrored.Rounded.Assignment,
-                modifier = Modifier.weight(1f).testTag("home_tile_assessments"),
-                onClick = { onNavigate(SakinaDestination.ASSESSMENTS) }
-            )
-            QuickTile(
-                title = strings.emergencyTitle,
-                icon = Icons.Rounded.Call,
-                modifier = Modifier.weight(1f).testTag("home_tile_emergency"),
-                onClick = { onNavigate(SakinaDestination.EMERGENCY) }
-            )
+        // Quick Tools Grid (tailored order by onboardingGoal)
+        orderedTiles.chunked(2).forEach { pair ->
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                pair.forEach { item ->
+                    QuickTile(
+                        title = item.title,
+                        icon = item.icon,
+                        modifier = Modifier.weight(1f).testTag(item.tag),
+                        onClick = { onNavigate(item.dest) }
+                    )
+                }
+            }
         }
     }
 }
@@ -326,14 +387,14 @@ private fun QuickTile(
     onClick: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = modifier.clickable(onClick = onClick)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 18.dp, horizontal = 12.dp),
+                .padding(vertical = 16.dp, horizontal = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {

@@ -11,17 +11,22 @@ import com.example.data.BehavioralTask
 import com.example.data.CbtRecord
 import com.example.data.GratitudeEntry
 import com.example.data.MoodEntry
+import com.example.data.OnboardingGoal
 import com.example.data.SakinaDatabase
 import com.example.data.SakinaRepository
 import com.example.data.SettingsPreferences
 import com.example.data.SleepEntry
+import com.example.data.SoundPreset
 import com.example.data.UserSettings
 import com.example.data.WorryEntry
+import com.example.domain.InsightsEngine
 import com.example.domain.MoodRecommendationEngine
 import com.example.domain.RecommendationResult
 import com.example.domain.RecommendationTarget
 import com.example.domain.ReportExporter
+import com.example.domain.SelfAssessmentsCatalog
 import com.example.domain.WeeklyReportSummary
+import com.example.domain.WellnessInsight
 import com.example.i18n.AppLanguage
 import com.example.i18n.Localization
 import com.example.i18n.SakinaStrings
@@ -46,6 +51,7 @@ enum class SakinaDestination {
     WORRY_TIME,
     ACTIVATION,
     GRATITUDE,
+    PMR,
     SOS,
     EMERGENCY,
     REPORT,
@@ -70,8 +76,11 @@ data class SakinaUiState(
     val gratitudeEntries: List<GratitudeEntry> = emptyList(),
     val behavioralTasks: List<BehavioralTask> = emptyList(),
     val assessments: List<AssessmentResult> = emptyList(),
+    val soundPresets: List<SoundPreset> = emptyList(),
+    val insights: List<WellnessInsight> = emptyList(),
     val recommendation: RecommendationResult? = null,
     val weeklySummary: WeeklyReportSummary = ReportExporter.computeWeeklySummary(emptyList(), emptyList()),
+    val monthlySummary: WeeklyReportSummary = ReportExporter.computeReportSummary(emptyList(), emptyList(), isMonthly = true),
     val isLocked: Boolean = false,
     val showLowMoodAlert: Boolean = false,
     val isSleepModeVisible: Boolean = false,
@@ -109,6 +118,14 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         LocalTransient(unlocked, lowMood, sleepMode, pattern, audio)
     }
 
+    private data class RecordsBundle(
+        val moods: List<MoodEntry>,
+        val sleep: List<SleepEntry>,
+        val cbt: List<CbtRecord>,
+        val worries: List<WorryEntry>,
+        val gratitude: List<GratitudeEntry>
+    )
+
     private val recordsFlow = combine(
         repo.moodsFlow,
         repo.sleepFlow,
@@ -119,25 +136,31 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         RecordsBundle(moods, sleep, cbt, worries, gratitude)
     }
 
-    private data class RecordsBundle(
-        val moods: List<MoodEntry>,
-        val sleep: List<SleepEntry>,
-        val cbt: List<CbtRecord>,
-        val worries: List<WorryEntry>,
-        val gratitude: List<GratitudeEntry>
+    private data class ToolsBundle(
+        val tasks: List<BehavioralTask>,
+        val assessments: List<AssessmentResult>,
+        val presets: List<SoundPreset>
     )
+
+    private val toolsFlow = combine(
+        repo.tasksFlow,
+        repo.assessmentsFlow,
+        repo.soundPresetsFlow
+    ) { tasks, assessments, presets ->
+        ToolsBundle(tasks, assessments, presets)
+    }
 
     val uiState: StateFlow<SakinaUiState> = combine(
         repo.settingsFlow,
         recordsFlow,
-        repo.tasksFlow,
-        repo.assessmentsFlow,
+        toolsFlow,
         transientFlow
-    ) { settings, records, tasks, assessments, trans ->
+    ) { settings, records, tools, trans ->
         val strings = Localization.strings(settings.language)
         val latestMood = records.moods.firstOrNull()
         val latestSleep = records.sleep.firstOrNull()
         val locked = settings.pinHash != null && !trans.unlocked
+        val insights = InsightsEngine.analyze(records.moods, records.sleep, tools.tasks, settings.language)
 
         SakinaUiState(
             isReady = true,
@@ -148,10 +171,29 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
             cbtRecords = records.cbt,
             worries = records.worries,
             gratitudeEntries = records.gratitude,
-            behavioralTasks = tasks,
-            assessments = assessments,
+            behavioralTasks = tools.tasks,
+            assessments = tools.assessments,
+            soundPresets = tools.presets,
+            insights = insights,
             recommendation = MoodRecommendationEngine.evaluate(latestMood, latestSleep, strings),
-            weeklySummary = ReportExporter.computeWeeklySummary(records.moods, records.sleep),
+            weeklySummary = ReportExporter.computeReportSummary(
+                moods = records.moods,
+                sleepEntries = records.sleep,
+                assessments = tools.assessments,
+                insights = insights,
+                isMonthly = false,
+                lang = settings.language,
+                privacyRedacted = false
+            ),
+            monthlySummary = ReportExporter.computeReportSummary(
+                moods = records.moods,
+                sleepEntries = records.sleep,
+                assessments = tools.assessments,
+                insights = insights,
+                isMonthly = true,
+                lang = settings.language,
+                privacyRedacted = false
+            ),
             isLocked = locked,
             showLowMoodAlert = trans.showLowMood,
             isSleepModeVisible = trans.sleepMode,
@@ -165,10 +207,11 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
     )
 
     init {
+        SelfAssessmentsCatalog.ensureLoaded(application)
         viewModelScope.launch {
             val currentSettings = repo.settingsFlow.first()
             val strings = Localization.strings(currentSettings.language)
-            repo.ensureDefaultTasks(strings.defaultTasks)
+            repo.ensureDefaultTasks(strings.defaultTaskPairs)
         }
     }
 
@@ -176,11 +219,26 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.setDisclaimerAccepted(true) }
     }
 
-    fun verifyPin(pinInput: String): Boolean {
-        val storedHash = uiState.value.settings.pinHash ?: return true
-        val ok = SakinaRepository.sha256(pinInput.trim()) == storedHash
-        if (ok) isUnlockedSession.value = true
-        return ok
+    fun setOnboardingGoal(goal: OnboardingGoal) {
+        viewModelScope.launch { repo.setOnboardingGoal(goal) }
+    }
+
+    fun onAppBackgrounded() {
+        if (uiState.value.settings.pinHash != null) {
+            isUnlockedSession.value = false
+        }
+    }
+
+    fun verifyPin(pinInput: String): Pair<Boolean, Long> {
+        val result = com.example.security.SakinaSecurity.verifyPin(getApplication(), pinInput)
+        if (result.first) {
+            isUnlockedSession.value = true
+        }
+        return result
+    }
+
+    fun lockSession() {
+        isUnlockedSession.value = false
     }
 
     fun unlockWithBiometric() {
@@ -224,15 +282,17 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    // Mood CRUD
     fun saveMood(
         moodScore: Int,
         anxietyLevel: Int,
         energyLevel: Int,
         note: String,
-        tags: List<String>
+        tags: List<String>,
+        dateIso: String = SakinaRepository.todayIso()
     ) {
         viewModelScope.launch {
-            repo.addMood(moodScore, anxietyLevel, energyLevel, note, tags)
+            repo.addMood(moodScore, anxietyLevel, energyLevel, note, tags, dateIso)
             val updatedMoods = repo.moodsFlow.first()
             if (SakinaRepository.hasConsecutiveLowMood(updatedMoods, 3)) {
                 showLowMoodModal.value = true
@@ -240,26 +300,62 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    fun updateMood(entry: MoodEntry) {
+        viewModelScope.launch { repo.updateMood(entry) }
+    }
+
+    fun deleteMood(id: Long) {
+        viewModelScope.launch { repo.deleteMood(id) }
+    }
+
+    // Sleep CRUD
     fun saveSleep(
         bedTime: String,
         wakeTime: String,
         awakenings: Int,
         quality: Int,
         hadCaffeine: Boolean,
-        usedPhone: Boolean
+        usedPhone: Boolean,
+        dateIso: String = SakinaRepository.todayIso()
     ) {
         viewModelScope.launch {
-            repo.addSleep(bedTime, wakeTime, awakenings, quality, hadCaffeine, usedPhone)
+            repo.addSleep(bedTime, wakeTime, awakenings, quality, hadCaffeine, usedPhone, dateIso)
         }
     }
 
-    fun saveCbtRecord(situation: String, thought: String, feeling: String, balanced: String) {
+    fun updateSleep(entry: SleepEntry) {
+        viewModelScope.launch { repo.updateSleep(entry) }
+    }
+
+    fun deleteSleep(id: Long) {
+        viewModelScope.launch { repo.deleteSleep(id) }
+    }
+
+    // CBT CRUD
+    fun saveCbtRecord(
+        situation: String,
+        thought: String,
+        feeling: String,
+        balanced: String,
+        distortionsCsv: String = "",
+        distressBefore: Int? = null,
+        distressAfter: Int? = null
+    ) {
         if (thought.isBlank()) return
         viewModelScope.launch {
-            repo.addCbtRecord(situation, thought, feeling, balanced)
+            repo.addCbtRecord(situation, thought, feeling, balanced, distortionsCsv, distressBefore, distressAfter)
         }
     }
 
+    fun updateCbtRecord(record: CbtRecord) {
+        viewModelScope.launch { repo.updateCbtRecord(record) }
+    }
+
+    fun deleteCbtRecord(id: Long) {
+        viewModelScope.launch { repo.deleteCbtRecord(id) }
+    }
+
+    // Worry Time CRUD
     fun saveWorry(text: String, isControllable: Boolean) {
         if (text.isBlank()) return
         viewModelScope.launch {
@@ -267,6 +363,11 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    fun deleteWorry(id: Long) {
+        viewModelScope.launch { repo.deleteWorry(id) }
+    }
+
+    // Gratitude CRUD
     fun saveGratitude(item1: String, item2: String, item3: String) {
         if (listOf(item1, item2, item3).all { it.isBlank() }) return
         viewModelScope.launch {
@@ -274,12 +375,34 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun saveAssessment(type: String, score: Int, maxScore: Int, levelKey: String) {
+    fun deleteGratitude(id: Long) {
+        viewModelScope.launch { repo.deleteGratitude(id) }
+    }
+
+    // Assessments
+    fun saveAssessment(
+        type: String,
+        score: Int,
+        maxScore: Int,
+        levelKey: String,
+        answersJson: String = "",
+        isProvisional: Boolean = false
+    ) {
         viewModelScope.launch {
-            repo.addAssessment(type, score, maxScore, levelKey)
+            repo.addAssessment(type, score, maxScore, levelKey, answersJson, isProvisional)
         }
     }
 
+    // Sound Presets
+    fun saveSoundPreset(name: String, tracks: Map<String, Float>) {
+        viewModelScope.launch { repo.saveSoundPreset(name, tracks) }
+    }
+
+    fun deleteSoundPreset(id: Long) {
+        viewModelScope.launch { repo.deleteSoundPreset(id) }
+    }
+
+    // Behavioral Activation
     fun toggleTask(task: BehavioralTask) {
         viewModelScope.launch {
             val s = uiState.value.settings
@@ -291,6 +414,11 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.addCustomTask(title) }
     }
 
+    fun deleteCustomTask(id: Long) {
+        viewModelScope.launch { repo.deleteCustomTask(id) }
+    }
+
+    // Settings
     fun setLanguage(lang: AppLanguage) {
         viewModelScope.launch { repo.setLanguage(lang) }
     }
@@ -305,7 +433,7 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun setPin(rawPin: String?) {
         viewModelScope.launch {
-            repo.setPin(rawPin)
+            repo.setPin(getApplication(), rawPin)
             if (rawPin != null) isUnlockedSession.value = true
         }
     }
@@ -314,35 +442,60 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.setBiometricEnabled(enabled) }
     }
 
+    fun setBlockScreenshots(enabled: Boolean) {
+        viewModelScope.launch { repo.setBlockScreenshots(enabled) }
+    }
+
+    fun setPrivacyNotificationMode(enabled: Boolean) {
+        viewModelScope.launch { repo.setPrivacyNotificationMode(enabled) }
+    }
+
     fun saveReminders(
         context: Context,
         bedEnabled: Boolean, bedTime: String,
         moodEnabled: Boolean, moodTime: String,
-        medsEnabled: Boolean, medsTime: String
+        medsEnabled: Boolean, medsTime: String,
+        breathingEnabled: Boolean = false, breathingTime: String = "15:00"
     ) {
         viewModelScope.launch {
-            repo.saveReminders(bedEnabled, bedTime, moodEnabled, moodTime, medsEnabled, medsTime)
+            repo.saveReminders(
+                bedEnabled, bedTime,
+                moodEnabled, moodTime,
+                medsEnabled, medsTime,
+                breathingEnabled, breathingTime
+            )
+            val s = uiState.value.settings
             val str = uiState.value.strings
+            val privacy = s.privacyNotificationMode
             ReminderScheduler.scheduleDaily(
                 context, ReminderScheduler.TYPE_BEDTIME, bedEnabled, bedTime,
-                str.appName, str.remBedtime
+                str.appName, str.remBedtime, privacyMode = privacy
             )
             ReminderScheduler.scheduleDaily(
                 context, ReminderScheduler.TYPE_MOOD, moodEnabled, moodTime,
-                str.appName, str.remMood
+                str.appName, str.remMood, privacyMode = privacy
             )
             ReminderScheduler.scheduleDaily(
                 context, ReminderScheduler.TYPE_MEDS, medsEnabled, medsTime,
-                str.appName, str.remMeds
+                str.appName, str.remMeds, privacyMode = privacy
+            )
+            ReminderScheduler.scheduleDaily(
+                context, ReminderScheduler.TYPE_BREATHING, breathingEnabled, breathingTime,
+                str.appName, str.remBreathing, privacyMode = privacy
             )
         }
     }
 
-    suspend fun exportBackupJson(): String = repo.exportBackupJson()
+    suspend fun exportBackupJson(password: String? = null): String = repo.exportBackupJson(password)
 
-    fun importBackupJson(json: String, onDone: (Boolean) -> Unit) {
+    fun importBackupJson(
+        rawContent: String,
+        password: String? = null,
+        replaceExisting: Boolean = false,
+        onDone: (Boolean) -> Unit
+    ) {
         viewModelScope.launch {
-            val ok = repo.importBackupJson(json)
+            val ok = repo.importBackupJson(rawContent, password, replaceExisting)
             onDone(ok)
         }
     }
@@ -352,7 +505,7 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
             SakinaAudioController.stopAll(getApplication())
             repo.wipeAllData()
             val str = Localization.strings(AppLanguage.AR)
-            repo.ensureDefaultTasks(str.defaultTasks)
+            repo.ensureDefaultTasks(str.defaultTaskPairs)
         }
     }
 }

@@ -1,14 +1,27 @@
 package com.example.data
 
+import android.content.Context
+import com.example.i18n.AppLanguage
+import com.example.security.SakinaSecurity
+import com.example.ui.theme.SakinaThemeMode
 import kotlinx.coroutines.flow.Flow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
-import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
+
+data class BackupPreview(
+    val totalRecords: Int,
+    val moodsCount: Int,
+    val sleepCount: Int,
+    val cbtCount: Int,
+    val worriesCount: Int,
+    val gratitudeCount: Int,
+    val assessmentsCount: Int,
+    val presetsCount: Int
+)
 
 class SakinaRepository(
     private val dao: SakinaDao,
@@ -22,19 +35,41 @@ class SakinaRepository(
     val gratitudeFlow: Flow<List<GratitudeEntry>> = dao.observeGratitude()
     val tasksFlow: Flow<List<BehavioralTask>> = dao.observeTasks()
     val assessmentsFlow: Flow<List<AssessmentResult>> = dao.observeAssessments()
+    val soundPresetsFlow: Flow<List<SoundPreset>> = dao.observeSoundPresets()
 
-    suspend fun setLanguage(lang: com.example.i18n.AppLanguage) = prefs.setLanguage(lang)
-    suspend fun setTheme(mode: com.example.ui.theme.SakinaThemeMode) = prefs.setTheme(mode)
+    suspend fun setLanguage(lang: AppLanguage) = prefs.setLanguage(lang)
+    suspend fun setTheme(mode: SakinaThemeMode) = prefs.setTheme(mode)
     suspend fun setDisclaimerAccepted(accepted: Boolean) = prefs.setDisclaimerAccepted(accepted)
+    suspend fun setOnboardingGoal(goal: OnboardingGoal) = prefs.setOnboardingGoal(goal)
     suspend fun setCountryCode(code: String) = prefs.setCountryCode(code)
-    suspend fun setPin(rawPin: String?) = prefs.setPinHash(rawPin?.let { sha256(it) })
+
+    suspend fun setPin(context: Context, rawPin: String?) {
+        if (rawPin != null) {
+            SakinaSecurity.savePin(context, rawPin)
+            prefs.setPinHash("PBKDF2_SECURE")
+        } else {
+            SakinaSecurity.clearPin(context)
+            prefs.setPinHash(null)
+        }
+    }
+
     suspend fun setBiometricEnabled(enabled: Boolean) = prefs.setBiometricEnabled(enabled)
+    suspend fun setBlockScreenshots(enabled: Boolean) = prefs.setBlockScreenshots(enabled)
+    suspend fun setPrivacyNotificationMode(enabled: Boolean) = prefs.setPrivacyNotificationMode(enabled)
+
     suspend fun saveReminders(
         bedEnabled: Boolean, bedTime: String,
         moodEnabled: Boolean, moodTime: String,
-        medsEnabled: Boolean, medsTime: String
-    ) = prefs.saveReminders(bedEnabled, bedTime, moodEnabled, moodTime, medsEnabled, medsTime)
+        medsEnabled: Boolean, medsTime: String,
+        breathingEnabled: Boolean = false, breathingTime: String = "15:00"
+    ) = prefs.saveReminders(
+        bedEnabled, bedTime,
+        moodEnabled, moodTime,
+        medsEnabled, medsTime,
+        breathingEnabled, breathingTime
+    )
 
+    // Mood CRUD
     suspend fun addMood(
         moodScore: Int,
         anxietyLevel: Int,
@@ -55,6 +90,10 @@ class SakinaRepository(
         )
     }
 
+    suspend fun updateMood(entry: MoodEntry) = dao.updateMood(entry)
+    suspend fun deleteMood(id: Long) = dao.deleteMoodById(id)
+
+    // Sleep CRUD
     suspend fun addSleep(
         bedTime: String,
         wakeTime: String,
@@ -78,18 +117,40 @@ class SakinaRepository(
         )
     }
 
-    suspend fun addCbtRecord(situation: String, thought: String, feeling: String, balanced: String) {
+    suspend fun updateSleep(entry: SleepEntry) {
+        dao.updateSleep(entry.copy(durationHours = calculateSleepHours(entry.bedTime, entry.wakeTime)))
+    }
+
+    suspend fun deleteSleep(id: Long) = dao.deleteSleepById(id)
+
+    // CBT CRUD
+    suspend fun addCbtRecord(
+        situation: String,
+        thought: String,
+        feeling: String,
+        balanced: String,
+        distortionsCsv: String = "",
+        distressBefore: Int? = null,
+        distressAfter: Int? = null
+    ) {
         dao.insertCbt(
             CbtRecord(
                 dateIso = todayIso(),
                 situation = situation.trim(),
                 automaticThought = thought.trim(),
                 feeling = feeling.trim(),
-                balancedThought = balanced.trim()
+                balancedThought = balanced.trim(),
+                distortionsCsv = distortionsCsv,
+                distressBefore = distressBefore,
+                distressAfter = distressAfter
             )
         )
     }
 
+    suspend fun updateCbtRecord(record: CbtRecord) = dao.updateCbt(record)
+    suspend fun deleteCbtRecord(id: Long) = dao.deleteCbtById(id)
+
+    // Worry Time CRUD
     suspend fun addWorry(text: String, isControllable: Boolean) {
         dao.insertWorry(
             WorryEntry(
@@ -100,6 +161,9 @@ class SakinaRepository(
         )
     }
 
+    suspend fun deleteWorry(id: Long) = dao.deleteWorryById(id)
+
+    // Gratitude CRUD
     suspend fun addGratitude(item1: String, item2: String, item3: String) {
         dao.insertGratitude(
             GratitudeEntry(
@@ -111,31 +175,61 @@ class SakinaRepository(
         )
     }
 
-    suspend fun addAssessment(type: String, score: Int, maxScore: Int, levelKey: String) {
+    suspend fun deleteGratitude(id: Long) = dao.deleteGratitudeById(id)
+
+    // Assessments
+    suspend fun addAssessment(
+        type: String,
+        score: Int,
+        maxScore: Int,
+        levelKey: String,
+        answersJson: String = "",
+        isProvisional: Boolean = false
+    ) {
         dao.insertAssessment(
             AssessmentResult(
                 type = type,
                 score = score,
                 maxScore = maxScore,
                 levelKey = levelKey,
-                dateIso = todayIso()
+                dateIso = todayIso(),
+                answersJson = answersJson,
+                isProvisional = isProvisional
             )
         )
     }
 
-    suspend fun ensureDefaultTasks(defaultTitles: List<String>) {
+    // Sound presets
+    suspend fun saveSoundPreset(name: String, tracks: Map<String, Float>) {
+        if (name.isBlank() || tracks.isEmpty()) return
+        val encoded = tracks.entries.joinToString(";") { "${it.key}=${it.value}" }
+        dao.insertSoundPreset(SoundPreset(name = name.trim(), tracksEncoded = encoded))
+    }
+
+    suspend fun deleteSoundPreset(id: Long) = dao.deleteSoundPresetById(id)
+
+    // Behavioral Activation
+    suspend fun ensureDefaultTasks(defaultTaskPairs: List<Pair<String, String>>) {
         val existing = dao.getAllTasksOnce()
         if (existing.isEmpty()) {
-            defaultTitles.forEach { title ->
-                dao.insertTask(BehavioralTask(title = title, isCustom = false))
+            defaultTaskPairs.forEach { (key, title) ->
+                dao.insertTask(BehavioralTask(title = title, isCustom = false, taskKey = key))
+            }
+        } else {
+            // Backfill taskKey for existing non-custom tasks migrated from older DB versions
+            existing.filter { !it.isCustom && it.taskKey.isBlank() }.forEachIndexed { index, task ->
+                val inferredKey = defaultTaskPairs.getOrNull(index)?.first ?: return@forEachIndexed
+                dao.updateTask(task.copy(taskKey = inferredKey))
             }
         }
     }
 
     suspend fun addCustomTask(title: String) {
         if (title.isBlank()) return
-        dao.insertTask(BehavioralTask(title = title.trim(), isCustom = true))
+        dao.insertTask(BehavioralTask(title = title.trim(), isCustom = true, taskKey = ""))
     }
+
+    suspend fun deleteCustomTask(id: Long) = dao.deleteCustomTaskById(id)
 
     suspend fun toggleTaskCompletion(task: BehavioralTask, currentStreak: Int, lastDateIso: String?) {
         val today = todayIso()
@@ -153,9 +247,9 @@ class SakinaRepository(
         }
     }
 
-    suspend fun exportBackupJson(): String {
+    suspend fun exportBackupJson(password: String? = null): String {
         val root = JSONObject()
-        root.put("version", 1)
+        root.put("version", 2)
         root.put("exportedAt", System.currentTimeMillis())
 
         val moodsArr = JSONArray()
@@ -197,6 +291,9 @@ class SakinaRepository(
                 put("automaticThought", c.automaticThought)
                 put("feeling", c.feeling)
                 put("balancedThought", c.balancedThought)
+                put("distortionsCsv", c.distortionsCsv)
+                c.distressBefore?.let { put("distressBefore", it) }
+                c.distressAfter?.let { put("distressAfter", it) }
             })
         }
         root.put("cbt", cbtArr)
@@ -233,113 +330,54 @@ class SakinaRepository(
                 put("levelKey", a.levelKey)
                 put("dateIso", a.dateIso)
                 put("timestamp", a.timestamp)
+                put("answersJson", a.answersJson)
+                put("isProvisional", a.isProvisional)
             })
         }
         root.put("assessments", assessArr)
 
-        return root.toString(2)
+        val presetsArr = JSONArray()
+        dao.getAllSoundPresetsOnce().forEach { p ->
+            presetsArr.put(JSONObject().apply {
+                put("name", p.name)
+                put("tracksEncoded", p.tracksEncoded)
+                put("createdAt", p.createdAt)
+            })
+        }
+        root.put("presets", presetsArr)
+
+        val plainJson = root.toString(2)
+        return if (!password.isNullOrBlank()) {
+            SakinaSecurity.encryptBackupWithPassword(plainJson, password)
+        } else {
+            plainJson
+        }
     }
 
-    suspend fun importBackupJson(jsonString: String): Boolean {
+    suspend fun importBackupJson(
+        rawContent: String,
+        password: String? = null,
+        replaceExisting: Boolean = false
+    ): Boolean {
+        val plainJson = if (SakinaSecurity.isEncryptedBackupEnvelope(rawContent)) {
+            if (password.isNullOrBlank()) return false
+            SakinaSecurity.decryptBackupWithPassword(rawContent, password) ?: return false
+        } else {
+            rawContent
+        }
+
+        val parsed = parseBackupBundle(plainJson) ?: return false
         return runCatching {
-            val root = JSONObject(jsonString)
-            val moodsArr = root.optJSONArray("moods")
-            if (moodsArr != null) {
-                for (i in 0 until moodsArr.length()) {
-                    val o = moodsArr.getJSONObject(i)
-                    dao.insertMood(
-                        MoodEntry(
-                            dateIso = o.getString("dateIso"),
-                            timestamp = o.optLong("timestamp", System.currentTimeMillis()),
-                            moodScore = o.getInt("moodScore"),
-                            anxietyLevel = o.getInt("anxietyLevel"),
-                            energyLevel = o.getInt("energyLevel"),
-                            note = o.optString("note", ""),
-                            tagsCsv = o.optString("tagsCsv", "")
-                        )
-                    )
-                }
-            }
-            val sleepArr = root.optJSONArray("sleep")
-            if (sleepArr != null) {
-                for (i in 0 until sleepArr.length()) {
-                    val o = sleepArr.getJSONObject(i)
-                    dao.insertSleep(
-                        SleepEntry(
-                            dateIso = o.getString("dateIso"),
-                            timestamp = o.optLong("timestamp", System.currentTimeMillis()),
-                            bedTime = o.getString("bedTime"),
-                            wakeTime = o.getString("wakeTime"),
-                            durationHours = o.getDouble("durationHours").toFloat(),
-                            awakenings = o.optInt("awakenings", 0),
-                            quality = o.optInt("quality", 3),
-                            hadCaffeine = o.optBoolean("hadCaffeine", false),
-                            usedPhone = o.optBoolean("usedPhone", false)
-                        )
-                    )
-                }
-            }
-            val cbtArr = root.optJSONArray("cbt")
-            if (cbtArr != null) {
-                for (i in 0 until cbtArr.length()) {
-                    val o = cbtArr.getJSONObject(i)
-                    dao.insertCbt(
-                        CbtRecord(
-                            dateIso = o.getString("dateIso"),
-                            timestamp = o.optLong("timestamp", System.currentTimeMillis()),
-                            situation = o.optString("situation", ""),
-                            automaticThought = o.optString("automaticThought", ""),
-                            feeling = o.optString("feeling", ""),
-                            balancedThought = o.optString("balancedThought", "")
-                        )
-                    )
-                }
-            }
-            val worriesArr = root.optJSONArray("worries")
-            if (worriesArr != null) {
-                for (i in 0 until worriesArr.length()) {
-                    val o = worriesArr.getJSONObject(i)
-                    dao.insertWorry(
-                        WorryEntry(
-                            dateIso = o.getString("dateIso"),
-                            timestamp = o.optLong("timestamp", System.currentTimeMillis()),
-                            text = o.optString("text", ""),
-                            isControllable = o.optBoolean("isControllable", false)
-                        )
-                    )
-                }
-            }
-            val gratArr = root.optJSONArray("gratitude")
-            if (gratArr != null) {
-                for (i in 0 until gratArr.length()) {
-                    val o = gratArr.getJSONObject(i)
-                    dao.insertGratitude(
-                        GratitudeEntry(
-                            dateIso = o.getString("dateIso"),
-                            timestamp = o.optLong("timestamp", System.currentTimeMillis()),
-                            item1 = o.optString("item1", ""),
-                            item2 = o.optString("item2", ""),
-                            item3 = o.optString("item3", "")
-                        )
-                    )
-                }
-            }
-            val assessArr = root.optJSONArray("assessments")
-            if (assessArr != null) {
-                for (i in 0 until assessArr.length()) {
-                    val o = assessArr.getJSONObject(i)
-                    dao.insertAssessment(
-                        AssessmentResult(
-                            type = o.getString("type"),
-                            score = o.getInt("score"),
-                            maxScore = o.getInt("maxScore"),
-                            levelKey = o.getString("levelKey"),
-                            dateIso = o.getString("dateIso"),
-                            timestamp = o.optLong("timestamp", System.currentTimeMillis())
-                        )
-                    )
-                }
-            }
+            dao.importBundleTransaction(
+                replaceExisting = replaceExisting,
+                moods = parsed.moods,
+                sleepEntries = parsed.sleep,
+                cbtRecords = parsed.cbt,
+                worries = parsed.worries,
+                gratitude = parsed.gratitude,
+                assessments = parsed.assessments,
+                presets = parsed.presets
+            )
             true
         }.getOrDefault(false)
     }
@@ -352,18 +390,185 @@ class SakinaRepository(
         dao.clearGratitude()
         dao.clearTasks()
         dao.clearAssessments()
+        dao.clearSoundPresets()
         prefs.clearAll()
     }
 
     companion object {
+        private data class ParsedBundle(
+            val moods: List<MoodEntry>,
+            val sleep: List<SleepEntry>,
+            val cbt: List<CbtRecord>,
+            val worries: List<WorryEntry>,
+            val gratitude: List<GratitudeEntry>,
+            val assessments: List<AssessmentResult>,
+            val presets: List<SoundPreset>
+        )
+
+        fun previewPlainBackup(plainJson: String): BackupPreview? {
+            val bundle = parseBackupBundle(plainJson) ?: return null
+            return BackupPreview(
+                totalRecords = bundle.moods.size + bundle.sleep.size + bundle.cbt.size +
+                    bundle.worries.size + bundle.gratitude.size + bundle.assessments.size + bundle.presets.size,
+                moodsCount = bundle.moods.size,
+                sleepCount = bundle.sleep.size,
+                cbtCount = bundle.cbt.size,
+                worriesCount = bundle.worries.size,
+                gratitudeCount = bundle.gratitude.size,
+                assessmentsCount = bundle.assessments.size,
+                presetsCount = bundle.presets.size
+            )
+        }
+
+        private fun parseBackupBundle(jsonString: String): ParsedBundle? {
+            return runCatching {
+                val root = JSONObject(jsonString)
+                val version = root.optInt("version", -1)
+                val hasKnownSection = root.has("moods") || root.has("sleep") ||
+                    root.has("cbt") || root.has("worries") ||
+                    root.has("gratitude") || root.has("assessments")
+                if (version <= 0 && !hasKnownSection) return null
+
+                val moods = buildList {
+                    val arr = root.optJSONArray("moods") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            MoodEntry(
+                                dateIso = o.getString("dateIso"),
+                                timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                                moodScore = o.getInt("moodScore").coerceIn(1, 5),
+                                anxietyLevel = o.getInt("anxietyLevel").coerceIn(1, 10),
+                                energyLevel = o.getInt("energyLevel").coerceIn(1, 10),
+                                note = o.optString("note", ""),
+                                tagsCsv = o.optString("tagsCsv", "")
+                            )
+                        )
+                    }
+                }
+
+                val sleep = buildList {
+                    val arr = root.optJSONArray("sleep") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            SleepEntry(
+                                dateIso = o.getString("dateIso"),
+                                timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                                bedTime = o.getString("bedTime"),
+                                wakeTime = o.getString("wakeTime"),
+                                durationHours = o.getDouble("durationHours").toFloat(),
+                                awakenings = o.optInt("awakenings", 0).coerceAtLeast(0),
+                                quality = o.optInt("quality", 3).coerceIn(1, 5),
+                                hadCaffeine = o.optBoolean("hadCaffeine", false),
+                                usedPhone = o.optBoolean("usedPhone", false)
+                            )
+                        )
+                    }
+                }
+
+                val cbt = buildList {
+                    val arr = root.optJSONArray("cbt") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            CbtRecord(
+                                dateIso = o.getString("dateIso"),
+                                timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                                situation = o.optString("situation", ""),
+                                automaticThought = o.optString("automaticThought", ""),
+                                feeling = o.optString("feeling", ""),
+                                balancedThought = o.optString("balancedThought", ""),
+                                distortionsCsv = o.optString("distortionsCsv", ""),
+                                distressBefore = if (o.has("distressBefore")) o.optInt("distressBefore") else null,
+                                distressAfter = if (o.has("distressAfter")) o.optInt("distressAfter") else null
+                            )
+                        )
+                    }
+                }
+
+                val worries = buildList {
+                    val arr = root.optJSONArray("worries") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            WorryEntry(
+                                dateIso = o.getString("dateIso"),
+                                timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                                text = o.optString("text", ""),
+                                isControllable = o.optBoolean("isControllable", false)
+                            )
+                        )
+                    }
+                }
+
+                val gratitude = buildList {
+                    val arr = root.optJSONArray("gratitude") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            GratitudeEntry(
+                                dateIso = o.getString("dateIso"),
+                                timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                                item1 = o.optString("item1", ""),
+                                item2 = o.optString("item2", ""),
+                                item3 = o.optString("item3", "")
+                            )
+                        )
+                    }
+                }
+
+                val assessments = buildList {
+                    val arr = root.optJSONArray("assessments") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            AssessmentResult(
+                                type = o.getString("type"),
+                                score = o.getInt("score"),
+                                maxScore = o.getInt("maxScore"),
+                                levelKey = o.getString("levelKey"),
+                                dateIso = o.getString("dateIso"),
+                                timestamp = o.optLong("timestamp", System.currentTimeMillis()),
+                                answersJson = o.optString("answersJson", ""),
+                                isProvisional = o.optBoolean("isProvisional", false)
+                            )
+                        )
+                    }
+                }
+
+                val presets = buildList {
+                    val arr = root.optJSONArray("presets") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        add(
+                            SoundPreset(
+                                name = o.getString("name"),
+                                tracksEncoded = o.getString("tracksEncoded"),
+                                createdAt = o.optLong("createdAt", System.currentTimeMillis())
+                            )
+                        )
+                    }
+                }
+
+                ParsedBundle(moods, sleep, cbt, worries, gratitude, assessments, presets)
+            }.getOrNull()
+        }
+
         fun sha256(input: String): String {
             val digest = MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))
             return digest.joinToString("") { "%02x".format(it) }
         }
 
         fun todayIso(timeMs: Long = System.currentTimeMillis()): String {
-            val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-            return fmt.format(Date(timeMs))
+            val cal = Calendar.getInstance().apply { timeInMillis = timeMs }
+            return String.format(
+                Locale.US,
+                "%04d-%02d-%02d",
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH) + 1,
+                cal.get(Calendar.DAY_OF_MONTH)
+            )
         }
 
         fun calculateSleepHours(bedTime: String, wakeTime: String): Float {
@@ -377,12 +582,30 @@ class SakinaRepository(
             return ((diff / 60f) * 10f).roundToInt() / 10f
         }
 
+        /**
+         * Exact proleptic Gregorian day number (Howard Hinnant algorithm) so DST transitions
+         * or clock jumps never cause +/-1 day drift.
+         */
+        private fun parseIsoToEpochDays(iso: String): Long? {
+            val parts = iso.trim().split("-")
+            if (parts.size != 3) return null
+            val yOrig = parts[0].toIntOrNull() ?: return null
+            val mOrig = parts[1].toIntOrNull() ?: return null
+            val d = parts[2].toIntOrNull() ?: return null
+            if (mOrig !in 1..12 || d !in 1..31) return null
+
+            val y = yOrig - if (mOrig <= 2) 1 else 0
+            val era = (if (y >= 0) y else y - 399) / 400
+            val yoe = y - era * 400
+            val doy = (153 * (mOrig + if (mOrig > 2) -3 else 9) + 2) / 5 + d - 1
+            val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+            return era * 146097L + doe - 719468L
+        }
+
         fun daysBetweenIso(startIso: String, endIso: String): Int {
-            val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-            val d1 = fmt.parse(startIso) ?: return 0
-            val d2 = fmt.parse(endIso) ?: return 0
-            val diffMs = d2.time - d1.time
-            return (diffMs / 86_400_000L).toInt()
+            val startDays = parseIsoToEpochDays(startIso) ?: return 0
+            val endDays = parseIsoToEpochDays(endIso) ?: return 0
+            return (endDays - startDays).toInt()
         }
 
         fun hasConsecutiveLowMood(moods: List<MoodEntry>, thresholdDays: Int = 3): Boolean {
@@ -409,11 +632,28 @@ class SakinaRepository(
             return false
         }
 
-        fun dateDaysAgoIso(daysAgo: Int): String {
-            val cal = Calendar.getInstance()
-            cal.add(Calendar.DAY_OF_YEAR, -daysAgo)
-            val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-            return fmt.format(cal.time)
+        fun dateDaysAgoIso(daysAgo: Int, referenceDateIso: String = todayIso()): String {
+            val parts = referenceDateIso.split("-")
+            if (parts.size == 3) {
+                val y = parts[0].toIntOrNull()
+                val m = parts[1].toIntOrNull()
+                val d = parts[2].toIntOrNull()
+                if (y != null && m != null && d != null) {
+                    val cal = Calendar.getInstance().apply {
+                        set(y, m - 1, d, 12, 0, 0)
+                        add(Calendar.DAY_OF_YEAR, -daysAgo)
+                    }
+                    return String.format(
+                        Locale.US,
+                        "%04d-%02d-%02d",
+                        cal.get(Calendar.YEAR),
+                        cal.get(Calendar.MONTH) + 1,
+                        cal.get(Calendar.DAY_OF_MONTH)
+                    )
+                }
+            }
+            val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -daysAgo) }
+            return todayIso(cal.timeInMillis)
         }
     }
 }

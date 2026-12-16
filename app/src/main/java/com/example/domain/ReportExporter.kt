@@ -8,10 +8,17 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import androidx.core.content.FileProvider
+import androidx.core.content.res.ResourcesCompat
+import com.example.R
+import com.example.data.AssessmentResult
 import com.example.data.MoodEntry
 import com.example.data.SakinaRepository
 import com.example.data.SleepEntry
+import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
 import java.io.File
 import java.io.FileOutputStream
@@ -24,7 +31,10 @@ data class WeeklyReportSummary(
     val avgAnxiety: String,
     val avgSleepHours: String,
     val avgSleepQuality: String,
-    val topTags: String
+    val topTags: String,
+    val isMonthly: Boolean = false,
+    val assessmentLines: List<String> = emptyList(),
+    val insightLines: List<String> = emptyList()
 )
 
 object ReportExporter {
@@ -32,10 +42,29 @@ object ReportExporter {
     fun computeWeeklySummary(
         moods: List<MoodEntry>,
         sleepEntries: List<SleepEntry>
+    ): WeeklyReportSummary = computeReportSummary(
+        moods = moods,
+        sleepEntries = sleepEntries,
+        assessments = emptyList(),
+        insights = emptyList(),
+        isMonthly = false,
+        lang = AppLanguage.AR,
+        privacyRedacted = false
+    )
+
+    fun computeReportSummary(
+        moods: List<MoodEntry>,
+        sleepEntries: List<SleepEntry>,
+        assessments: List<AssessmentResult> = emptyList(),
+        insights: List<WellnessInsight> = emptyList(),
+        isMonthly: Boolean = false,
+        lang: AppLanguage = AppLanguage.AR,
+        privacyRedacted: Boolean = false
     ): WeeklyReportSummary {
-        val sevenDaysAgo = System.currentTimeMillis() - 7L * 86_400_000L
-        val recentMoods = moods.filter { it.timestamp >= sevenDaysAgo }
-        val recentSleep = sleepEntries.filter { it.timestamp >= sevenDaysAgo }
+        val windowDays = if (isMonthly) 30L else 7L
+        val cutoffMs = System.currentTimeMillis() - windowDays * 86_400_000L
+        val recentMoods = moods.filter { it.timestamp >= cutoffMs }
+        val recentSleep = sleepEntries.filter { it.timestamp >= cutoffMs }
 
         val avgMood = if (recentMoods.isEmpty()) "—"
         else "%.1f".format(recentMoods.map { it.moodScore }.average())
@@ -49,17 +78,34 @@ object ReportExporter {
         val avgQuality = if (recentSleep.isEmpty()) "—"
         else "%.1f".format(recentSleep.map { it.quality }.average())
 
-        val tagCounts = recentMoods
-            .flatMap { it.tagsCsv.split(",") }
-            .map { it.trim() }
-            .filter { it.isNotEmpty() }
-            .groupingBy { it }
-            .eachCount()
-            .entries
-            .sortedByDescending { it.value }
-            .take(3)
-            .joinToString(", ") { "${it.key} (${it.value})" }
-            .ifEmpty { "—" }
+        val tagCounts = if (privacyRedacted) {
+            if (lang == AppLanguage.AR) "مخفية للخصوصية" else "Hidden for privacy"
+        } else {
+            recentMoods
+                .flatMap { it.tagsCsv.split(",") }
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .groupingBy { it }
+                .eachCount()
+                .entries
+                .sortedByDescending { it.value }
+                .take(3)
+                .joinToString(", ") { "${it.key} (${it.value})" }
+                .ifEmpty { "—" }
+        }
+
+        val assessLines = if (privacyRedacted) {
+            emptyList()
+        } else {
+            assessments.take(4).map { res ->
+                val title = runCatching {
+                    SelfAssessmentsCatalog.getDefinition(AssessmentType.valueOf(res.type), lang).title
+                }.getOrDefault(res.type)
+                "$title: ${res.score}/${res.maxScore} (${res.dateIso})"
+            }
+        }
+
+        val insLines = if (privacyRedacted) emptyList() else insights.take(3).map { "${it.title}: ${it.detail}" }
 
         return WeeklyReportSummary(
             dateLabel = SakinaRepository.todayIso(),
@@ -69,95 +115,152 @@ object ReportExporter {
             avgAnxiety = avgAnxiety,
             avgSleepHours = avgSleep,
             avgSleepQuality = avgQuality,
-            topTags = tagCounts
+            topTags = tagCounts,
+            isMonthly = isMonthly,
+            assessmentLines = assessLines,
+            insightLines = insLines
         )
     }
 
-    fun generateAndSharePdf(context: Context, summary: WeeklyReportSummary, strings: SakinaStrings): Boolean {
+    fun generateAndSharePdf(
+        context: Context,
+        summary: WeeklyReportSummary,
+        strings: SakinaStrings,
+        lang: AppLanguage = AppLanguage.AR
+    ): Boolean {
         return runCatching {
             val dir = File(context.cacheDir, "reports").apply { mkdirs() }
-            val file = File(dir, "sakina-weekly-report-${summary.dateLabel}.pdf")
+            val prefix = if (summary.isMonthly) "monthly" else "weekly"
+            val file = File(dir, "sakina-$prefix-report-${summary.dateLabel}.pdf")
 
             val doc = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
             val page = doc.startPage(pageInfo)
             val canvas = page.canvas
 
-            drawReportCanvas(canvas, 595f, 842f, summary, strings, lightBackground = true)
+            drawReportCanvas(context, canvas, 595f, 842f, summary, strings, lang, lightBackground = true)
 
             doc.finishPage(page)
             FileOutputStream(file).use { doc.writeTo(it) }
             doc.close()
 
-            shareFile(context, file, "application/pdf", strings.reportTitle)
+            val title = if (summary.isMonthly) strings.reportMonthlyTitle else strings.reportTitle
+            shareFile(context, file, "application/pdf", title)
             true
         }.getOrDefault(false)
     }
 
-    fun generateAndSharePng(context: Context, summary: WeeklyReportSummary, strings: SakinaStrings): Boolean {
+    fun generateAndSharePng(
+        context: Context,
+        summary: WeeklyReportSummary,
+        strings: SakinaStrings,
+        lang: AppLanguage = AppLanguage.AR
+    ): Boolean {
         return runCatching {
             val dir = File(context.cacheDir, "reports").apply { mkdirs() }
-            val file = File(dir, "sakina-weekly-report-${summary.dateLabel}.png")
+            val prefix = if (summary.isMonthly) "monthly" else "weekly"
+            val file = File(dir, "sakina-$prefix-report-${summary.dateLabel}.png")
 
-            val bmp = Bitmap.createBitmap(1080, 1350, Bitmap.Config.ARGB_8888)
+            val bmp = Bitmap.createBitmap(1080, 1480, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
-            drawReportCanvas(canvas, 1080f, 1350f, summary, strings, lightBackground = false)
+            drawReportCanvas(context, canvas, 1080f, 1480f, summary, strings, lang, lightBackground = false)
 
             FileOutputStream(file).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
             bmp.recycle()
 
-            shareFile(context, file, "image/png", strings.reportTitle)
+            val title = if (summary.isMonthly) strings.reportMonthlyTitle else strings.reportTitle
+            shareFile(context, file, "image/png", title)
             true
         }.getOrDefault(false)
     }
 
+    private fun loadTypeface(context: Context, lang: AppLanguage): Typeface {
+        val fontRes = if (lang == AppLanguage.AR) R.font.cairo else R.font.plus_jakarta_sans
+        return runCatching { ResourcesCompat.getFont(context, fontRes) }.getOrNull() ?: Typeface.DEFAULT
+    }
+
+    private fun drawWrappedText(
+        canvas: Canvas,
+        text: String,
+        x: Float,
+        y: Float,
+        maxWidth: Int,
+        paint: TextPaint
+    ): Float {
+        if (text.isBlank()) return y
+        val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, maxWidth.coerceAtLeast(40))
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setLineSpacing(2f, 1.05f)
+            .setIncludePad(false)
+            .build()
+        canvas.save()
+        canvas.translate(x, y)
+        layout.draw(canvas)
+        canvas.restore()
+        return y + layout.height
+    }
+
     private fun drawReportCanvas(
+        context: Context,
         canvas: Canvas,
         width: Float,
         height: Float,
         summary: WeeklyReportSummary,
         strings: SakinaStrings,
+        lang: AppLanguage,
         lightBackground: Boolean
     ) {
         val bgColor = if (lightBackground) Color.WHITE else Color.parseColor("#0A0F1E")
         val cardColor = if (lightBackground) Color.parseColor("#F3F4F9") else Color.parseColor("#131A33")
-        val primaryText = if (lightBackground) Color.parseColor("#181C32") else Color.parseColor("#EEF2FF")
         val accentColor = if (lightBackground) Color.parseColor("#5B4BDB") else Color.parseColor("#9B8AFB")
         val secondaryColor = if (lightBackground) Color.parseColor("#0D9488") else Color.parseColor("#5EEAD4")
         val mutedColor = if (lightBackground) Color.parseColor("#586085") else Color.parseColor("#A5B4FC")
 
+        val baseTypeface = loadTypeface(context, lang)
+        val boldTypeface = Typeface.create(baseTypeface, Typeface.BOLD)
+
         canvas.drawColor(bgColor)
         val scale = width / 595f
 
-        val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = accentColor
-            textSize = 24f * scale
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            textSize = 21f * scale
+            typeface = boldTypeface
         }
-        val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val subtitlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = mutedColor
-            textSize = 13f * scale
+            textSize = 12f * scale
+            typeface = baseTypeface
         }
-        val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = mutedColor
-            textSize = 14f * scale
+            textSize = 12.5f * scale
+            typeface = baseTypeface
         }
-        val valuePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = primaryText
-            textSize = 22f * scale
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        val valuePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = secondaryColor
+            textSize = 18f * scale
+            typeface = boldTypeface
+        }
+        val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = if (lightBackground) Color.parseColor("#181C32") else Color.parseColor("#EEF2FF")
+            textSize = 12f * scale
+            typeface = baseTypeface
         }
         val boxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = cardColor
         }
 
-        val pad = 36f * scale
-        var y = 64f * scale
+        val pad = 34f * scale
+        val contentWidth = (width - pad * 2f).toInt()
+        val innerWidth = (width - pad * 2f - 28f * scale).toInt()
+        var y = 36f * scale
 
-        canvas.drawText("${strings.appName} — ${strings.reportTitle}", pad, y, titlePaint)
-        y += 26f * scale
-        canvas.drawText("${summary.dateLabel}  |  ${strings.reportSubtitle}", pad, y, subtitlePaint)
-        y += 32f * scale
+        val headerTitle = if (summary.isMonthly) strings.reportMonthlyTitle else strings.reportTitle
+        y = drawWrappedText(canvas, "${strings.appName} — $headerTitle", pad, y, contentWidth, titlePaint)
+        y += 4f * scale
+        y = drawWrappedText(canvas, "${summary.dateLabel}  •  ${strings.reportSubtitle}", pad, y, contentWidth, subtitlePaint)
+        y += 18f * scale
 
         val metrics = listOf(
             strings.avgMood to "${summary.avgMood} / 5 (${summary.moodCount})",
@@ -167,21 +270,44 @@ object ReportExporter {
             strings.topTags to summary.topTags
         )
 
-        val boxH = 68f * scale
         metrics.forEach { (label, value) ->
+            val labelLayout = StaticLayout.Builder.obtain(label, 0, label.length, labelPaint, innerWidth).build()
+            val valLayout = StaticLayout.Builder.obtain(value, 0, value.length, valuePaint, innerWidth).build()
+            val boxH = (20f * scale + labelLayout.height + 4f * scale + valLayout.height).coerceAtLeast(58f * scale)
             canvas.drawRoundRect(pad, y, width - pad, y + boxH, 14f * scale, 14f * scale, boxPaint)
-            canvas.drawText(label, pad + 18f * scale, y + 25f * scale, labelPaint)
-            val valPaintCopy = Paint(valuePaint).apply { color = secondaryColor }
-            canvas.drawText(value, pad + 18f * scale, y + 52f * scale, valPaintCopy)
-            y += boxH + 14f * scale
+            val afterLabel = drawWrappedText(canvas, label, pad + 14f * scale, y + 10f * scale, innerWidth, labelPaint)
+            drawWrappedText(canvas, value, pad + 14f * scale, afterLabel + 3f * scale, innerWidth, valuePaint)
+            y += boxH + 10f * scale
         }
 
-        y += 18f * scale
-        val noticePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = mutedColor
-            textSize = 11.5f * scale
+        if (summary.assessmentLines.isNotEmpty() && y < height - 150f * scale) {
+            y += 6f * scale
+            y = drawWrappedText(canvas, strings.reportAssessmentsTitle, pad, y, contentWidth, labelPaint)
+            y += 4f * scale
+            summary.assessmentLines.forEach { line ->
+                if (y < height - 60f * scale) {
+                    y = drawWrappedText(canvas, "• $line", pad + 6f * scale, y, contentWidth - 6, bodyPaint) + 3f * scale
+                }
+            }
         }
-        canvas.drawText(strings.reportNotice, pad, minOf(y, height - 30f * scale), noticePaint)
+
+        if (summary.insightLines.isNotEmpty() && y < height - 90f * scale) {
+            y += 6f * scale
+            y = drawWrappedText(canvas, strings.insightsTitle, pad, y, contentWidth, labelPaint)
+            y += 4f * scale
+            summary.insightLines.forEach { line ->
+                if (y < height - 45f * scale) {
+                    y = drawWrappedText(canvas, "• $line", pad + 6f * scale, y, contentWidth - 6, bodyPaint) + 3f * scale
+                }
+            }
+        }
+
+        val noticePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = mutedColor
+            textSize = 11f * scale
+            typeface = baseTypeface
+        }
+        drawWrappedText(canvas, strings.reportNotice, pad, (height - 40f * scale).coerceAtLeast(y + 8f * scale), contentWidth, noticePaint)
     }
 
     private fun shareFile(context: Context, file: File, mimeType: String, title: String) {
