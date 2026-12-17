@@ -139,6 +139,8 @@ interface SakinaStrings {
     val start: String
     val stop: String
     val soundMixerTitle: String
+    val guidedTitle: String
+    val guidedSubtitle: String
     val soundDisclaimer: String
     val stopAll: String
     val headphoneHint: String
@@ -427,6 +429,8 @@ object Localization {
         override val start = "ابدأ"
         override val stop = "وقّف"
         override val soundMixerTitle = "مازج الأصوات الهادية"
+        override val guidedTitle = "جلسات بصوت حقيقي"
+        override val guidedSubtitle = "صوت بشري بيوجهك خطوة خطوة، مش نغمات. كلهم بنفس الجودة ومفيش طقطقة."
         override val soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض."
         override val stopAll = "وقّف الكل"
         override val headphoneHint = "الأحسن تلبس سماعات الأذن عشان تسمع موجات Binaural Beats صح."
@@ -722,6 +726,8 @@ object Localization {
         override val start = "Start"
         override val stop = "Stop"
         override val soundMixerTitle = "Calm Sound Mixer"
+        override val guidedTitle = "Guided voice sessions"
+        override val guidedSubtitle = "A real voice walking you through it, not tones. Same quality across all of them."
         override val soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease."
         override val stopAll = "Stop All"
         override val headphoneHint = "Use headphones for Binaural Beats."
