@@ -59,17 +59,19 @@ class SakinaRepository(
     suspend fun setBlockScreenshots(enabled: Boolean) = prefs.setBlockScreenshots(enabled)
     suspend fun setPrivacyNotificationMode(enabled: Boolean) = prefs.setPrivacyNotificationMode(enabled)
 
-    suspend fun saveReminders(
-        bedEnabled: Boolean, bedTime: String,
-        moodEnabled: Boolean, moodTime: String,
-        medsEnabled: Boolean, medsTime: String,
-        breathingEnabled: Boolean = false, breathingTime: String = "15:00"
-    ) = prefs.saveReminders(
-        bedEnabled, bedTime,
-        moodEnabled, moodTime,
-        medsEnabled, medsTime,
-        breathingEnabled, breathingTime
-    )
+    suspend fun saveReminders(reminders: ReminderSettings) = prefs.saveReminders(reminders)
+
+    /** Replaces the built-in daily steps with ones that match the goals the user picked. */
+    suspend fun syncGoalTasks(desired: List<Pair<String, String>>) {
+        if (desired.isEmpty()) return
+        val existing = dao.getAllTasksOnce().filter { !it.isCustom }
+        val desiredKeys = desired.map { "goal:" + it.first }.toSet()
+        existing.filter { it.taskKey !in desiredKeys }.forEach { dao.deleteCustomTaskById(it.id) }
+        val existingKeys = existing.map { it.taskKey }.toSet()
+        desired.filter { ("goal:" + it.first) !in existingKeys }.forEach { task ->
+            dao.insertTask(BehavioralTask(title = task.second, isCustom = false, taskKey = "goal:" + task.first))
+        }
+    }
 
     // Mood CRUD
     suspend fun addMood(

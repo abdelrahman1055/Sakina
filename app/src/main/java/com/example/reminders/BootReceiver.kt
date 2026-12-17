@@ -34,6 +34,7 @@ class BootReceiver : BroadcastReceiver() {
                 val strings = Localization.strings(settings.language)
                 val priv = settings.privacyNotificationMode
 
+                val lang = settings.language.code
                 ReminderScheduler.scheduleDaily(
                     appContext,
                     ReminderScheduler.TYPE_BEDTIME,
@@ -41,7 +42,8 @@ class BootReceiver : BroadcastReceiver() {
                     settings.bedtimeReminderTime,
                     strings.appName,
                     strings.remBedtime,
-                    priv
+                    priv,
+                    lang
                 )
                 ReminderScheduler.scheduleDaily(
                     appContext,
@@ -50,16 +52,18 @@ class BootReceiver : BroadcastReceiver() {
                     settings.moodReminderTime,
                     strings.appName,
                     strings.remMood,
-                    priv
+                    priv,
+                    lang
                 )
-                ReminderScheduler.scheduleDaily(
+                ReminderScheduler.scheduleDailyMulti(
                     appContext,
                     ReminderScheduler.TYPE_MEDS,
                     settings.medsReminderEnabled,
-                    settings.medsReminderTime,
+                    settings.medsReminderTimes,
                     strings.appName,
                     strings.remMeds,
-                    priv
+                    priv,
+                    lang
                 )
                 ReminderScheduler.scheduleDaily(
                     appContext,
@@ -68,7 +72,28 @@ class BootReceiver : BroadcastReceiver() {
                     settings.breathingReminderTime,
                     strings.appName,
                     strings.remBreathing,
-                    priv
+                    priv,
+                    lang
+                )
+                ReminderScheduler.scheduleDaily(
+                    appContext,
+                    ReminderScheduler.TYPE_ACTIVATION,
+                    settings.activationReminderEnabled,
+                    settings.activationReminderTime,
+                    strings.remActivationTitle,
+                    strings.remActivationBody,
+                    priv,
+                    lang
+                )
+                ReminderScheduler.scheduleDaily(
+                    appContext,
+                    ReminderScheduler.TYPE_GRATITUDE,
+                    settings.gratitudeReminderEnabled,
+                    settings.gratitudeReminderTime,
+                    strings.remGratitudeTitle,
+                    strings.remGratitudeBody,
+                    priv,
+                    lang
                 )
             } catch (_: Throwable) {
                 // Non-fatal; user can re-save reminders in Settings.

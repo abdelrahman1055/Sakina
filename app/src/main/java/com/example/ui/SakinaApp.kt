@@ -459,8 +459,8 @@ fun SakinaApp(
                                             settings = uiState.settings,
                                             onSelectLanguage = viewModel::setLanguage,
                                             onSelectTheme = viewModel::setTheme,
-                                            onSaveReminders = { bOn, bT, mOn, mT, mdOn, mdT, brOn, brT ->
-                                                viewModel.saveReminders(context, bOn, bT, mOn, mT, mdOn, mdT, brOn, brT)
+                                            onSaveReminders = { reminders ->
+                                                viewModel.saveReminders(context, reminders)
                                             },
                                             onSetPin = viewModel::setPin,
                                             onSetBiometric = viewModel::setBiometricEnabled,

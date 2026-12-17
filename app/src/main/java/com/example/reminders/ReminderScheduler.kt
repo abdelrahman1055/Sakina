@@ -11,6 +11,11 @@ object ReminderScheduler {
     const val TYPE_MOOD = 102
     const val TYPE_MEDS = 103
     const val TYPE_BREATHING = 104
+    const val TYPE_ACTIVATION = 105
+    const val TYPE_GRATITUDE = 106
+
+    /** Medication alarms use TYPE_MEDS + slot, so the user can set more than one time a day. */
+    const val MAX_MEDS_TIMES = 4
 
     fun scheduleDaily(
         context: Context,
@@ -19,7 +24,8 @@ object ReminderScheduler {
         timeHHmm: String,
         title: String,
         body: String,
-        privacyMode: Boolean = false
+        privacyMode: Boolean = false,
+        langCode: String = "ar"
     ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java).apply {
@@ -27,6 +33,7 @@ object ReminderScheduler {
             putExtra("title", title)
             putExtra("body", body)
             putExtra("privacy_mode", privacyMode)
+            putExtra("lang", langCode)
         }
         val pi = PendingIntent.getBroadcast(
             context,
@@ -59,5 +66,31 @@ object ReminderScheduler {
             AlarmManager.INTERVAL_DAY,
             pi
         )
+    }
+
+    /** Schedules one alarm per time, and clears the unused slots when a time is removed. */
+    fun scheduleDailyMulti(
+        context: Context,
+        typeId: Int,
+        enabled: Boolean,
+        times: List<String>,
+        title: String,
+        body: String,
+        privacyMode: Boolean = false,
+        langCode: String = "ar"
+    ) {
+        for (slot in 0 until MAX_MEDS_TIMES) {
+            val time = times.getOrNull(slot)
+            scheduleDaily(
+                context,
+                typeId + slot,
+                enabled && time != null,
+                time ?: "09:00",
+                title,
+                body,
+                privacyMode,
+                langCode
+            )
+        }
     }
 }

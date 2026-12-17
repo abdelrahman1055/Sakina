@@ -253,6 +253,20 @@ interface SakinaStrings {
     val remMood: String
     val remMeds: String
     val remBreathing: String
+    val remActivation: String
+    val remGratitude: String
+    val remActivationTitle: String
+    val remActivationBody: String
+    val remGratitudeTitle: String
+    val remGratitudeBody: String
+    val reminderAddTime: String
+    val remActivation: String
+    val remGratitude: String
+    val remActivationTitle: String
+    val remActivationBody: String
+    val remGratitudeTitle: String
+    val remGratitudeBody: String
+    val reminderAddTime: String
     val saveReminders: String
     val privacyTitle: String
     val privacySub: String
@@ -545,6 +559,13 @@ object Localization {
         override val remMood = "تسجيل المزاج"
         override val remMeds = "ميعاد الدوا (حسب كلام الدكتور)"
         override val remBreathing = "استراحة تنفس هادية"
+        override val remActivation = "خطوة صغيرة كل يوم"
+        override val remGratitude = "حاجة حلوة من يومك"
+        override val remActivationTitle = "خطوة صغيرة النهارده"
+        override val remActivationBody = "خطوة واحدة بس بتفرق. افتح التطبيق واختار حاجة صغيرة."
+        override val remGratitudeTitle = "حاجة حلوة من يومك"
+        override val remGratitudeBody = "اكتب حاجة واحدة حلوة حصلت النهارده."
+        override val reminderAddTime = "زوّد وقت"
         override val saveReminders = "احفظ التذكيرات"
         override val privacyTitle = "الخصوصية والأمان"
         override val privacySub = "كل بياناتك متسجلة محلياً ومشفّرة على موبايلك إنت بس. مفيش إنترنت ومفيش أي تتبع."
@@ -833,6 +854,13 @@ object Localization {
         override val remMood = "Mood Check-in"
         override val remMeds = "Doctor-Prescribed Medication"
         override val remBreathing = "Calm Breathing Break"
+        override val remActivation = "One small step a day"
+        override val remGratitude = "Something good from your day"
+        override val remActivationTitle = "One small step today"
+        override val remActivationBody = "One step is enough. Open the app and pick a small one."
+        override val remGratitudeTitle = "Something good from your day"
+        override val remGratitudeBody = "Write one good thing that happened today."
+        override val reminderAddTime = "Add a time"
         override val saveReminders = "Save Reminders"
         override val privacyTitle = "Privacy & Security"
         override val privacySub = "All personal data is stored locally and encrypted on your device. Zero internet, zero tracking."

@@ -22,6 +22,21 @@ enum class OnboardingGoal {
     ROUTINE
 }
 
+data class ReminderSettings(
+    val bedEnabled: Boolean = false,
+    val bedTime: String = "22:30",
+    val moodEnabled: Boolean = false,
+    val moodTime: String = "20:00",
+    val medsEnabled: Boolean = false,
+    val medsTimes: List<String> = listOf("09:00"),
+    val breathingEnabled: Boolean = false,
+    val breathingTime: String = "15:00",
+    val activationEnabled: Boolean = false,
+    val activationTime: String = "20:00",
+    val gratitudeEnabled: Boolean = false,
+    val gratitudeTime: String = "21:00"
+)
+
 data class UserSettings(
     val language: AppLanguage = AppLanguage.AR,
     val themeMode: SakinaThemeMode = SakinaThemeMode.MIDNIGHT_BLUE,
@@ -42,7 +57,12 @@ data class UserSettings(
     val breathingReminderEnabled: Boolean = false,
     val breathingReminderTime: String = "15:00",
     val activationStreak: Int = 0,
-    val lastActivationDateIso: String? = null
+    val lastActivationDateIso: String? = null,
+    val medsReminderTimes: List<String> = listOf("09:00"),
+    val activationReminderEnabled: Boolean = false,
+    val activationReminderTime: String = "20:00",
+    val gratitudeReminderEnabled: Boolean = false,
+    val gratitudeReminderTime: String = "21:00"
 ) {
     /** First chosen goal, kept so older screens that highlight one goal keep working. */
     val onboardingGoal: OnboardingGoal? get() = onboardingGoals.firstOrNull()
@@ -56,6 +76,11 @@ class SettingsPreferences(private val context: Context) {
         val ONBOARDING_GOAL = stringPreferencesKey("onboarding_goal")
         val ONBOARDING_GOALS = stringPreferencesKey("onboarding_goals")
         val ASSESS_NOTICE = booleanPreferencesKey("assessment_notice_ack")
+        val REM_MEDS_TIMES = stringPreferencesKey("rem_meds_times")
+        val REM_ACT_ON = booleanPreferencesKey("rem_act_on")
+        val REM_ACT_TIME = stringPreferencesKey("rem_act_time")
+        val REM_GRAT_ON = booleanPreferencesKey("rem_grat_on")
+        val REM_GRAT_TIME = stringPreferencesKey("rem_grat_time")
         val COUNTRY = stringPreferencesKey("country_code")
         val PIN_HASH = stringPreferencesKey("pin_hash")
         val BIO = booleanPreferencesKey("biometric_enabled")
@@ -103,7 +128,16 @@ class SettingsPreferences(private val context: Context) {
             breathingReminderEnabled = prefs[Keys.REM_BREATH_ON] ?: false,
             breathingReminderTime = prefs[Keys.REM_BREATH_TIME] ?: "15:00",
             activationStreak = prefs[Keys.STREAK] ?: 0,
-            lastActivationDateIso = prefs[Keys.LAST_ACT_DATE]
+            lastActivationDateIso = prefs[Keys.LAST_ACT_DATE],
+            medsReminderTimes = (prefs[Keys.REM_MEDS_TIMES] ?: "09:00")
+                .split(',')
+                .map { it.trim() }
+                .filter { it.isNotBlank() }
+                .ifEmpty { listOf("09:00") },
+            activationReminderEnabled = prefs[Keys.REM_ACT_ON] ?: false,
+            activationReminderTime = prefs[Keys.REM_ACT_TIME] ?: "20:00",
+            gratitudeReminderEnabled = prefs[Keys.REM_GRAT_ON] ?: false,
+            gratitudeReminderTime = prefs[Keys.REM_GRAT_TIME] ?: "21:00"
         )
     }
 
@@ -152,21 +186,21 @@ class SettingsPreferences(private val context: Context) {
         context.sakinaDataStore.edit { it[Keys.PRIVACY_NOTIF] = enabled }
     }
 
-    suspend fun saveReminders(
-        bedEnabled: Boolean, bedTime: String,
-        moodEnabled: Boolean, moodTime: String,
-        medsEnabled: Boolean, medsTime: String,
-        breathingEnabled: Boolean = false, breathingTime: String = "15:00"
-    ) {
+    suspend fun saveReminders(reminders: ReminderSettings) {
         context.sakinaDataStore.edit { prefs ->
-            prefs[Keys.REM_BED_ON] = bedEnabled
-            prefs[Keys.REM_BED_TIME] = bedTime
-            prefs[Keys.REM_MOOD_ON] = moodEnabled
-            prefs[Keys.REM_MOOD_TIME] = moodTime
-            prefs[Keys.REM_MEDS_ON] = medsEnabled
-            prefs[Keys.REM_MEDS_TIME] = medsTime
-            prefs[Keys.REM_BREATH_ON] = breathingEnabled
-            prefs[Keys.REM_BREATH_TIME] = breathingTime
+            prefs[Keys.REM_BED_ON] = reminders.bedEnabled
+            prefs[Keys.REM_BED_TIME] = reminders.bedTime
+            prefs[Keys.REM_MOOD_ON] = reminders.moodEnabled
+            prefs[Keys.REM_MOOD_TIME] = reminders.moodTime
+            prefs[Keys.REM_MEDS_ON] = reminders.medsEnabled
+            prefs[Keys.REM_MEDS_TIME] = reminders.medsTimes.firstOrNull() ?: "09:00"
+            prefs[Keys.REM_MEDS_TIMES] = reminders.medsTimes.joinToString(",")
+            prefs[Keys.REM_BREATH_ON] = reminders.breathingEnabled
+            prefs[Keys.REM_BREATH_TIME] = reminders.breathingTime
+            prefs[Keys.REM_ACT_ON] = reminders.activationEnabled
+            prefs[Keys.REM_ACT_TIME] = reminders.activationTime
+            prefs[Keys.REM_GRAT_ON] = reminders.gratitudeEnabled
+            prefs[Keys.REM_GRAT_TIME] = reminders.gratitudeTime
         }
     }
 
