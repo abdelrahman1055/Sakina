@@ -1,0 +1,102 @@
+name: Apply notes patch and build APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'sakina-notes-*.zip'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch zip
+        run: |
+          set -euo pipefail
+          ZIP=$(ls sakina-notes-*.zip 2>/dev/null | head -1 || true)
+          if [ -z "${ZIP:-}" ]; then echo "no patch zip found"; exit 0; fi
+          echo "Applying $ZIP"
+          rm -rf /tmp/patch && mkdir -p /tmp/patch
+          unzip -q "$ZIP" -d /tmp/patch
+          (cd /tmp/patch && find . -type f -print0 | xargs -0 -I{} cp --parents {} "$GITHUB_WORKSPACE/")
+          rm -f "$ZIP"
+          git config user.name "Sakina Bot"
+          git config user.email "abdelrahman1055@gmail.com"
+          git add -A
+          git commit -m "chore(notes): apply change-request patch" || echo "nothing to commit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  build:
+    needs: patch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -u
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="$SDK"
+          export ANDROID_SDK_ROOT="$SDK"
+          export PATH="$SDK/cmdline-tools/latest/bin:$SDK/cmdline-tools/16.0/bin:$SDK/platform-tools:$PATH"
+          yes 2>/dev/null | sdkmanager --install "platform-tools" "platforms;android-36.1" "build-tools;36.1.0" > /tmp/sdk.log 2>&1 || true
+          tail -n 5 /tmp/sdk.log
+
+      - name: Build debug APK
+        id: gradle
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          gradle :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log | tail -n 200
+
+      - name: Publish build log on failure
+        if: failure()
+        shell: bash
+        run: |
+          set -u
+          { echo "=== build failed at $(date -u) ==="; tail -n 400 build.log 2>/dev/null || echo "no build.log"; } > BUILD_FAILED.txt
+          git config user.name "Sakina Bot"
+          git config user.email "abdelrahman1055@gmail.com"
+          git add BUILD_FAILED.txt
+          git commit -m "chore(ci): record build failure log" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || true
+
+      - name: Stage APK
+        if: success()
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk sakina-notes.apk
+          ls -l sakina-notes.apk
+
+      - name: Publish notes-test release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete notes-test --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create notes-test sakina-notes.apk --repo "$GITHUB_REPOSITORY" \
+            --title "نسخة تجريبية من ملاحظات ١٧ ديسمبر" \
+            --notes "بناء تجريبي من الفرع ${GITHUB_REF_NAME}. الالتزام: ${GITHUB_SHA}"
