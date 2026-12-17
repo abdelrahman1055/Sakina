@@ -1,4 +1,4 @@
-=== build failed at Thu Dec 17 21:12:15 UTC 2026 ===
+=== build failed at Thu Dec 17 21:15:52 UTC 2026 ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug
@@ -7,68 +7,68 @@ Calculating task graph as no cached configuration is available for tasks: :app:a
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:generateDebugBuildConfig FROM-CACHE
-> Task :app:processDebugGoogleServices FROM-CACHE
 > Task :app:generateDebugResources FROM-CACHE
+> Task :app:processDebugGoogleServices FROM-CACHE
 > Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:packageDebugResources FROM-CACHE
 > Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :app:processDebugNavigationResources FROM-CACHE
 > Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugDuplicateClasses
-> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
 > Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:compileDebugNavigationResources FROM-CACHE
 > Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets FROM-CACHE
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug FROM-CACHE
 > Task :app:parseDebugLocalResources FROM-CACHE
 > Task :app:generateDebugRFile FROM-CACHE
-> Task :app:processDebugMainManifest FROM-CACHE
-> Task :app:processDebugManifest FROM-CACHE
-> Task :app:processDebugManifestForPackage FROM-CACHE
-> Task :app:mergeDebugJniLibFolders
 > Task :app:mergeDebugResources FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
 > Task :app:mergeExtDexDebug FROM-CACHE
-> Task :app:mergeDebugNativeLibs
+> Task :app:compressDebugAssets
+> Task :app:processDebugMainManifest FROM-CACHE
 > Task :app:validateSigningDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugManifest FROM-CACHE
 > Task :app:writeDebugAppMetadata
+> Task :app:processDebugManifestForPackage FROM-CACHE
 > Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources FROM-CACHE
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libsqlcipher.so. Run with --info option to learn more.
 
-> Task :app:processDebugResources FROM-CACHE
 > Task :app:kspDebugKotlin
 
-> Task :app:compileDebugKotlin
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:256:9 Conflicting declarations:
-val remActivation: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:257:9 Conflicting declarations:
-val remGratitude: String
+> Task :app:compileDebugKotlin FAILED
 e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:258:9 Conflicting declarations:
-val remActivationTitle: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:259:9 Conflicting declarations:
-val remActivationBody: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:260:9 Conflicting declarations:
-val remGratitudeTitle: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:261:9 Conflicting declarations:
-val remGratitudeBody: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:262:9 Conflicting declarations:
-val reminderAddTime: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:263:9 Conflicting declarations:
 val remActivation: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:264:9 Conflicting declarations:
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:259:9 Conflicting declarations:
 val remGratitude: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:265:9 Conflicting declarations:
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:260:9 Conflicting declarations:
 val remActivationTitle: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:266:9 Conflicting declarations:
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:261:9 Conflicting declarations:
 val remActivationBody: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:267:9 Conflicting declarations:
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:262:9 Conflicting declarations:
 val remGratitudeTitle: String
-e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:268:9 Conflicting declarations:
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:263:9 Conflicting declarations:
 val remGratitudeBody: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:264:9 Conflicting declarations:
+val reminderAddTime: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:265:9 Conflicting declarations:
+val remActivation: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:266:9 Conflicting declarations:
+val remGratitude: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:267:9 Conflicting declarations:
+val remActivationTitle: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:268:9 Conflicting declarations:
+val remActivationBody: String
 e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:269:9 Conflicting declarations:
+val remGratitudeTitle: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:270:9 Conflicting declarations:
+val remGratitudeBody: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt:271:9 Conflicting declarations:
 val reminderAddTime: String
 e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/reminders/BootReceiver.kt:83:29 Overload resolution ambiguity between candidates:
 val remActivationTitle: String
@@ -91,6 +91,8 @@ val remGratitude: String
 e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SettingsScreen.kt:306:42 Overload resolution ambiguity between candidates:
 val reminderAddTime: String
 val reminderAddTime: String
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:88:5 Unresolved reference 'LaunchedEffect'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:91:13 Suspend function 'suspend fun delay(timeMillis: Long): Unit' can only be called from a coroutine or another suspend function.
 e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/viewmodel/SakinaViewModel.kt:489:21 Overload resolution ambiguity between candidates:
 val remActivationTitle: String
 val remActivationTitle: String
@@ -103,9 +105,7 @@ val remGratitudeTitle: String
 e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/viewmodel/SakinaViewModel.kt:493:44 Overload resolution ambiguity between candidates:
 val remGratitudeBody: String
 val remGratitudeBody: String
-
-> Task :app:compileDebugKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797541892001.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797542106093.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Sakina/Sakina/build/reports/problems/problems-report.html
 
@@ -118,7 +118,7 @@ Execution failed for task ':app:compileDebugKotlin'.
        Kotlin compiler error
          Conflicting declarations:
          val remActivation: String
-         Location: /home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt line 256
+         Location: /home/runner/work/Sakina/Sakina/app/src/main/java/com/example/i18n/SakinaStrings.kt line 258
 
 * Try:
 > Run with --info or --debug option to get more log output.
@@ -305,6 +305,6 @@ val remActivation: String
 	... 2 more
 
 
-BUILD FAILED in 48s
-32 actionable tasks: 13 executed, 19 from cache
+BUILD FAILED in 53s
+32 actionable tasks: 14 executed, 18 from cache
 Configuration cache entry stored.
