@@ -46,6 +46,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.SakinaRepository
 import com.example.data.SleepEntry
+import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.SleepBarChart
 import java.util.Calendar
@@ -59,7 +60,8 @@ fun SleepScreen(
     onSaveSleep: (bedTime: String, wakeTime: String, awakenings: Int, quality: Int, caffeine: Boolean, phone: Boolean, dateIso: String) -> Unit,
     onUpdateSleep: (SleepEntry) -> Unit = {},
     onDeleteSleep: (Long) -> Unit = {},
-    onOpenSleepMode: () -> Unit
+    onOpenSleepMode: () -> Unit,
+    lang: AppLanguage = AppLanguage.AR
 ) {
     val context = LocalContext.current
     var editingEntry by remember { mutableStateOf<SleepEntry?>(null) }
@@ -259,6 +261,10 @@ fun SleepScreen(
                 }
             }
         }
+
+        // Track the night by sound, or bring it in from the watch.
+        MicSleepCard(strings = strings, lang = lang)
+        HealthConnectSleepCard(strings = strings)
 
         // Sleep Chart Card (Weekly & Monthly)
         Card(

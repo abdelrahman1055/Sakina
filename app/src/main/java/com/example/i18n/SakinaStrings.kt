@@ -295,6 +295,35 @@ interface SakinaStrings {
     val audioBackgroundHint: String
     val audioErrorTitle: String
     val tapPointHint: String
+    val minutesUnit: String
+    val micSleepTitle: String
+    val micSleepSubtitle: String
+    val micSleepPrivacyNote: String
+    val micSleepStartBtn: String
+    val micSleepStopBtn: String
+    val micSleepRunningLabel: String
+    val micSleepLastNight: String
+    val micSleepAwakeningsLabel: String
+    val micSleepBatteryNote: String
+    val micSleepStartedNotice: String
+    val micSleepStoppedNotice: String
+    val micSleepPermissionTitle: String
+    val micSleepPermissionBody: String
+    val micSleepPermissionAllow: String
+    val micSleepPermissionDenied: String
+    val healthConnectTitle: String
+    val healthConnectSubtitle: String
+    val healthConnectAllowBtn: String
+    val healthConnectImportBtn: String
+    val healthConnectGrantedNotice: String
+    val healthConnectPermissionDenied: String
+    val healthConnectImportedTemplate: String
+    val healthConnectNothingNew: String
+    val healthConnectImportFailed: String
+    val healthConnectNotInstalled: String
+    val healthConnectNeedsUpdate: String
+    val healthConnectUnsupported: String
+    val healthConnectWatchNote: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -596,6 +625,35 @@ object Localization {
         override val audioBackgroundHint = "الصوت بيكمل لو الشاشة قفلت أو التطبيق في الخلفية."
         override val audioErrorTitle = "مشكلة في الصوت"
         override val tapPointHint = "اضغط على أي نقطة في الرسم لعرض تفاصيلها"
+        override val minutesUnit = "دقيقة"
+        override val micSleepTitle = "تتبع النوم بالصوت"
+        override val micSleepSubtitle = "سيب الموبايل جنبك على السرير واضغط ابدأ قبل ما تنام. سكينة بتقيس الصوت اللي في الأوضة وتستنتج منه إنت نمت إمتى وصحيت إمتى، وبعدين تكتب الليلة في متابعة النوم لوحدها."
+        override val micSleepPrivacyNote = "مفيش أي تسجيل للكلام: الأرقام بس (مستوى الصوت في كل دقيقة) هي اللي بتتخزن على تليفونك ومش بتطلع منه."
+        override val micSleepStartBtn = "ابدأ تتبع نومي"
+        override val micSleepStopBtn = "وقف التتبع واحفظ الليلة"
+        override val micSleepRunningLabel = "التتبع شغال"
+        override val micSleepLastNight = "آخر ليلة اتقاست"
+        override val micSleepAwakeningsLabel = "مرات الصحوة"
+        override val micSleepBatteryNote = "يفضّل توصّل الشاحن، التتبع بياخد من البطارية طول الليل."
+        override val micSleepStartedNotice = "تمام، التتبع بدأ. هتلاقي إشعار ثابت تقدر توقفه منه في أي وقت."
+        override val micSleepStoppedNotice = "وقفنا التتبع وحفظنا الليلة في متابعة النوم."
+        override val micSleepPermissionTitle = "سكينة محتاجة إذن المايك"
+        override val micSleepPermissionBody = "عشان نعرف إنت نمت إمتى وصحيت إمتى، سكينة بتقيس مستوى الصوت في الأوضة. مفيش أي تسجيل للكلام ولا للأصوات، الأرقام بس هي اللي بتتخزن على تليفونك ومش بتطلع منه."
+        override val micSleepPermissionAllow = "تمام، اسمح بالمايك"
+        override val micSleepPermissionDenied = "من غير إذن المايك مش هنقدر نقيس الصوت. تقدر تسمح بيه من إعدادات التليفون."
+        override val healthConnectTitle = "نوم الساعة الصحية"
+        override val healthConnectSubtitle = "لو ساعتك بتسجل نومك، سكينة تقدر تقرا اللي اتسجل في Health Connect وتضيفه في متابعة النوم."
+        override val healthConnectAllowBtn = "اسمح لسكينة تقرا نومك"
+        override val healthConnectImportBtn = "استورد نوم الساعة"
+        override val healthConnectGrantedNotice = "تمام، الإذن اتاخد. اضغط استورد نوم الساعة."
+        override val healthConnectPermissionDenied = "من غير إذن القراءة مش هنقدر نجيب نوم الساعة."
+        override val healthConnectImportedTemplate = "ضفنا %d ليلة في متابعة النوم."
+        override val healthConnectNothingNew = "مفيش ليالي جديدة في Health Connect. لو الساعة لسه مسجلتش، افتح تطبيق الساعة وسجّل النوم الأول."
+        override val healthConnectImportFailed = "حصلت مشكلة وإحنا بنقرا من Health Connect. جرب تاني."
+        override val healthConnectNotInstalled = "تطبيق Health Connect مش متثبت على تليفونك. نزّله من Google Play وارجع تاني."
+        override val healthConnectNeedsUpdate = "تطبيق Health Connect محتاج تحديث من Google Play."
+        override val healthConnectUnsupported = "الميزة دي محتاجة أندرويد 9 أو أحدث."
+        override val healthConnectWatchNote = "لازم تطبيق الساعة يكون مسموح له يكتب نومه في Health Connect. سامسونج هيلث بيعمل كده من إعداداته."
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -893,6 +951,35 @@ object Localization {
         override val audioBackgroundHint = "Sound keeps playing when the screen is off or the app is in the background."
         override val audioErrorTitle = "Sound problem"
         override val tapPointHint = "Tap any data point to inspect details"
+        override val minutesUnit = "min"
+        override val micSleepTitle = "Sleep tracking by sound"
+        override val micSleepSubtitle = "Leave the phone next to you on the bed and tap start before you sleep. Sakina measures how loud the room is, works out when you fell asleep and woke up, and then writes the night into your sleep log by itself."
+        override val micSleepPrivacyNote = "No audio is recorded: only numbers (loudness per minute) are stored on your phone and never leave it."
+        override val micSleepStartBtn = "Start tracking my night"
+        override val micSleepStopBtn = "Stop and save the night"
+        override val micSleepRunningLabel = "Tracking is running"
+        override val micSleepLastNight = "Last measured night"
+        override val micSleepAwakeningsLabel = "Awakenings"
+        override val micSleepBatteryNote = "Best to keep the charger plugged in; tracking all night uses battery."
+        override val micSleepStartedNotice = "Tracking started. A permanent notification lets you stop it at any time."
+        override val micSleepStoppedNotice = "Tracking stopped and the night was saved to your sleep log."
+        override val micSleepPermissionTitle = "Sakina needs the microphone"
+        override val micSleepPermissionBody = "To work out when you fell asleep and woke up, Sakina measures how loud the room is. No speech and no sounds are recorded: only numbers stay on your phone and never leave it."
+        override val micSleepPermissionAllow = "OK, allow the microphone"
+        override val micSleepPermissionDenied = "Without microphone permission we cannot measure loudness. You can allow it from your phone settings."
+        override val healthConnectTitle = "Watch sleep (Health Connect)"
+        override val healthConnectSubtitle = "If your watch records your sleep, Sakina can read it from Health Connect and add it to your sleep log."
+        override val healthConnectAllowBtn = "Let Sakina read my sleep"
+        override val healthConnectImportBtn = "Import watch sleep"
+        override val healthConnectGrantedNotice = "Permission granted. Tap import watch sleep."
+        override val healthConnectPermissionDenied = "Without read permission we cannot bring your watch sleep."
+        override val healthConnectImportedTemplate = "Added %d nights to your sleep log."
+        override val healthConnectNothingNew = "No new nights in Health Connect. If your watch has not recorded yet, open the watch app and record sleep first."
+        override val healthConnectImportFailed = "Something went wrong reading from Health Connect. Please try again."
+        override val healthConnectNotInstalled = "Health Connect is not installed on your phone. Install it from Google Play and come back."
+        override val healthConnectNeedsUpdate = "Health Connect needs an update from Google Play."
+        override val healthConnectUnsupported = "This needs Android 9 or newer."
+        override val healthConnectWatchNote = "Your watch app must be allowed to write its sleep into Health Connect. Samsung Health does this from its settings."
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

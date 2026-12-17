@@ -346,7 +346,8 @@ fun SakinaApp(
                                             onSaveSleep = viewModel::saveSleep,
                                             onUpdateSleep = viewModel::updateSleep,
                                             onDeleteSleep = viewModel::deleteSleep,
-                                            onOpenSleepMode = { viewModel.setSleepModeVisible(true) }
+                                            onOpenSleepMode = { viewModel.setSleepModeVisible(true) },
+                                            lang = uiState.settings.language
                                         )
 
                                         SakinaDestination.SOUNDS -> SoundsScreen(
