@@ -262,13 +262,6 @@ interface SakinaStrings {
     val remGratitudeTitle: String
     val remGratitudeBody: String
     val reminderAddTime: String
-    val remActivation: String
-    val remGratitude: String
-    val remActivationTitle: String
-    val remActivationBody: String
-    val remGratitudeTitle: String
-    val remGratitudeBody: String
-    val reminderAddTime: String
     val saveReminders: String
     val privacyTitle: String
     val privacySub: String
