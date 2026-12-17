@@ -50,6 +50,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.example.data.BackupPreview
+import com.example.data.ReminderSettings
 import com.example.data.SakinaRepository
 import com.example.data.UserSettings
 import com.example.i18n.AppLanguage
@@ -67,7 +68,7 @@ fun SettingsScreen(
     settings: UserSettings,
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (SakinaThemeMode) -> Unit,
-    onSaveReminders: (Boolean, String, Boolean, String, Boolean, String, Boolean, String) -> Unit,
+    onSaveReminders: (ReminderSettings) -> Unit,
     onSetPin: (String?) -> Unit,
     onSetBiometric: (Boolean) -> Unit,
     onSetBlockScreenshots: (Boolean) -> Unit,
@@ -90,6 +91,11 @@ fun SettingsScreen(
     var medsTime by remember(settings) { mutableStateOf(settings.medsReminderTime) }
     var breathingEnabled by remember(settings) { mutableStateOf(settings.breathingReminderEnabled) }
     var breathingTime by remember(settings) { mutableStateOf(settings.breathingReminderTime) }
+    var activationEnabled by remember(settings) { mutableStateOf(settings.activationReminderEnabled) }
+    var activationTime by remember(settings) { mutableStateOf(settings.activationReminderTime) }
+    var gratitudeEnabled by remember(settings) { mutableStateOf(settings.gratitudeReminderEnabled) }
+    var gratitudeTime by remember(settings) { mutableStateOf(settings.gratitudeReminderTime) }
+    var medsTimes by remember(settings) { mutableStateOf(settings.medsReminderTimes) }
 
     var pinInput by remember { mutableStateOf("") }
     var showWipeDialog by remember { mutableStateOf(false) }
@@ -235,25 +241,96 @@ fun SettingsScreen(
                     onPickTime = { pickTime(breathingTime) { breathingTime = it } }
                 )
                 ReminderRow(
-                    label = strings.remMeds,
-                    enabled = medsEnabled,
-                    time = medsTime,
-                    onToggle = { medsEnabled = it },
-                    onPickTime = { pickTime(medsTime) { medsTime = it } }
+                    label = strings.remActivation,
+                    enabled = activationEnabled,
+                    time = activationTime,
+                    onToggle = { activationEnabled = it },
+                    onPickTime = { pickTime(activationTime) { activationTime = it } }
                 )
+                ReminderRow(
+                    label = strings.remGratitude,
+                    enabled = gratitudeEnabled,
+                    time = gratitudeTime,
+                    onToggle = { gratitudeEnabled = it },
+                    onPickTime = { pickTime(gratitudeTime) { gratitudeTime = it } }
+                )
+
+                // Medication can be more than one time a day
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Switch(checked = medsEnabled, onCheckedChange = { medsEnabled = it })
+                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                    Text(strings.remMeds, style = MaterialTheme.typography.bodyMedium)
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    medsTimes.forEachIndexed { index, time ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            OutlinedButton(
+                                onClick = {
+                                    pickTime(time) { picked ->
+                                        val updated = medsTimes.toMutableList()
+                                        if (index < updated.size) updated[index] = picked
+                                        medsTimes = updated.distinct()
+                                    }
+                                },
+                                modifier = Modifier.height(44.dp).testTag("meds_time_$index")
+                            ) {
+                                Text(time)
+                            }
+                            if (medsTimes.size > 1) {
+                                TextButton(
+                                    onClick = {
+                                        medsTimes = medsTimes.filterIndexed { i, _ -> i != index }
+                                    },
+                                    modifier = Modifier.testTag("meds_time_remove_$index")
+                                ) {
+                                    Text(strings.delete)
+                                }
+                            }
+                        }
+                    }
+                    if (medsTimes.size < 4) {
+                        TextButton(
+                            onClick = {
+                                pickTime(medsTimes.lastOrNull() ?: "09:00") { picked ->
+                                    medsTimes = (medsTimes + picked).distinct().sorted()
+                                }
+                            },
+                            modifier = Modifier.testTag("meds_add_time")
+                        ) {
+                            Text(strings.reminderAddTime)
+                        }
+                    }
+                }
 
                 FilledTonalButton(
                     onClick = {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                            (bedEnabled || moodEnabled || medsEnabled || breathingEnabled)
+                            (bedEnabled || moodEnabled || medsEnabled || breathingEnabled ||
+                                activationEnabled || gratitudeEnabled)
                         ) {
                             notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
                         onSaveReminders(
-                            bedEnabled, bedTime,
-                            moodEnabled, moodTime,
-                            medsEnabled, medsTime,
-                            breathingEnabled, breathingTime
+                            ReminderSettings(
+                                bedEnabled = bedEnabled,
+                                bedTime = bedTime,
+                                moodEnabled = moodEnabled,
+                                moodTime = moodTime,
+                                medsEnabled = medsEnabled,
+                                medsTimes = medsTimes,
+                                breathingEnabled = breathingEnabled,
+                                breathingTime = breathingTime,
+                                activationEnabled = activationEnabled,
+                                activationTime = activationTime,
+                                gratitudeEnabled = gratitudeEnabled,
+                                gratitudeTime = gratitudeTime
+                            )
                         )
                         Toast.makeText(context, strings.savedGently, Toast.LENGTH_SHORT).show()
                     },

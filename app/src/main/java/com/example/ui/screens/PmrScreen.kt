@@ -1,5 +1,10 @@
 package com.example.ui.screens
 
+import com.example.ui.components.GuideTopic
+import com.example.ui.components.GuideCard
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.size
 import android.content.Context
 import android.os.Build
 import android.os.VibrationEffect
@@ -19,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -109,6 +115,8 @@ fun PmrScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.PMR, lang = lang)
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -190,16 +198,36 @@ fun PmrScreen(
         ) {
             Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 pmrGroups.forEachIndexed { idx, g ->
+                    val isCurrent = isRunning && idx == groupIdx
+                    val isDone = completed || (isRunning && idx < groupIdx)
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = "${idx + 1}. ${if (isAr) g.titleAr else g.titleEn}",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = if (isRunning && idx == groupIdx) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                            color = when {
+                                isCurrent -> MaterialTheme.colorScheme.primary
+                                isDone -> MaterialTheme.colorScheme.secondary
+                                else -> MaterialTheme.colorScheme.onSurfaceVariant
+                            }
                         )
-                        Spacer(modifier = Modifier.height(1.dp))
+                        if (isDone) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        } else if (isCurrent) {
+                            Text(
+                                text = if (isAr) "دلوقتي" else "now",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
                 }
             }

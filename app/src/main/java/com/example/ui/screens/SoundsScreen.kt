@@ -52,7 +52,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableIntStateOf
 import com.example.audio.AudioMixerState
+import com.example.audio.GuidedPlayer
+import com.example.audio.GuidedSessions
 import com.example.audio.SakinaAudioController
 import com.example.audio.SoundCatalog
 import com.example.audio.SoundGroup
@@ -77,6 +83,15 @@ fun SoundsScreen(
     val scope = rememberCoroutineScope()
     var showSaveDialog by remember { mutableStateOf(false) }
     var presetName by remember { mutableStateOf("") }
+    val guidedState by GuidedPlayer.state.collectAsState()
+    var guidedTick by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(guidedState.sessionId, guidedState.isPlaying) {
+        while (guidedState.sessionId != null && guidedState.isPlaying) {
+            guidedTick += 1
+            delay(500)
+        }
+    }
 
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -107,6 +122,69 @@ fun SoundsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        Card(
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(strings.guidedTitle, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = strings.guidedSubtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                GuidedSessions.all.forEach { session ->
+                    val isThis = guidedState.sessionId == session.id
+                    val posMs = if (isThis) {
+                        remember(guidedTick, guidedState.isPlaying) { GuidedPlayer.positionMs() }
+                    } else {
+                        0
+                    }
+                    val durMs = guidedState.durationMs.coerceAtLeast(1)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                GuidedSessions.title(session, lang),
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            Text(
+                                GuidedSessions.note(session, lang),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (isThis) {
+                                LinearProgressIndicator(
+                                    progress = { posMs.toFloat() / durMs.toFloat() },
+                                    modifier = Modifier.fillMaxWidth().height(4.dp)
+                                )
+                            }
+                        }
+                        FilledTonalButton(
+                            onClick = { GuidedPlayer.toggle(context, session) },
+                            modifier = Modifier.testTag("guided_${session.id}")
+                        ) {
+                            Text(
+                                if (isThis && guidedState.isPlaying) strings.pause else strings.play,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+                if (guidedState.sessionId != null) {
+                    TextButton(
+                        onClick = { GuidedPlayer.stop() },
+                        modifier = Modifier.testTag("guided_stop_btn")
+                    ) {
+                        Text(strings.stop)
+                    }
+                }
+            }
+        }
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)

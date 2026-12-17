@@ -52,16 +52,19 @@ import androidx.compose.ui.unit.dp
 import com.example.data.BehavioralTask
 import com.example.data.GratitudeEntry
 import com.example.data.SakinaRepository
+import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.GuideCard
+import com.example.ui.components.GuideTopic
 import com.example.ui.viewmodel.SakinaDestination
 
 @Composable
 fun ToolsHubScreen(
     strings: SakinaStrings,
+    lang: AppLanguage,
     onNavigate: (SakinaDestination) -> Unit
 ) {
     val tiles = listOf(
-        Triple(SakinaDestination.ASSESSMENTS, Icons.AutoMirrored.Rounded.Assignment, strings.assessmentsTitle),
         Triple(SakinaDestination.BREATHING, Icons.Rounded.Air, strings.breathTitle),
         Triple(SakinaDestination.PMR, Icons.Rounded.AccessibilityNew, strings.pmrTitle),
         Triple(SakinaDestination.CBT, Icons.Rounded.Psychology, strings.cbtTitle),
@@ -80,6 +83,7 @@ fun ToolsHubScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        GuideCard(topic = GuideTopic.TOOLS, lang = lang)
         tiles.chunked(2).forEach { pair ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -124,6 +128,7 @@ private fun HubTile(
 @Composable
 fun ActivationScreen(
     strings: SakinaStrings,
+    lang: AppLanguage,
     tasks: List<BehavioralTask>,
     streak: Int,
     onToggleTask: (BehavioralTask) -> Unit,
@@ -143,6 +148,8 @@ fun ActivationScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.ACTIVATION, lang = lang)
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -245,13 +252,14 @@ fun ActivationScreen(
 @Composable
 fun SosScreen(
     strings: SakinaStrings,
+    lang: AppLanguage,
     onOpenBreathing: () -> Unit,
     onOpenEmergency: () -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler { onBack() }
 
-    val checkedSteps = remember { mutableStateListOf(false, false, false, false, false) }
+    val answers = remember { mutableStateListOf("", "", "", "", "") }
 
     Column(
         modifier = Modifier
@@ -260,6 +268,7 @@ fun SosScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.SOS, lang = lang)
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f))
@@ -297,24 +306,36 @@ fun SosScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(strings.sosGroundingTitle, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    strings.sosGroundingHint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 strings.sosGroundingSteps.forEachIndexed { idx, step ->
-                    val checked = checkedSteps.getOrElse(idx) { false }
+                    OutlinedTextField(
+                        value = answers.getOrElse(idx) { "" },
+                        onValueChange = { if (idx < answers.size) answers[idx] = it },
+                        label = { Text(step) },
+                        minLines = 1,
+                        modifier = Modifier.fillMaxWidth().testTag("sos_grounding_$idx")
+                    )
+                }
+                if (answers.all { it.isNotBlank() }) {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant,
-                        modifier = Modifier.fillMaxWidth().clickable {
-                            if (idx < checkedSteps.size) checkedSteps[idx] = !checked
-                        }
+                        color = MaterialTheme.colorScheme.secondaryContainer
                     ) {
                         Row(
-                            modifier = Modifier.padding(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Checkbox(
-                                checked = checked,
-                                onCheckedChange = { if (idx < checkedSteps.size) checkedSteps[idx] = it }
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.secondary
                             )
-                            Text(step, style = MaterialTheme.typography.bodyLarge)
+                            Text(strings.sosGroundingDone, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
@@ -326,6 +347,7 @@ fun SosScreen(
 @Composable
 fun GratitudeScreen(
     strings: SakinaStrings,
+    lang: AppLanguage,
     entries: List<GratitudeEntry>,
     onSaveGratitude: (String, String, String) -> Unit,
     onDeleteGratitude: (Long) -> Unit = {},
@@ -344,6 +366,8 @@ fun GratitudeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.GRATITUDE, lang = lang)
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)

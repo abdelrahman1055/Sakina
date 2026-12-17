@@ -50,6 +50,8 @@ import com.example.data.WorryEntry
 import com.example.domain.CognitiveDistortions
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.GuideCard
+import com.example.ui.components.GuideTopic
 import kotlinx.coroutines.delay
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -106,6 +108,8 @@ fun CbtScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.CBT, lang = lang)
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -342,6 +346,7 @@ fun CbtScreen(
 @Composable
 fun WorryTimeScreen(
     strings: SakinaStrings,
+    lang: AppLanguage,
     worries: List<WorryEntry>,
     onSaveWorry: (text: String, isControllable: Boolean) -> Unit,
     onDeleteWorry: (Long) -> Unit = {},
@@ -349,17 +354,9 @@ fun WorryTimeScreen(
 ) {
     BackHandler { onBack() }
 
-    var secondsRemaining by remember { mutableIntStateOf(600) }
-    var timerRunning by remember { mutableStateOf(false) }
     var worryText by remember { mutableStateOf("") }
-
-    LaunchedEffect(timerRunning) {
-        while (timerRunning && secondsRemaining > 0) {
-            delay(1000L)
-            secondsRemaining--
-            if (secondsRemaining == 0) timerRunning = false
-        }
-    }
+    var canAct by remember { mutableStateOf<Boolean?>(null) }
+    var pastAnswer by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -368,76 +365,80 @@ fun WorryTimeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.WORRY, lang = lang)
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(strings.worryTitle, style = MaterialTheme.typography.titleLarge)
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(strings.worrySubtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(modifier = Modifier.height(14.dp))
-                val m = secondsRemaining / 60
-                val s = secondsRemaining % 60
                 Text(
-                    text = if (secondsRemaining == 0) strings.worryTimerDone else String.format(Locale.US, "%02d:%02d", m, s),
-                    fontSize = if (secondsRemaining == 0) 18.sp else 36.sp,
-                    color = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.testTag("worry_timer_text")
+                    strings.worrySubtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(12.dp))
-                FilledTonalButton(
-                    onClick = {
-                        if (secondsRemaining == 0) secondsRemaining = 600
-                        timerRunning = !timerRunning
-                    },
-                    modifier = Modifier.height(48.dp).testTag("worry_timer_toggle")
-                ) {
-                    Text(if (timerRunning) strings.worryTimerPause else strings.worryTimerStart)
-                }
-            }
-        }
 
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-        ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(strings.worryStepOne, style = MaterialTheme.typography.titleSmall)
                 OutlinedTextField(
                     value = worryText,
                     onValueChange = { worryText = it },
-                    label = { Text(strings.worryPlaceholder) },
-                    minLines = 2,
+                    placeholder = { Text(strings.worryPlaceholder) },
+                    minLines = 3,
                     modifier = Modifier.fillMaxWidth().testTag("worry_input")
                 )
+
+                Text(strings.worryQuestionOne, style = MaterialTheme.typography.titleSmall)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    FilterChip(
+                        selected = canAct == true,
+                        onClick = { canAct = true },
+                        label = { Text(strings.worryYes) },
+                        modifier = Modifier.weight(1f).testTag("worry_yes_chip")
+                    )
+                    FilterChip(
+                        selected = canAct == false,
+                        onClick = { canAct = false },
+                        label = { Text(strings.worryNo) },
+                        modifier = Modifier.weight(1f).testTag("worry_no_chip")
+                    )
+                }
+
+                if (canAct != null) {
+                    Text(strings.worryQuestionTwo, style = MaterialTheme.typography.titleSmall)
+                    OutlinedTextField(
+                        value = pastAnswer,
+                        onValueChange = { pastAnswer = it },
+                        placeholder = { Text(strings.worryQuestionTwoHint) },
+                        minLines = 2,
+                        modifier = Modifier.fillMaxWidth().testTag("worry_past_input")
+                    )
                     Button(
                         onClick = {
-                            if (worryText.isNotBlank()) {
-                                onSaveWorry(worryText, true)
+                            val base = worryText.trim()
+                            if (base.isNotEmpty()) {
+                                val extra = pastAnswer.trim()
+                                val full = if (extra.isEmpty()) {
+                                    base
+                                } else {
+                                    base + "\n\n" + strings.worryQuestionTwo + " " + extra
+                                }
+                                onSaveWorry(full, canAct == true)
                                 worryText = ""
+                                pastAnswer = ""
+                                canAct = null
                             }
                         },
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("worry_controllable_btn")
+                        enabled = worryText.isNotBlank(),
+                        modifier = Modifier.fillMaxWidth().height(50.dp).testTag("worry_save_btn")
                     ) {
-                        Text(strings.worryControllable, maxLines = 1)
-                    }
-                    OutlinedButton(
-                        onClick = {
-                            if (worryText.isNotBlank()) {
-                                onSaveWorry(worryText, false)
-                                worryText = ""
-                            }
-                        },
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("worry_uncontrollable_btn")
-                    ) {
-                        Text(strings.worryUncontrollable, maxLines = 1)
+                        Text(strings.save)
                     }
                 }
             }
@@ -462,16 +463,24 @@ fun WorryTimeScreen(
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(w.text, style = MaterialTheme.typography.bodyMedium)
                                     Text(
-                                        text = if (w.isControllable) strings.worryControllable else strings.worryUncontrollable,
+                                        text = if (w.isControllable) strings.worryYes else strings.worryNo,
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = if (w.isControllable) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = if (w.isControllable) {
+                                            MaterialTheme.colorScheme.secondary
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        }
                                     )
                                 }
                                 IconButton(
                                     onClick = { onDeleteWorry(w.id) },
                                     modifier = Modifier.testTag("worry_delete_${w.id}")
                                 ) {
-                                    Icon(Icons.Rounded.Delete, contentDescription = strings.delete, tint = MaterialTheme.colorScheme.error)
+                                    Icon(
+                                        Icons.Rounded.Delete,
+                                        contentDescription = strings.delete,
+                                        tint = MaterialTheme.colorScheme.error
+                                    )
                                 }
                             }
                         }

@@ -12,6 +12,7 @@ import com.example.data.CbtRecord
 import com.example.data.GratitudeEntry
 import com.example.data.MoodEntry
 import com.example.data.OnboardingGoal
+import com.example.data.ReminderSettings
 import com.example.data.SakinaDatabase
 import com.example.data.SakinaRepository
 import com.example.data.SettingsPreferences
@@ -19,6 +20,7 @@ import com.example.data.SleepEntry
 import com.example.data.SoundPreset
 import com.example.data.UserSettings
 import com.example.data.WorryEntry
+import com.example.domain.GoalTasks
 import com.example.domain.InsightsEngine
 import com.example.domain.MoodRecommendationEngine
 import com.example.domain.RecommendationResult
@@ -212,6 +214,7 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
             val currentSettings = repo.settingsFlow.first()
             val strings = Localization.strings(currentSettings.language)
             repo.ensureDefaultTasks(strings.defaultTaskPairs)
+            repo.syncGoalTasks(GoalTasks.forGoals(currentSettings.onboardingGoals, currentSettings.language))
         }
     }
 
@@ -219,8 +222,16 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.setDisclaimerAccepted(true) }
     }
 
-    fun setOnboardingGoal(goal: OnboardingGoal) {
-        viewModelScope.launch { repo.setOnboardingGoal(goal) }
+    fun setOnboardingGoals(goals: Set<OnboardingGoal>) {
+        viewModelScope.launch {
+            repo.setOnboardingGoals(goals)
+            val lang = uiState.value.settings.language
+            repo.syncGoalTasks(GoalTasks.forGoals(goals, lang))
+        }
+    }
+
+    fun acknowledgeAssessmentNotice() {
+        viewModelScope.launch { repo.setAssessmentNoticeAcknowledged(true) }
     }
 
     fun onAppBackgrounded() {
@@ -450,38 +461,36 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.setPrivacyNotificationMode(enabled) }
     }
 
-    fun saveReminders(
-        context: Context,
-        bedEnabled: Boolean, bedTime: String,
-        moodEnabled: Boolean, moodTime: String,
-        medsEnabled: Boolean, medsTime: String,
-        breathingEnabled: Boolean = false, breathingTime: String = "15:00"
-    ) {
+    fun saveReminders(context: Context, reminders: ReminderSettings) {
         viewModelScope.launch {
-            repo.saveReminders(
-                bedEnabled, bedTime,
-                moodEnabled, moodTime,
-                medsEnabled, medsTime,
-                breathingEnabled, breathingTime
-            )
+            repo.saveReminders(reminders)
             val s = uiState.value.settings
             val str = uiState.value.strings
             val privacy = s.privacyNotificationMode
+            val lang = s.language.code
             ReminderScheduler.scheduleDaily(
-                context, ReminderScheduler.TYPE_BEDTIME, bedEnabled, bedTime,
-                str.appName, str.remBedtime, privacyMode = privacy
+                context, ReminderScheduler.TYPE_BEDTIME, reminders.bedEnabled, reminders.bedTime,
+                str.appName, str.remBedtime, privacyMode = privacy, langCode = lang
             )
             ReminderScheduler.scheduleDaily(
-                context, ReminderScheduler.TYPE_MOOD, moodEnabled, moodTime,
-                str.appName, str.remMood, privacyMode = privacy
+                context, ReminderScheduler.TYPE_MOOD, reminders.moodEnabled, reminders.moodTime,
+                str.appName, str.remMood, privacyMode = privacy, langCode = lang
+            )
+            ReminderScheduler.scheduleDailyMulti(
+                context, ReminderScheduler.TYPE_MEDS, reminders.medsEnabled, reminders.medsTimes,
+                str.appName, str.remMeds, privacyMode = privacy, langCode = lang
             )
             ReminderScheduler.scheduleDaily(
-                context, ReminderScheduler.TYPE_MEDS, medsEnabled, medsTime,
-                str.appName, str.remMeds, privacyMode = privacy
+                context, ReminderScheduler.TYPE_BREATHING, reminders.breathingEnabled, reminders.breathingTime,
+                str.appName, str.remBreathing, privacyMode = privacy, langCode = lang
             )
             ReminderScheduler.scheduleDaily(
-                context, ReminderScheduler.TYPE_BREATHING, breathingEnabled, breathingTime,
-                str.appName, str.remBreathing, privacyMode = privacy
+                context, ReminderScheduler.TYPE_ACTIVATION, reminders.activationEnabled, reminders.activationTime,
+                str.remActivationTitle, str.remActivationBody, privacyMode = privacy, langCode = lang
+            )
+            ReminderScheduler.scheduleDaily(
+                context, ReminderScheduler.TYPE_GRATITUDE, reminders.gratitudeEnabled, reminders.gratitudeTime,
+                str.remGratitudeTitle, str.remGratitudeBody, privacyMode = privacy, langCode = lang
             )
         }
     }
