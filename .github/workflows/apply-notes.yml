@@ -18,16 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply patch zip
+      - name: Apply patch zips
         run: |
           set -euo pipefail
-          ZIP=$(ls sakina-notes-*.zip 2>/dev/null | head -1 || true)
-          if [ -z "${ZIP:-}" ]; then echo "no patch zip found"; exit 0; fi
-          echo "Applying $ZIP"
-          rm -rf /tmp/patch && mkdir -p /tmp/patch
-          unzip -q "$ZIP" -d /tmp/patch
-          (cd /tmp/patch && find . -type f -print0 | xargs -0 -I{} cp --parents {} "$GITHUB_WORKSPACE/")
-          rm -f "$ZIP"
+          shopt -s nullglob
+          zips=(sakina-notes-*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "no patch zip found"; exit 0; fi
+          for ZIP in "${zips[@]}"; do
+            echo "Applying $ZIP"
+            rm -rf /tmp/patch && mkdir -p /tmp/patch
+            unzip -q -o "$ZIP" -d /tmp/patch
+            (cd /tmp/patch && find . -type f -print0 | xargs -0 -I{} cp --parents {} "$GITHUB_WORKSPACE/")
+            rm -f "$ZIP"
+          done
           git config user.name "Sakina Bot"
           git config user.email "abdelrahman1055@gmail.com"
           git add -A
@@ -64,7 +67,6 @@ jobs:
           tail -n 5 /tmp/sdk.log
 
       - name: Build debug APK
-        id: gradle
         shell: bash
         run: |
           set -o pipefail
@@ -98,5 +100,5 @@ jobs:
         run: |
           gh release delete notes-test --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
           gh release create notes-test sakina-notes.apk --repo "$GITHUB_REPOSITORY" \
-            --title "نسخة تجريبية من ملاحظات ١٧ ديسمبر" \
+            --title "نسخة تجريبية - ملاحظات ١٧ ديسمبر" \
             --notes "بناء تجريبي من الفرع ${GITHUB_REF_NAME}. الالتزام: ${GITHUB_SHA}"
