@@ -68,11 +68,11 @@ import kotlinx.coroutines.delay
 @Composable
 fun SplashDisclaimerScreen(
     strings: SakinaStrings,
-    selectedGoal: OnboardingGoal? = null,
-    onSelectGoal: (OnboardingGoal) -> Unit = {},
+    selectedGoals: Set<OnboardingGoal> = emptySet(),
+    onChangeGoals: (Set<OnboardingGoal>) -> Unit = {},
     onContinue: () -> Unit
 ) {
-    var chosenGoal by remember(selectedGoal) { mutableStateOf(selectedGoal ?: OnboardingGoal.MOOD) }
+    var chosenGoals by remember(selectedGoals) { mutableStateOf(selectedGoals) }
 
     Box(
         modifier = Modifier
@@ -179,10 +179,15 @@ fun SplashDisclaimerScreen(
                             OnboardingGoal.ROUTINE to strings.goalRoutine
                         ).forEach { (goal, label) ->
                             FilterChip(
-                                selected = chosenGoal == goal,
+                                selected = chosenGoals.contains(goal),
                                 onClick = {
-                                    chosenGoal = goal
-                                    onSelectGoal(goal)
+                                    val updated = if (chosenGoals.contains(goal)) {
+                                        chosenGoals - goal
+                                    } else {
+                                        chosenGoals + goal
+                                    }
+                                    chosenGoals = updated
+                                    onChangeGoals(updated)
                                 },
                                 label = { Text(label) },
                                 modifier = Modifier.testTag("splash_goal_${goal.name}")
@@ -194,9 +199,10 @@ fun SplashDisclaimerScreen(
                 Spacer(modifier = Modifier.height(20.dp))
                 Button(
                     onClick = {
-                        onSelectGoal(chosenGoal)
+                        onChangeGoals(chosenGoals)
                         onContinue()
                     },
+                    enabled = chosenGoals.isNotEmpty(),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp)

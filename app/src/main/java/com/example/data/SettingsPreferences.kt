@@ -26,7 +26,8 @@ data class UserSettings(
     val language: AppLanguage = AppLanguage.AR,
     val themeMode: SakinaThemeMode = SakinaThemeMode.MIDNIGHT_BLUE,
     val disclaimerAccepted: Boolean = false,
-    val onboardingGoal: OnboardingGoal? = null,
+    val onboardingGoals: Set<OnboardingGoal> = emptySet(),
+    val assessmentNoticeAcknowledged: Boolean = false,
     val countryCode: String = "EG",
     val pinHash: String? = null,
     val biometricEnabled: Boolean = false,
@@ -42,7 +43,10 @@ data class UserSettings(
     val breathingReminderTime: String = "15:00",
     val activationStreak: Int = 0,
     val lastActivationDateIso: String? = null
-)
+) {
+    /** First chosen goal, kept so older screens that highlight one goal keep working. */
+    val onboardingGoal: OnboardingGoal? get() = onboardingGoals.firstOrNull()
+}
 
 class SettingsPreferences(private val context: Context) {
     private object Keys {
@@ -50,6 +54,8 @@ class SettingsPreferences(private val context: Context) {
         val THEME = stringPreferencesKey("theme")
         val DISCLAIMER = booleanPreferencesKey("disclaimer_accepted")
         val ONBOARDING_GOAL = stringPreferencesKey("onboarding_goal")
+        val ONBOARDING_GOALS = stringPreferencesKey("onboarding_goals")
+        val ASSESS_NOTICE = booleanPreferencesKey("assessment_notice_ack")
         val COUNTRY = stringPreferencesKey("country_code")
         val PIN_HASH = stringPreferencesKey("pin_hash")
         val BIO = booleanPreferencesKey("biometric_enabled")
@@ -71,14 +77,18 @@ class SettingsPreferences(private val context: Context) {
         val themeStr = prefs[Keys.THEME] ?: SakinaThemeMode.MIDNIGHT_BLUE.name
         val theme = runCatching { SakinaThemeMode.valueOf(themeStr) }
             .getOrDefault(SakinaThemeMode.MIDNIGHT_BLUE)
-        val goal = prefs[Keys.ONBOARDING_GOAL]?.let { raw ->
-            runCatching { OnboardingGoal.valueOf(raw) }.getOrNull()
-        }
+        val goalsRaw = prefs[Keys.ONBOARDING_GOALS] ?: prefs[Keys.ONBOARDING_GOAL]
+        val goals = goalsRaw
+            ?.split(',')
+            ?.mapNotNull { raw -> runCatching { OnboardingGoal.valueOf(raw.trim()) }.getOrNull() }
+            ?.toSet()
+            ?: emptySet()
         UserSettings(
             language = AppLanguage.fromCode(prefs[Keys.LANG]),
             themeMode = theme,
             disclaimerAccepted = prefs[Keys.DISCLAIMER] ?: false,
-            onboardingGoal = goal,
+            onboardingGoals = goals,
+            assessmentNoticeAcknowledged = prefs[Keys.ASSESS_NOTICE] ?: false,
             countryCode = prefs[Keys.COUNTRY] ?: "EG",
             pinHash = prefs[Keys.PIN_HASH],
             biometricEnabled = prefs[Keys.BIO] ?: false,
@@ -109,8 +119,15 @@ class SettingsPreferences(private val context: Context) {
         context.sakinaDataStore.edit { it[Keys.DISCLAIMER] = accepted }
     }
 
-    suspend fun setOnboardingGoal(goal: OnboardingGoal) {
-        context.sakinaDataStore.edit { it[Keys.ONBOARDING_GOAL] = goal.name }
+    suspend fun setOnboardingGoals(goals: Set<OnboardingGoal>) {
+        context.sakinaDataStore.edit { prefs ->
+            prefs[Keys.ONBOARDING_GOALS] = goals.joinToString(",") { goal -> goal.name }
+            if (goals.isNotEmpty()) prefs[Keys.ONBOARDING_GOAL] = goals.first().name
+        }
+    }
+
+    suspend fun setAssessmentNoticeAcknowledged(acknowledged: Boolean) {
+        context.sakinaDataStore.edit { it[Keys.ASSESS_NOTICE] = acknowledged }
     }
 
     suspend fun setCountryCode(code: String) {

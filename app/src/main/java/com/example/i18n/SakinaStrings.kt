@@ -36,6 +36,7 @@ interface SakinaStrings {
     val navSleep: String
     val navSounds: String
     val navTools: String
+    val navAssessments: String
     val navSettings: String
     val sosBadge: String
     val sosTitle: String
@@ -169,6 +170,14 @@ interface SakinaStrings {
     val worryTimerStart: String
     val worryTimerPause: String
     val worryTimerDone: String
+    val worryStepOne: String
+    val worryQuestionOne: String
+    val worryYes: String
+    val worryNo: String
+    val worryQuestionTwo: String
+    val worryQuestionTwoHint: String
+    val sosGroundingHint: String
+    val sosGroundingDone: String
     val activationTitle: String
     val activationSubtitle: String
     val addCustomTask: String
@@ -215,6 +224,9 @@ interface SakinaStrings {
     val assessmentsTitle: String
     val assessmentsSubtitle: String
     val assessmentDisclaimer: String
+    val assessmentDisclaimerTitle: String
+    val assessmentNoticeAck: String
+    val assessmentNoticeReopen: String
     val assessmentStart: String
     val assessmentNext: String
     val assessmentFinish: String
@@ -286,8 +298,8 @@ object Localization {
         override val disclaimerBadge = "تنبيه مهم"
         override val medicalDisclaimer = "تطبيق «سكينة» معمول عشان يساعدك تهدى وتتابع نفسك بس، ومش علاج طبي ولا بديل أبداً عن الدكتور أو المختص النفسي. التطبيق مش بيشخّص أي مرض ومش بيوصف أي دوا أو جرعة."
         override val continueBtn = "تمام فهمت، يلا نكمل"
-        override val goalTitle = "إيه أكتر حاجة نفسك تهتم بيها دلوقتي؟"
-        override val goalSubtitle = "اختيارك هيرتّبلك الشاشة الرئيسية على حسب أولويتك، وتقدر تغيره في أي وقت."
+        override val goalTitle = "إيه الحاجات اللي نفسك تهتم بيها؟"
+        override val goalSubtitle = "اختار حاجة أو أكتر، والشاشة الرئيسية هتترتب على حسب اللي تختاره. تقدر تغيّر في أي وقت."
         override val goalSleep = "نوم أهدى وأعمق"
         override val goalAnxiety = "تهدئة القلق والتوتر"
         override val goalMood = "متابعة المزاج والمشاعر"
@@ -298,6 +310,7 @@ object Localization {
         override val navSleep = "النوم"
         override val navSounds = "الأصوات"
         override val navTools = "التمارين"
+        override val navAssessments = "التقييمات"
         override val navSettings = "الإعدادات"
         override val sosBadge = "تهدئة SOS"
         override val sosTitle = "تهدئة سريعة (SOS)"
@@ -380,11 +393,11 @@ object Localization {
         override val cancelTimer = "إلغاء المؤقت"
         override val timerMinutes = "دقيقة"
         override val breathTitle = "تنفس وتهدئة"
-        override val breath46 = "تنفس 4-6"
-        override val breathBox = "الصندوق 4-4-4-4"
-        override val breath478 = "تنفس 4-7-8"
+        override val breath46 = "تنفّس استرخاء"
+        override val breathBox = "تنفّس توازن"
+        override val breath478 = "تنفّس تفريغ الضغط"
         override val breathIn = "خد نفس بالراحة"
-        override val breathHold = "اكتم النفس شوية"
+        override val breathHold = "احبس النفس بهدوء"
         override val breathOut = "طلّع النفس بهدوء"
         override val breathReady = "جاهز"
         override val vibrateCue = "هزة خفيفة مع كل خطوة"
@@ -412,7 +425,7 @@ object Localization {
         override val savePresetBtn = "احفظ الميكس الحالي"
         override val presetNameLabel = "اسم الميكس"
         override val noPresetsYet = "شغّل صوت أو أكتر واضغط حفظ عشان ترجعله بضغطة واحدة."
-        override val cbtTitle = "تمارين CBT وسجل الأفكار"
+        override val cbtTitle = "تمارين تغيير الأفكار"
         override val cbtSituation = "إيه اللي حصل؟ (الموقف)"
         override val cbtThought = "إيه الفكرة اللي جت في دماغك علطول؟"
         override val cbtFeeling = "حسيت بإيه وقتها؟"
@@ -423,16 +436,24 @@ object Localization {
         override val cbtGuideEvidence = "• إيه الدليل الواقعي اللي عكس الفكرة دي؟"
         override val cbtGuideFriend = "• لو صاحبك في نفس الموقف، هتقوله إيه بلطف؟"
         override val cbtPastRecords = "اللي سجلته قبل كده"
-        override val worryTitle = "تفريغ القلق (10 دقايق)"
-        override val worrySubtitle = "خد 10 دقايق اكتب فيهم اللي قلقك وصنّفه عشان تريح دماغك باقي اليوم."
+        override val worryTitle = "فضفضة القلق"
+        override val worrySubtitle = "اكتب اللي مقلقك، وبعدها هنسألك سؤالين بسيطين يساعدوك تشوفه أوضح."
         override val worryPlaceholder = "إيه اللي شاغل بالك ومقلقك دلوقتي؟"
         override val worryControllable = "أقدر أتحكم فيه"
         override val worryUncontrollable = "مش في إيدي"
         override val worryTimerStart = "ابدأ 10 دقايق"
         override val worryTimerPause = "وقّف مؤقت"
         override val worryTimerDone = "الوقت خلص — سيب القلق دلوقتي وارتاح"
-        override val activationTitle = "تنشيط سلوكي يومي"
-        override val activationSubtitle = "حاجات صغيرة أوي بس بتكسر الكسل وتحسسك بالإنجاز من غير ضغط."
+        override val worryStepOne = "١. اكتب اللي مقلقك بكلامك العادي"
+        override val worryQuestionOne = "٢. تقدر تعمل حاجة في الموضوع ده؟"
+        override val worryYes = "أيوه، أقدر أعمل حاجة"
+        override val worryNo = "لأ، مش في إيدي"
+        override val worryQuestionTwo = "٣. حصل إيه قبل كده في موقف زي ده؟ (اختياري)"
+        override val worryQuestionTwoHint = "مثلًا: عدّى، أو عملت حاجة معينة..."
+        override val sosGroundingHint = "اكتب حاجة أو حاجتين، مش لازم بالتفصيل"
+        override val sosGroundingDone = "تمام. خد نفس عميق، إنت رجعت للحاضر."
+        override val activationTitle = "خطوات صغيرة كل يوم"
+        override val activationSubtitle = "حاجات صغيرة بتكسر الكسل من غير أي ضغط."
         override val addCustomTask = "زوّد مهمة صغيرة من عندك"
         override val add = "إضافة"
         override val defaultTaskPairs = listOf(
@@ -453,8 +474,8 @@ object Localization {
         override val gratitudeSubtitle = "اكتب 3 حاجات حلوة أو بسيطة مبسوط بيهم النهارده:"
         override val gratitudePlaceholder = "حاجة ممتن ليها..."
         override val gratitudeHistory = "أيام الامتنان اللي فاتت"
-        override val pmrTitle = "استرخاء العضلات ومسح الجسم"
-        override val pmrSubtitle = "شد خفيف لمدة 5 ثواني وبعدها راحة كاملة 10 ثواني من الكتفين للقدمين."
+        override val pmrTitle = "إرخاء الجسم بالتدريج"
+        override val pmrSubtitle = "هشدّ عضلة خفيف 5 ثواني وأسيبها 10 ثواني، من الكتفين للقدمين."
         override val pmrStart = "ابدأ الجلسة"
         override val pmrStop = "إنهاء"
         override val pmrTenseLabel = "شد خفيف بالراحة"
@@ -462,7 +483,7 @@ object Localization {
         override val pmrDone = "انتهى تمرين استرخاء الجسم ✓"
         override val sosSafeHeadline = "اطمن، إنت في أمان دلوقتي"
         override val sosSafeSub = "نوبة القلق أو الضيق مؤقتة وهتعدي زي ما غيرها عدى. ركز على اللي حواليك دلوقتي."
-        override val sosGroundingTitle = "تمرين التأريض 5-4-3-2-1"
+        override val sosGroundingTitle = "خلّي دماغك ترجع للحاضر"
         override val sosGroundingSteps = listOf(
             "5 حاجات شايفها بعينك حواليك دلوقتي",
             "4 حاجات تقدر تلمسها بإيدك",
@@ -492,9 +513,12 @@ object Localization {
         override val exportPdf = "تصدير ومشاركة PDF"
         override val exportImage = "تصدير ومشاركة صورة PNG"
         override val reportNotice = "الملخص ده للمتابعة الشخصية مع الدكتور ومش تشخيص طبي."
-        override val assessmentsTitle = "مقاييس نفسية استرشادية"
-        override val assessmentsSubtitle = "مقاييس معيارية للمزاج والقلق والأرق والتوتر والرفاه والاحتراق"
+        override val assessmentsTitle = "اختبارات سريعة"
+        override val assessmentsSubtitle = "أسئلة بسيطة بتوريك وضعك الحالي. مش تشخيص ومش بديل عن دكتور."
         override val assessmentDisclaimer = "تنبيه مهم: الاستبيانات دي أدوات فرز استرشادية لمتابعة نفسك ومش تشخيص طبي أبداً، ولا بتوصف أي دوا. لو النتيجة مرتفعة يفضل تستشير مختص مؤهل."
+        override val assessmentDisclaimerTitle = "قبل ما تبدأ"
+        override val assessmentNoticeAck = "فهمت، يلا نبدأ"
+        override val assessmentNoticeReopen = "التنبيه"
         override val assessmentStart = "ابدأ"
         override val assessmentNext = "السؤال اللي بعده"
         override val assessmentFinish = "عرض النتيجة"
@@ -562,8 +586,8 @@ object Localization {
         override val disclaimerBadge = "Important Notice"
         override val medicalDisclaimer = "Sakina is a self-support and relaxation tool only. It is NOT a medical treatment or a substitute for a doctor or therapist. It does not diagnose conditions or recommend any medication or dosage."
         override val continueBtn = "I Understand, Continue"
-        override val goalTitle = "What matters most to you right now?"
-        override val goalSubtitle = "Your choice highlights relevant tools on Home. You can change this anytime."
+        override val goalTitle = "What would you like to work on?"
+        override val goalSubtitle = "Pick one or more. Home adapts to what you choose, and you can change it anytime."
         override val goalSleep = "Better & Deeper Sleep"
         override val goalAnxiety = "Calm Anxiety & Stress"
         override val goalMood = "Track Mood & Emotions"
@@ -574,6 +598,7 @@ object Localization {
         override val navSleep = "Sleep"
         override val navSounds = "Sounds"
         override val navTools = "Tools"
+        override val navAssessments = "Check-ins"
         override val navSettings = "Settings"
         override val sosBadge = "SOS Calm"
         override val sosTitle = "Instant Calm (SOS)"
@@ -656,9 +681,9 @@ object Localization {
         override val cancelTimer = "Cancel timer"
         override val timerMinutes = "min"
         override val breathTitle = "Breathing & Calm"
-        override val breath46 = "4-6 Breathing"
-        override val breathBox = "Box 4-4-4-4"
-        override val breath478 = "4-7-8 Breathing"
+        override val breath46 = "Calming breath"
+        override val breathBox = "Balanced breath"
+        override val breath478 = "Release tension"
         override val breathIn = "Inhale slowly"
         override val breathHold = "Hold gently"
         override val breathOut = "Exhale slowly"
@@ -688,7 +713,7 @@ object Localization {
         override val savePresetBtn = "Save current mix"
         override val presetNameLabel = "Preset name"
         override val noPresetsYet = "Play one or more sounds and save your favorite mix for 1-tap replay."
-        override val cbtTitle = "CBT Thought Record"
+        override val cbtTitle = "Changing your thoughts"
         override val cbtSituation = "Situation"
         override val cbtThought = "Automatic Thought"
         override val cbtFeeling = "Feeling"
@@ -699,16 +724,24 @@ object Localization {
         override val cbtGuideEvidence = "• What real evidence contradicts this thought?"
         override val cbtGuideFriend = "• What kind thing would you tell a close friend in this spot?"
         override val cbtPastRecords = "Recent Records"
-        override val worryTitle = "Worry Time (10 min)"
-        override val worrySubtitle = "Spend 10 minutes writing your worries and sorting what you can control."
+        override val worryTitle = "Worry dump"
+        override val worrySubtitle = "Write what is on your mind, then two simple questions to see it more clearly."
         override val worryPlaceholder = "What is worrying you right now?"
         override val worryControllable = "I can control this"
         override val worryUncontrollable = "Outside my control"
         override val worryTimerStart = "Start 10 min"
         override val worryTimerPause = "Pause"
         override val worryTimerDone = "Worry time finished — let it rest now"
-        override val activationTitle = "Behavioral Activation"
-        override val activationSubtitle = "Tiny daily actions that gently build momentum."
+        override val worryStepOne = "1. Write what is worrying you in your own words"
+        override val worryQuestionOne = "2. Can you do something about it?"
+        override val worryYes = "Yes, I can act"
+        override val worryNo = "No, it is not up to me"
+        override val worryQuestionTwo = "3. What happened last time in a similar situation? (optional)"
+        override val worryQuestionTwoHint = "e.g. it passed, or I did something specific..."
+        override val sosGroundingHint = "Write one or two things, detail is not needed"
+        override val sosGroundingDone = "Good. Take one deep breath, you are back in the present."
+        override val activationTitle = "Small steps every day"
+        override val activationSubtitle = "Tiny actions that break the stall without pressure."
         override val addCustomTask = "Add your own small task"
         override val add = "Add"
         override val defaultTaskPairs = listOf(
@@ -729,8 +762,8 @@ object Localization {
         override val gratitudeSubtitle = "Write 3 small things you feel grateful for today:"
         override val gratitudePlaceholder = "Something I appreciate..."
         override val gratitudeHistory = "Past Gratitude Entries"
-        override val pmrTitle = "Muscle Relaxation & Body Scan"
-        override val pmrSubtitle = "Gently tense each muscle group for 5s, then release fully for 10s."
+        override val pmrTitle = "Progressive body relaxation"
+        override val pmrSubtitle = "Tense one muscle gently for 5s, let go for 10s, from shoulders to feet."
         override val pmrStart = "Start Session"
         override val pmrStop = "Finish"
         override val pmrTenseLabel = "Gently tense"
@@ -738,7 +771,7 @@ object Localization {
         override val pmrDone = "Body relaxation session complete ✓"
         override val sosSafeHeadline = "You are safe right now"
         override val sosSafeSub = "Panic and intense anxiety are temporary and will pass. Anchor to your senses."
-        override val sosGroundingTitle = "5-4-3-2-1 Grounding"
+        override val sosGroundingTitle = "Bring your mind back to now"
         override val sosGroundingSteps = listOf(
             "5 things you can see around you",
             "4 things you can physically touch",
@@ -768,9 +801,12 @@ object Localization {
         override val exportPdf = "Export & Share PDF"
         override val exportImage = "Export & Share PNG"
         override val reportNotice = "Personal self-tracking summary for clinical discussion — not a diagnosis."
-        override val assessmentsTitle = "Self-Check Screeners"
-        override val assessmentsSubtitle = "Validated screeners for Mood, Anxiety, Sleep, Stress, Well-Being & Burnout"
+        override val assessmentsTitle = "Quick check-ins"
+        override val assessmentsSubtitle = "Simple questions that show where you are. Not a diagnosis."
         override val assessmentDisclaimer = "Important: These questionnaires are screening tools only—NOT medical diagnoses and do not recommend medication. Seek qualified evaluation for elevated scores."
+        override val assessmentDisclaimerTitle = "Before you start"
+        override val assessmentNoticeAck = "Got it, let's start"
+        override val assessmentNoticeReopen = "Notice"
         override val assessmentStart = "Start"
         override val assessmentNext = "Next"
         override val assessmentFinish = "See Result"

@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.rounded.Assignment
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -71,6 +72,8 @@ fun AssessmentsScreen(
         answersJson: String,
         isProvisional: Boolean
     ) -> Unit,
+    noticeAcknowledged: Boolean = true,
+    onAcknowledgeNotice: () -> Unit = {},
     onOpenEmergency: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -80,6 +83,7 @@ fun AssessmentsScreen(
     val answers = remember { mutableStateListOf<Int?>() }
     var evaluation by remember { mutableStateOf<AssessmentEvaluation?>(null) }
     var selectedFilterType by remember { mutableStateOf<String?>(null) }
+    var showNotice by remember { mutableStateOf(!noticeAcknowledged) }
 
     BackHandler {
         when {
@@ -107,36 +111,70 @@ fun AssessmentsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Surface(
-            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth()
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(
-                modifier = Modifier.padding(14.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.Top
+            Icon(
+                imageVector = Icons.Rounded.HealthAndSafety,
+                contentDescription = strings.disclaimerBadge,
+                tint = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.size(18.dp)
+            )
+            Text(
+                text = strings.assessmentsSubtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f)
+            )
+            TextButton(
+                onClick = { showNotice = true },
+                modifier = Modifier.testTag("assessment_notice_reopen")
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.HealthAndSafety,
-                    contentDescription = strings.disclaimerBadge,
-                    tint = MaterialTheme.colorScheme.secondary
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = strings.assessmentDisclaimer,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.testTag("assessment_disclaimer_text")
+                Text(strings.assessmentNoticeReopen)
+            }
+        }
+
+        if (showNotice) {
+            AlertDialog(
+                onDismissRequest = { },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Rounded.HealthAndSafety,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.secondary
                     )
-                    if (!globalJsonDisclaimer.isNullOrBlank()) {
+                },
+                title = { Text(strings.assessmentDisclaimerTitle) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = globalJsonDisclaimer,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            text = strings.assessmentDisclaimer,
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.testTag("assessment_disclaimer_text")
                         )
+                        if (!globalJsonDisclaimer.isNullOrBlank()) {
+                            Text(
+                                text = globalJsonDisclaimer,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            showNotice = false
+                            onAcknowledgeNotice()
+                        },
+                        modifier = Modifier.testTag("assessment_notice_ack")
+                    ) {
+                        Text(strings.assessmentNoticeAck)
                     }
                 }
-            }
+            )
         }
 
         val currentType = activeType

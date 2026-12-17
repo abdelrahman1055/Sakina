@@ -40,7 +40,9 @@ class SakinaRepository(
     suspend fun setLanguage(lang: AppLanguage) = prefs.setLanguage(lang)
     suspend fun setTheme(mode: SakinaThemeMode) = prefs.setTheme(mode)
     suspend fun setDisclaimerAccepted(accepted: Boolean) = prefs.setDisclaimerAccepted(accepted)
-    suspend fun setOnboardingGoal(goal: OnboardingGoal) = prefs.setOnboardingGoal(goal)
+    suspend fun setOnboardingGoals(goals: Set<OnboardingGoal>) = prefs.setOnboardingGoals(goals)
+    suspend fun setAssessmentNoticeAcknowledged(acknowledged: Boolean) =
+        prefs.setAssessmentNoticeAcknowledged(acknowledged)
     suspend fun setCountryCode(code: String) = prefs.setCountryCode(code)
 
     suspend fun setPin(context: Context, rawPin: String?) {

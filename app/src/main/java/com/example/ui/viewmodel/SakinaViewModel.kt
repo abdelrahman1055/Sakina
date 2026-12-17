@@ -219,8 +219,12 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.setDisclaimerAccepted(true) }
     }
 
-    fun setOnboardingGoal(goal: OnboardingGoal) {
-        viewModelScope.launch { repo.setOnboardingGoal(goal) }
+    fun setOnboardingGoals(goals: Set<OnboardingGoal>) {
+        viewModelScope.launch { repo.setOnboardingGoals(goals) }
+    }
+
+    fun acknowledgeAssessmentNotice() {
+        viewModelScope.launch { repo.setAssessmentNoticeAcknowledged(true) }
     }
 
     fun onAppBackgrounded() {

@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.components.Guides
+import com.example.ui.components.GuideTopic
+import com.example.ui.components.GuideCard
+import com.example.i18n.AppLanguage
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
@@ -72,6 +76,7 @@ import kotlin.math.sin
 @Composable
 fun BreathingScreen(
     strings: SakinaStrings,
+    lang: AppLanguage,
     selectedPattern: BreathingPattern,
     onSelectPattern: (BreathingPattern) -> Unit,
     onBack: () -> Unit
@@ -158,6 +163,8 @@ fun BreathingScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        GuideCard(topic = GuideTopic.BREATHING, lang = lang)
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -186,6 +193,15 @@ fun BreathingScreen(
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = Guides.breathingGoal(selectedPattern, lang),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().testTag("breath_pattern_goal")
+                )
 
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(strings.breathDurationLabel, style = MaterialTheme.typography.titleMedium)
