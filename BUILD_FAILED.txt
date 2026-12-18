@@ -1,11 +1,10 @@
-=== build failed at Fri Dec 18 03:51:17 UTC 2026 ===
+=== build failed at Fri Dec 18 14:13:16 UTC 2026 ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest
 > Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
 
 > Task :app:processDebugGoogleServices
 File google-services.json is missing.
@@ -21,14 +20,15 @@ Searched locations: /home/runner/work/Sakina/Sakina/app/src/debug/google-service
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugNavigationResources
 > Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:javaPreCompileDebugUnitTest
 > Task :app:processDebugMainManifest
-> Task :app:mergeDebugAssets
 > Task :app:processDebugManifest
-> Task :app:parseDebugLocalResources
+> Task :app:compileDebugNavigationResources
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
 > Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:parseDebugLocalResources
 > Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
 > Task :app:processDebugUnitTestManifest
 > Task :app:mergeDebugResources
 > Task :app:processDebugResources
@@ -37,41 +37,52 @@ Searched locations: /home/runner/work/Sakina/Sakina/app/src/debug/google-service
 > Task :app:kspDebugKotlin
 
 > Task :app:compileDebugKotlin
-w: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/audio/SakinaAudioService.kt:295:36 Elvis operator (?:) always returns the left operand of non-nullable type 'AudioTrack'.
-w: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:236:44 'val Icons.Rounded.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeUp.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:120:5 No value passed for parameter 'content'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:126:9 Unresolved reference 'ExerciseMoodPrompt' on receiver of type 'Arrangement.HorizontalOrVertical'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:126:28 Unresolved reference 'exerciseId'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:126:28 Only expressions are allowed in this context.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:126:49 Syntax error: Expecting ')'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:126:51 No parameter with name 'strings' found.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:127:5 Syntax error: Expecting an element.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:128:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:130:35 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:130:77 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:191:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:193:35 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:193:77 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:264:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:266:35 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:266:77 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:326:13 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:327:39 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:367:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:377:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:387:9 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:388:35 @Composable invocations can only happen from the context of a @Composable function
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:402:9 @Composable invocations can only happen from the context of a @Composable function
 
-> Task :app:processDebugJavaRes
-> Task :app:compileDebugJavaWithJavac
-> Task :app:bundleDebugClassesToRuntimeJar
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:kspDebugUnitTestKotlin
-> Task :app:compileDebugUnitTestKotlin
-> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
-> Task :app:processDebugUnitTestJavaRes
-
-> Task :app:testDebugUnitTest
-
-ExampleRobolectricTest > classMethod FAILED
-    java.lang.UnsupportedOperationException at DefaultSdkProvider.java:170
-
-27 tests completed, 1 failed
-
-> Task :app:testDebugUnitTest FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797565802983.json
+> Task :app:compileDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797603115886.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Sakina/Sakina/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:testDebugUnitTest'.
-> There were failing tests. See the report at: file:///home/runner/work/Sakina/Sakina/app/build/reports/tests/testDebugUnitTest/index.html
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
+       Kotlin compiler error
+         No value passed for parameter 'content'.
+         Location: /home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt line 120
 
 * Try:
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:testDebugUnitTest'.
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
@@ -136,15 +147,20 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:tes
 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/Sakina/Sakina/app/build/reports/tests/testDebugUnitTest/index.html
-	at org.gradle.api.tasks.testing.AbstractTestTask.executeTests(AbstractTestTask.java:552)
-	at org.gradle.api.tasks.testing.Test.executeTests(Test.java:722)
-	at com.android.build.gradle.tasks.factory.AndroidUnitTest.executeTests(AndroidUnitTest.java:172)
-	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
-	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:289)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocks$2(DefaultWorkerLeaseService.java:344)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:342)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:326)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:331)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
@@ -239,8 +255,42 @@ Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There
 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
 	... 61 more
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: No value passed for parameter 'content'.
+	at org.jetbrains.kotlin.gradle.plugin.diagnostics.DefaultCompilerDiagnosticsProblemsReporter.reportCompilerMessage(CompilerDiagnosticsProblemsReporter.kt:63)
+	at org.jetbrains.kotlin.compilerRunner.btapi.ProblemsApiCompilerMessageRenderer.replayTo(ProblemsApiCompilerMessageRenderer.kt:88)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:251)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	... 2 more
 
 
-BUILD FAILED in 1m 17s
-33 actionable tasks: 33 executed
+BUILD FAILED in 1m 24s
+25 actionable tasks: 25 executed
 Configuration cache entry stored.
