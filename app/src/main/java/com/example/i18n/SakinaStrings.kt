@@ -324,6 +324,37 @@ interface SakinaStrings {
     val healthConnectNeedsUpdate: String
     val healthConnectUnsupported: String
     val healthConnectWatchNote: String
+    val safetyPlanTitle: String
+    val safetyPlanSubtitle: String
+    val safetyPlanSignsTitle: String
+    val safetyPlanSignsHint: String
+    val safetyPlanHelpsTitle: String
+    val safetyPlanHelpsHint: String
+    val safetyPlanContactsTitle: String
+    val safetyPlanContactsHint: String
+    val safetyPlanProTitle: String
+    val safetyPlanProHint: String
+    val safetyPlanSave: String
+    val safetyPlanSaved: String
+    val safetyPlanPrivacy: String
+    val safetyPlanOpen: String
+    val safetyPlanCall: String
+    val medsLogTitle: String
+    val medsLogSubtitle: String
+    val medsTodayTitle: String
+    val medsTakenBtn: String
+    val medsSkippedBtn: String
+    val medsTakenLabel: String
+    val medsSkippedLabel: String
+    val medsNotLogged: String
+    val medsAdherenceTitle: String
+    val daySat: String
+    val daySun: String
+    val dayMon: String
+    val dayTue: String
+    val dayWed: String
+    val dayThu: String
+    val dayFri: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -654,6 +685,37 @@ object Localization {
         override val healthConnectNeedsUpdate = "تطبيق Health Connect محتاج تحديث من Google Play."
         override val healthConnectUnsupported = "الميزة دي محتاجة أندرويد 9 أو أحدث."
         override val healthConnectWatchNote = "لازم تطبيق الساعة يكون مسموح له يكتب نومه في Health Connect. سامسونج هيلث بيعمل كده من إعداداته."
+        override val safetyPlanTitle = "خطة الأمان"
+        override val safetyPlanSubtitle = "املاها وإنت هادي، عشان تلاقيها جاهزة في اللحظة اللي محتاجها فيها."
+        override val safetyPlanSignsTitle = "إزاي أعرف إني تعبان؟"
+        override val safetyPlanSignsHint = "زي إيه؟ مابنامش، بسكت عن الناس، أفكاري تلف في نفس المكان…"
+        override val safetyPlanHelpsTitle = "إيه اللي بيساعدني؟"
+        override val safetyPlanHelpsHint = "مشي، دش سخن، أكلم حد، أخرج من الأوضة…"
+        override val safetyPlanContactsTitle = "أكلم مين؟"
+        override val safetyPlanContactsHint = "اسم ورقم تليفون، واحد أو اتنين قريبين منك"
+        override val safetyPlanProTitle = "أروح لمين من المتخصصين؟"
+        override val safetyPlanProHint = "دكتور أو مركز، ورقمه، أو رقم الطوارئ"
+        override val safetyPlanSave = "احفظ الخطة"
+        override val safetyPlanSaved = "الخطة اتحفظت على تليفونك."
+        override val safetyPlanPrivacy = "الخطة بتتخزن على تليفونك بس، مفيش حد بيشوفها غيرك."
+        override val safetyPlanOpen = "افتح خطة الأمان"
+        override val safetyPlanCall = "اتصل"
+        override val medsLogTitle = "سجل الدوا"
+        override val medsLogSubtitle = "علّم على كل جرعة، وشوف التزامك آخر أسبوع من غير أي لوم."
+        override val medsTodayTitle = "النهاردة"
+        override val medsTakenBtn = "خدته"
+        override val medsSkippedBtn = "مخدتوش"
+        override val medsTakenLabel = "اتاخد"
+        override val medsSkippedLabel = "ماتاخدش"
+        override val medsNotLogged = "لسه مسجلناش"
+        override val medsAdherenceTitle = "آخر ٧ أيام"
+        override val daySat = "السبت"
+        override val daySun = "الحد"
+        override val dayMon = "الاتنين"
+        override val dayTue = "التلات"
+        override val dayWed = "الأربع"
+        override val dayThu = "الخميس"
+        override val dayFri = "الجمعة"
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -980,6 +1042,37 @@ object Localization {
         override val healthConnectNeedsUpdate = "Health Connect needs an update from Google Play."
         override val healthConnectUnsupported = "This needs Android 9 or newer."
         override val healthConnectWatchNote = "Your watch app must be allowed to write its sleep into Health Connect. Samsung Health does this from its settings."
+        override val safetyPlanTitle = "Safety plan"
+        override val safetyPlanSubtitle = "Fill it in while you are calm, so it is ready the moment you need it."
+        override val safetyPlanSignsTitle = "How do I know I am getting bad?"
+        override val safetyPlanSignsHint = "Like what? Not sleeping, going quiet on people, thoughts going round in circles…"
+        override val safetyPlanHelpsTitle = "What helps me?"
+        override val safetyPlanHelpsHint = "A walk, a hot shower, calling someone, leaving the room…"
+        override val safetyPlanContactsTitle = "Who do I call?"
+        override val safetyPlanContactsHint = "A name and a phone number, one or two people close to you"
+        override val safetyPlanProTitle = "Who do I reach professionally?"
+        override val safetyPlanProHint = "A doctor or a centre, their number, or the emergency number"
+        override val safetyPlanSave = "Save the plan"
+        override val safetyPlanSaved = "Saved on your phone."
+        override val safetyPlanPrivacy = "The plan stays on your phone. Nobody else can see it."
+        override val safetyPlanOpen = "Open my safety plan"
+        override val safetyPlanCall = "Call"
+        override val medsLogTitle = "Medication log"
+        override val medsLogSubtitle = "Mark each dose, and see the last week without any judgement."
+        override val medsTodayTitle = "Today"
+        override val medsTakenBtn = "Took it"
+        override val medsSkippedBtn = "Missed it"
+        override val medsTakenLabel = "Taken"
+        override val medsSkippedLabel = "Missed"
+        override val medsNotLogged = "Not logged yet"
+        override val medsAdherenceTitle = "Last 7 days"
+        override val daySat = "Sat"
+        override val daySun = "Sun"
+        override val dayMon = "Mon"
+        override val dayTue = "Tue"
+        override val dayWed = "Wed"
+        override val dayThu = "Thu"
+        override val dayFri = "Fri"
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

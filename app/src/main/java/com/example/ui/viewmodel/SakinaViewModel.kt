@@ -10,6 +10,7 @@ import com.example.data.AssessmentResult
 import com.example.data.BehavioralTask
 import com.example.data.CbtRecord
 import com.example.data.GratitudeEntry
+import com.example.data.MedicationDose
 import com.example.data.MoodEntry
 import com.example.data.OnboardingGoal
 import com.example.data.ReminderSettings
@@ -34,6 +35,7 @@ import com.example.i18n.Localization
 import com.example.i18n.SakinaStrings
 import com.example.reminders.ReminderScheduler
 import com.example.ui.theme.SakinaThemeMode
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,6 +60,8 @@ enum class SakinaDestination {
     EMERGENCY,
     REPORT,
     ASSESSMENTS,
+    SAFETY_PLAN,
+    MEDS_LOG,
     SETTINGS
 }
 
@@ -262,6 +266,24 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun setSleepModeVisible(visible: Boolean) {
         sleepModeVisible.value = visible
+    }
+
+    /** Medication log flow for the سجل الدوا screen. */
+    val medicationDosesFlow: Flow<List<MedicationDose>> get() = repo.medicationDosesFlow
+
+    fun logDose(dateIso: String, timeLabel: String, taken: Boolean) {
+        viewModelScope.launch { repo.logDose(dateIso, timeLabel, taken) }
+    }
+
+    fun saveSafetyPlan(
+        warningSigns: String,
+        whatHelps: String,
+        contacts: String,
+        professionals: String
+    ) {
+        viewModelScope.launch {
+            repo.saveSafetyPlan(warningSigns, whatHelps, contacts, professionals)
+        }
     }
 
     fun selectBreathingPattern(pattern: BreathingPattern) {

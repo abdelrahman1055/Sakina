@@ -126,6 +126,53 @@ class ReminderReceiver : BroadcastReceiver() {
             )
             .setPublicVersion(publicVersion)
 
+        val timeLabel = intent.getStringExtra("time_label")
+        val isMedsReminder = id >= ReminderScheduler.TYPE_MEDS &&
+            id < ReminderScheduler.TYPE_MEDS + ReminderScheduler.MAX_MEDS_TIMES
+        if (isMedsReminder && !timeLabel.isNullOrBlank()) {
+            val langCode = intent.getStringExtra("lang") ?: "ar"
+            val slot = id - ReminderScheduler.TYPE_MEDS
+            val takenPi = PendingIntent.getBroadcast(
+                context,
+                id * 10 + 1,
+                Intent(context, MedicationActionReceiver::class.java).apply {
+                    action = MedicationActionReceiver.ACTION_TAKEN
+                    putExtra(MedicationActionReceiver.EXTRA_TIME_LABEL, timeLabel)
+                    putExtra(MedicationActionReceiver.EXTRA_NOTIF_ID, id)
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val skippedPi = PendingIntent.getBroadcast(
+                context,
+                id * 10 + 2,
+                Intent(context, MedicationActionReceiver::class.java).apply {
+                    action = MedicationActionReceiver.ACTION_SKIPPED
+                    putExtra(MedicationActionReceiver.EXTRA_TIME_LABEL, timeLabel)
+                    putExtra(MedicationActionReceiver.EXTRA_NOTIF_ID, id)
+                },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            builder
+                .setContentTitle(MedicationNotificationText.askTitle(langCode))
+                .setContentText(MedicationNotificationText.askBody(langCode, timeLabel))
+                .setStyle(
+                    NotificationCompat.BigTextStyle()
+                        .bigText(MedicationNotificationText.askBody(langCode, timeLabel))
+                )
+                .addAction(
+                    R.drawable.ic_stat_sakina,
+                    MedicationNotificationText.taken(langCode),
+                    takenPi
+                )
+                .addAction(
+                    R.drawable.ic_stat_sakina,
+                    MedicationNotificationText.skipped(langCode),
+                    skippedPi
+                )
+            // Keep the reminder on screen until he answers it.
+            if (slot in 0 until ReminderScheduler.MAX_MEDS_TIMES) builder.setAutoCancel(true)
+        }
+
         nm.notify(id, builder.build())
     }
 }

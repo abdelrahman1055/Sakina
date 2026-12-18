@@ -1,6 +1,7 @@
 package com.example.data
 
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "mood_entries")
@@ -90,4 +91,17 @@ data class SoundPreset(
     val name: String,
     val tracksEncoded: String, // e.g. "freq_432=0.45;nat_rain=0.60"
     val createdAt: Long = System.currentTimeMillis()
+)
+
+/** One medication slot of one day: did he take it or not. Keyed by day + time so re-tapping replaces. */
+@Entity(
+    tableName = "medication_doses",
+    indices = [Index(value = ["dateIso", "timeLabel"], unique = true)]
+)
+data class MedicationDose(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val dateIso: String,
+    val timeLabel: String,
+    val taken: Boolean,
+    val recordedAt: Long = System.currentTimeMillis()
 )

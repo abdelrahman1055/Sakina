@@ -255,6 +255,7 @@ fun SosScreen(
     lang: AppLanguage,
     onOpenBreathing: () -> Unit,
     onOpenEmergency: () -> Unit,
+    onOpenSafetyPlan: () -> Unit = {},
     onBack: () -> Unit
 ) {
     BackHandler { onBack() }
@@ -296,6 +297,12 @@ fun SosScreen(
                     ) {
                         Text(strings.emergencyTitle, maxLines = 1)
                     }
+                }
+                FilledTonalButton(
+                    onClick = onOpenSafetyPlan,
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("sos_safety_plan_btn")
+                ) {
+                    Text(strings.safetyPlanOpen, maxLines = 1)
                 }
             }
         }

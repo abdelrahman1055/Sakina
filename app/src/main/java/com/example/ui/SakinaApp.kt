@@ -67,7 +67,9 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LockScreen
 import com.example.ui.screens.LowMoodCareDialog
 import com.example.ui.screens.MoodScreen
+import com.example.ui.screens.MedicationLogScreen
 import com.example.ui.screens.PmrScreen
+import com.example.ui.screens.SafetyPlanScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SleepModeOverlay
 import com.example.ui.screens.SleepScreen
@@ -87,6 +89,9 @@ fun SakinaApp(
     viewModel: SakinaViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val medicationDoses by viewModel.medicationDosesFlow.collectAsStateWithLifecycle(
+        initialValue = emptyList()
+    )
     val context = LocalContext.current
 
     var backStack by rememberSaveable(
@@ -222,6 +227,8 @@ fun SakinaApp(
                             SakinaDestination.EMERGENCY -> strings.emergencyTitle
                             SakinaDestination.REPORT -> strings.reportTitle
                             SakinaDestination.ASSESSMENTS -> strings.assessmentsTitle
+                            SakinaDestination.SAFETY_PLAN -> strings.safetyPlanTitle
+                            SakinaDestination.MEDS_LOG -> strings.medsLogTitle
                             SakinaDestination.SETTINGS -> strings.settingsTitle
                         }
 
@@ -424,6 +431,7 @@ fun SakinaApp(
                                             lang = uiState.settings.language,
                                             onOpenBreathing = { navigateTo(SakinaDestination.BREATHING) },
                                             onOpenEmergency = { navigateTo(SakinaDestination.EMERGENCY) },
+                                            onOpenSafetyPlan = { navigateTo(SakinaDestination.SAFETY_PLAN) },
                                             onBack = ::popBackStack
                                         )
 
@@ -453,6 +461,22 @@ fun SakinaApp(
                                             onSaveAssessment = viewModel::saveAssessment,
                                             onOpenEmergency = { navigateTo(SakinaDestination.EMERGENCY) },
                                             onBack = ::popBackStack
+                                        )
+
+                                        SakinaDestination.SAFETY_PLAN -> SafetyPlanScreen(
+                                            strings = strings,
+                                            warningSigns = uiState.settings.safetyWarningSigns,
+                                            whatHelps = uiState.settings.safetyWhatHelps,
+                                            contacts = uiState.settings.safetyContacts,
+                                            professionals = uiState.settings.safetyProfessionals,
+                                            onSave = viewModel::saveSafetyPlan
+                                        )
+
+                                        SakinaDestination.MEDS_LOG -> MedicationLogScreen(
+                                            strings = strings,
+                                            medsTimes = uiState.settings.medsReminderTimes,
+                                            doses = medicationDoses,
+                                            onLogDose = viewModel::logDose
                                         )
 
                                         SakinaDestination.SETTINGS -> SettingsScreen(

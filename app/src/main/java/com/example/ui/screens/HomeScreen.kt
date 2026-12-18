@@ -194,6 +194,24 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.size(8.dp))
                         Text(strings.sosTitle)
                     }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilledTonalButton(
+                            onClick = { onNavigate(SakinaDestination.SAFETY_PLAN) },
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("home_safety_plan_btn")
+                        ) {
+                            Text(strings.safetyPlanTitle, maxLines = 1)
+                        }
+                        FilledTonalButton(
+                            onClick = { onNavigate(SakinaDestination.MEDS_LOG) },
+                            modifier = Modifier.weight(1f).height(48.dp).testTag("home_meds_log_btn")
+                        ) {
+                            Text(strings.medsLogTitle, maxLines = 1)
+                        }
+                    }
                 }
             }
         }

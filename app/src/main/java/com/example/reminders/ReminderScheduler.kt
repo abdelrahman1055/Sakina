@@ -34,6 +34,7 @@ object ReminderScheduler {
             putExtra("body", body)
             putExtra("privacy_mode", privacyMode)
             putExtra("lang", langCode)
+            putExtra("time_label", timeHHmm)
         }
         val pi = PendingIntent.getBroadcast(
             context,

@@ -36,6 +36,7 @@ class SakinaRepository(
     val tasksFlow: Flow<List<BehavioralTask>> = dao.observeTasks()
     val assessmentsFlow: Flow<List<AssessmentResult>> = dao.observeAssessments()
     val soundPresetsFlow: Flow<List<SoundPreset>> = dao.observeSoundPresets()
+    val medicationDosesFlow: Flow<List<MedicationDose>> = dao.observeMedicationDoses()
 
     suspend fun setLanguage(lang: AppLanguage) = prefs.setLanguage(lang)
     suspend fun setTheme(mode: SakinaThemeMode) = prefs.setTheme(mode)
@@ -44,6 +45,20 @@ class SakinaRepository(
     suspend fun setAssessmentNoticeAcknowledged(acknowledged: Boolean) =
         prefs.setAssessmentNoticeAcknowledged(acknowledged)
     suspend fun setCountryCode(code: String) = prefs.setCountryCode(code)
+
+    suspend fun saveSafetyPlan(
+        warningSigns: String,
+        whatHelps: String,
+        contacts: String,
+        professionals: String
+    ) = prefs.saveSafetyPlan(warningSigns, whatHelps, contacts, professionals)
+
+    /** Records one medication slot of one day. Tapping again overwrites the same slot. */
+    suspend fun logDose(dateIso: String, timeLabel: String, taken: Boolean) {
+        dao.insertMedicationDose(
+            MedicationDose(dateIso = dateIso, timeLabel = timeLabel, taken = taken)
+        )
+    }
 
     suspend fun setPin(context: Context, rawPin: String?) {
         if (rawPin != null) {

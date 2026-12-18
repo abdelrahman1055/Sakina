@@ -150,6 +150,19 @@ interface SakinaDao {
     @Query("DELETE FROM sound_presets")
     suspend fun clearSoundPresets()
 
+    // Medication log
+    @Query("SELECT * FROM medication_doses ORDER BY dateIso DESC, timeLabel ASC")
+    fun observeMedicationDoses(): Flow<List<MedicationDose>>
+
+    @Query("SELECT * FROM medication_doses ORDER BY dateIso DESC, timeLabel ASC")
+    suspend fun getAllMedicationDosesOnce(): List<MedicationDose>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMedicationDose(dose: MedicationDose)
+
+    @Query("DELETE FROM medication_doses")
+    suspend fun clearMedicationDoses()
+
     @Transaction
     suspend fun importBundleTransaction(
         replaceExisting: Boolean,

@@ -22,9 +22,10 @@ import net.sqlcipher.database.SupportFactory
         GratitudeEntry::class,
         BehavioralTask::class,
         AssessmentResult::class,
-        SoundPreset::class
+        SoundPreset::class,
+        MedicationDose::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class SakinaDatabase : RoomDatabase() {
@@ -77,8 +78,27 @@ abstract class SakinaDatabase : RoomDatabase() {
             }
         }
 
-        private fun isRobolectricHost(): Boolean =
-            Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `medication_doses` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `dateIso` TEXT NOT NULL,
+                        `timeLabel` TEXT NOT NULL,
+                        `taken` INTEGER NOT NULL,
+                        `recordedAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_medication_doses_dateIso_timeLabel` " +
+                        "ON `medication_doses` (`dateIso`, `timeLabel`)"
+                )
+            }
+        }
+
+        private fun isRobolectricHost(): Boolean =            Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
 
         fun getInstance(context: Context): SakinaDatabase {
             return INSTANCE ?: synchronized(this) {
@@ -92,7 +112,7 @@ abstract class SakinaDatabase : RoomDatabase() {
                         PLAIN_DB_NAME
                     )
                         .allowMainThreadQueries()
-                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                         .build()
                     INSTANCE = testDb
                     return@synchronized testDb
@@ -104,12 +124,12 @@ abstract class SakinaDatabase : RoomDatabase() {
                 val usePlainFallback = !migratePlainDbToEncryptedIfNeeded(appContext, passphrase)
                 val db = if (usePlainFallback) {
                     Room.databaseBuilder(appContext, SakinaDatabase::class.java, PLAIN_DB_NAME)
-                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                         .build()
                 } else {
                     Room.databaseBuilder(appContext, SakinaDatabase::class.java, SECURE_DB_NAME)
                         .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
-                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                         .build()
                 }
                 INSTANCE = db
@@ -132,11 +152,11 @@ abstract class SakinaDatabase : RoomDatabase() {
             var newDb: SakinaDatabase? = null
             return try {
                 oldDb = Room.databaseBuilder(context, SakinaDatabase::class.java, PLAIN_DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .build()
                 newDb = Room.databaseBuilder(context, SakinaDatabase::class.java, SECURE_DB_NAME)
                     .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .build()
 
                 val oldDao = oldDb.sakinaDao()

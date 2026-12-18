@@ -62,7 +62,12 @@ data class UserSettings(
     val activationReminderEnabled: Boolean = false,
     val activationReminderTime: String = "20:00",
     val gratitudeReminderEnabled: Boolean = false,
-    val gratitudeReminderTime: String = "21:00"
+    val gratitudeReminderTime: String = "21:00",
+    // Safety plan, kept only on the device.
+    val safetyWarningSigns: String = "",
+    val safetyWhatHelps: String = "",
+    val safetyContacts: String = "",
+    val safetyProfessionals: String = ""
 ) {
     /** First chosen goal, kept so older screens that highlight one goal keep working. */
     val onboardingGoal: OnboardingGoal? get() = onboardingGoals.firstOrNull()
@@ -96,6 +101,10 @@ class SettingsPreferences(private val context: Context) {
         val REM_BREATH_TIME = stringPreferencesKey("rem_breath_time")
         val STREAK = intPreferencesKey("activation_streak")
         val LAST_ACT_DATE = stringPreferencesKey("last_activation_date")
+        val SAFETY_SIGNS = stringPreferencesKey("safety_signs")
+        val SAFETY_HELPS = stringPreferencesKey("safety_helps")
+        val SAFETY_CONTACTS = stringPreferencesKey("safety_contacts")
+        val SAFETY_PRO = stringPreferencesKey("safety_professionals")
     }
 
     val settingsFlow: Flow<UserSettings> = context.sakinaDataStore.data.map { prefs ->
@@ -137,7 +146,11 @@ class SettingsPreferences(private val context: Context) {
             activationReminderEnabled = prefs[Keys.REM_ACT_ON] ?: false,
             activationReminderTime = prefs[Keys.REM_ACT_TIME] ?: "20:00",
             gratitudeReminderEnabled = prefs[Keys.REM_GRAT_ON] ?: false,
-            gratitudeReminderTime = prefs[Keys.REM_GRAT_TIME] ?: "21:00"
+            gratitudeReminderTime = prefs[Keys.REM_GRAT_TIME] ?: "21:00",
+            safetyWarningSigns = prefs[Keys.SAFETY_SIGNS] ?: "",
+            safetyWhatHelps = prefs[Keys.SAFETY_HELPS] ?: "",
+            safetyContacts = prefs[Keys.SAFETY_CONTACTS] ?: "",
+            safetyProfessionals = prefs[Keys.SAFETY_PRO] ?: ""
         )
     }
 
@@ -186,8 +199,21 @@ class SettingsPreferences(private val context: Context) {
         context.sakinaDataStore.edit { it[Keys.PRIVACY_NOTIF] = enabled }
     }
 
-    suspend fun saveReminders(reminders: ReminderSettings) {
+    suspend fun saveSafetyPlan(
+        warningSigns: String,
+        whatHelps: String,
+        contacts: String,
+        professionals: String
+    ) {
         context.sakinaDataStore.edit { prefs ->
+            prefs[Keys.SAFETY_SIGNS] = warningSigns
+            prefs[Keys.SAFETY_HELPS] = whatHelps
+            prefs[Keys.SAFETY_CONTACTS] = contacts
+            prefs[Keys.SAFETY_PRO] = professionals
+        }
+    }
+
+    suspend fun saveReminders(reminders: ReminderSettings) {        context.sakinaDataStore.edit { prefs ->
             prefs[Keys.REM_BED_ON] = reminders.bedEnabled
             prefs[Keys.REM_BED_TIME] = reminders.bedTime
             prefs[Keys.REM_MOOD_ON] = reminders.moodEnabled
