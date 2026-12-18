@@ -400,6 +400,10 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repo.deleteWorry(id) }
     }
 
+    fun answerWorry(text: String, isControllable: Boolean) {
+        viewModelScope.launch { repo.answerWorry(text, isControllable) }
+    }
+
     // Gratitude CRUD
     fun saveGratitude(item1: String, item2: String, item3: String) {
         if (listOf(item1, item2, item3).all { it.isBlank() }) return

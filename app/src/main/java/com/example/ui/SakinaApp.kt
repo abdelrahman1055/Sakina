@@ -402,6 +402,7 @@ fun SakinaApp(
                                             lang = uiState.settings.language,
                                             worries = uiState.worries,
                                             onSaveWorry = viewModel::saveWorry,
+                                            onAnswerWorry = viewModel::answerWorry,
                                             onDeleteWorry = viewModel::deleteWorry,
                                             onBack = ::popBackStack
                                         )

@@ -23,19 +23,19 @@ object GuidedSessions {
             id = "quick_calm",
             titleAr = "تهدئة سريعة",
             titleEn = "Quick calm",
-            noteAr = "دقيقة واحدة لما تكون مضغوط",
+            noteAr = "لما تكون مضغوط ومحتاج تهدى",
             noteEn = "One minute when you feel tense",
             asset = "guided/quick_calm.m4a",
-            durationSec = 65
+            durationSec = 81
         ),
         GuidedSession(
             id = "relax_breath",
             titleAr = "تنفّس استرخاء",
             titleEn = "Calming breath",
-            noteAr = "دقيقة ونص تنفس موجّه خطوة خطوة",
+            noteAr = "تنفّس موجّه خطوة خطوة",
             noteEn = "90 seconds of guided breathing",
             asset = "guided/relax_breath.m4a",
-            durationSec = 92
+            durationSec = 115
         ),
         GuidedSession(
             id = "body_relax",
@@ -44,7 +44,7 @@ object GuidedSessions {
             noteAr = "إرخاء عضلة عضلة بصوت هادي",
             noteEn = "Muscle by muscle, in a calm voice",
             asset = "guided/body_relax.m4a",
-            durationSec = 80
+            durationSec = 83
         ),
         GuidedSession(
             id = "sleep",
@@ -53,7 +53,7 @@ object GuidedSessions {
             noteAr = "لما تحس إن النوم لسه بعيد",
             noteEn = "When sleep still feels far",
             asset = "guided/sleep.m4a",
-            durationSec = 71
+            durationSec = 80
         )
     )
 

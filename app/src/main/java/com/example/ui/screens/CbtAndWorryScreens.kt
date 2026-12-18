@@ -349,6 +349,7 @@ fun WorryTimeScreen(
     lang: AppLanguage,
     worries: List<WorryEntry>,
     onSaveWorry: (text: String, isControllable: Boolean) -> Unit,
+    onAnswerWorry: (text: String, isControllable: Boolean) -> Unit = { _, _ -> },
     onDeleteWorry: (Long) -> Unit = {},
     onBack: () -> Unit
 ) {
@@ -357,6 +358,8 @@ fun WorryTimeScreen(
     var worryText by remember { mutableStateOf("") }
     var canAct by remember { mutableStateOf<Boolean?>(null) }
     var pastAnswer by remember { mutableStateOf("") }
+    var step by remember { mutableStateOf(1) }
+    var savedText by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -390,55 +393,75 @@ fun WorryTimeScreen(
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth().testTag("worry_input")
                 )
-
-                Text(strings.worryQuestionOne, style = MaterialTheme.typography.titleSmall)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                Button(
+                    onClick = {
+                        val base = worryText.trim()
+                        if (base.isNotEmpty()) {
+                            onSaveWorry(base, false)
+                            savedText = base
+                            worryText = ""
+                            canAct = null
+                            pastAnswer = ""
+                            step = 2
+                        }
+                    },
+                    enabled = worryText.isNotBlank(),
+                    modifier = Modifier.fillMaxWidth().height(52.dp).testTag("worry_throw_btn")
                 ) {
-                    FilterChip(
-                        selected = canAct == true,
-                        onClick = { canAct = true },
-                        label = { Text(strings.worryYes) },
-                        modifier = Modifier.weight(1f).testTag("worry_yes_chip")
-                    )
-                    FilterChip(
-                        selected = canAct == false,
-                        onClick = { canAct = false },
-                        label = { Text(strings.worryNo) },
-                        modifier = Modifier.weight(1f).testTag("worry_no_chip")
-                    )
+                    Text(strings.worryOneBoxBtn)
                 }
 
-                if (canAct != null) {
-                    Text(strings.worryQuestionTwo, style = MaterialTheme.typography.titleSmall)
-                    OutlinedTextField(
-                        value = pastAnswer,
-                        onValueChange = { pastAnswer = it },
-                        placeholder = { Text(strings.worryQuestionTwoHint) },
-                        minLines = 2,
-                        modifier = Modifier.fillMaxWidth().testTag("worry_past_input")
-                    )
-                    Button(
-                        onClick = {
-                            val base = worryText.trim()
-                            if (base.isNotEmpty()) {
-                                val extra = pastAnswer.trim()
-                                val full = if (extra.isEmpty()) {
-                                    base
-                                } else {
-                                    base + "\n\n" + strings.worryQuestionTwo + " " + extra
-                                }
-                                onSaveWorry(full, canAct == true)
-                                worryText = ""
-                                pastAnswer = ""
-                                canAct = null
-                            }
-                        },
-                        enabled = worryText.isNotBlank(),
-                        modifier = Modifier.fillMaxWidth().height(50.dp).testTag("worry_save_btn")
+                if (step == 2) {
+                    Text(strings.worryFollowUpAsk, style = MaterialTheme.typography.titleSmall)
+                    Text(strings.worryQuestionOne, style = MaterialTheme.typography.bodyMedium)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(strings.save)
+                        FilterChip(
+                            selected = canAct == true,
+                            onClick = { canAct = true },
+                            label = { Text(strings.worryYes) },
+                            modifier = Modifier.weight(1f).testTag("worry_yes_chip")
+                        )
+                        FilterChip(
+                            selected = canAct == false,
+                            onClick = { canAct = false },
+                            label = { Text(strings.worryNo) },
+                            modifier = Modifier.weight(1f).testTag("worry_no_chip")
+                        )
+                    }
+
+                    if (canAct != null) {
+                        OutlinedTextField(
+                            value = pastAnswer,
+                            onValueChange = { pastAnswer = it },
+                            placeholder = { Text(strings.worryQuestionTwoHint) },
+                            minLines = 2,
+                            modifier = Modifier.fillMaxWidth().testTag("worry_past_input")
+                        )
+                        Button(
+                            onClick = {
+                                onAnswerWorry(savedText, canAct == true)
+                                canAct = null
+                                pastAnswer = ""
+                                step = 1
+                            },
+                            modifier = Modifier.fillMaxWidth().height(50.dp).testTag("worry_save_btn")
+                        ) {
+                            Text(strings.save)
+                        }
+                    }
+
+                    TextButton(
+                        onClick = {
+                            canAct = null
+                            pastAnswer = ""
+                            step = 1
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("worry_skip_btn")
+                    ) {
+                        Text(strings.worryFollowUpSkip)
                     }
                 }
             }

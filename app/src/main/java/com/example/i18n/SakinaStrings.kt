@@ -355,6 +355,9 @@ interface SakinaStrings {
     val dayWed: String
     val dayThu: String
     val dayFri: String
+    val worryOneBoxBtn: String
+    val worryFollowUpAsk: String
+    val worryFollowUpSkip: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -716,6 +719,9 @@ object Localization {
         override val dayWed = "الأربع"
         override val dayThu = "الخميس"
         override val dayFri = "الجمعة"
+        override val worryOneBoxBtn = "رميتها هنا"
+        override val worryFollowUpAsk = "تحب تسأل نفسك سؤال صغير؟"
+        override val worryFollowUpSkip = "خلاص، كفاية كده"
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -1073,6 +1079,9 @@ object Localization {
         override val dayWed = "Wed"
         override val dayThu = "Thu"
         override val dayFri = "Fri"
+        override val worryOneBoxBtn = "Dropped it here"
+        override val worryFollowUpAsk = "Want to ask yourself one small question?"
+        override val worryFollowUpSkip = "No, that is enough"
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

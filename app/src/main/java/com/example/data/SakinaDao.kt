@@ -80,6 +80,14 @@ interface SakinaDao {
     @Query("DELETE FROM worry_entries WHERE id = :id")
     suspend fun deleteWorryById(id: Long)
 
+    /** Sets the follow-up answer on the newest worry with this exact text today. */
+    @Query(
+        "UPDATE worry_entries SET isControllable = :isControllable WHERE id = (" +
+            "SELECT id FROM worry_entries WHERE text = :text AND dateIso = :dateIso " +
+            "ORDER BY timestamp DESC LIMIT 1)"
+    )
+    suspend fun answerWorry(text: String, dateIso: String, isControllable: Boolean)
+
     @Query("DELETE FROM worry_entries")
     suspend fun clearWorries()
 

@@ -182,6 +182,12 @@ class SakinaRepository(
 
     suspend fun deleteWorry(id: Long) = dao.deleteWorryById(id)
 
+    /** Records the optional follow-up answer on a worry he already dropped. */
+    suspend fun answerWorry(text: String, isControllable: Boolean) {
+        if (text.isBlank()) return
+        dao.answerWorry(text, todayIso(), isControllable)
+    }
+
     // Gratitude CRUD
     suspend fun addGratitude(item1: String, item2: String, item3: String) {
         dao.insertGratitude(
