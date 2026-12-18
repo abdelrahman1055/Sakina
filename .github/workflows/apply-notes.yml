@@ -66,6 +66,12 @@ jobs:
           yes 2>/dev/null | sdkmanager --install "platform-tools" "platforms;android-36.1" "build-tools;36.1.0" > /tmp/sdk.log 2>&1 || true
           tail -n 5 /tmp/sdk.log
 
+      - name: Unit tests
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle :app:testDebugUnitTest --no-daemon --stacktrace 2>&1 | tee -a build.log | tail -n 150
+
       - name: Build debug APK
         shell: bash
         run: |
