@@ -373,6 +373,11 @@ interface SakinaStrings {
     val impactSubtitle: String
     val impactEmpty: String
     val impactSessionsTemplate: String
+    val articlesTitle: String
+    val articlesIntro: String
+    val articleMinutesTemplate: String
+    val articleNotTreatment: String
+    val articleSeeProfessional: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -752,6 +757,11 @@ object Localization {
         override val impactSubtitle = "الأرقام دي من قراياتك إنت، مش كلام عام. كل مرة تدّي قراية قبل التمرين وبعده، الصورة تبقى أوضح."
         override val impactEmpty = "لسه مفيش قرايات. جرّب أي تمرين واقرا مزاجك قبله وبعده."
         override val impactSessionsTemplate = "%d مرة"
+        override val articlesTitle = "مقالات قصيرة"
+        override val articlesIntro = "دقيقتين تقرا فيهم إيه اللي بيحصل في جسمك ودماغك، بكلام بسيط من غير تعقيد."
+        override val articleMinutesTemplate = "%d دقايق قراية"
+        override val articleNotTreatment = "الكلام ده للفهم بس، ومش تشخيص ولا علاج."
+        override val articleSeeProfessional = "لو الحالة مأثرة على يومك، اكلم دكتور أو مختص نفسي."
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -1127,6 +1137,11 @@ object Localization {
         override val impactSubtitle = "These numbers come from your own readings, not general advice. Every before and after reading makes the picture clearer."
         override val impactEmpty = "No readings yet. Try any exercise and rate how you feel before and after."
         override val impactSessionsTemplate = "%d times"
+        override val articlesTitle = "Short reads"
+        override val articlesIntro = "Two minutes on what is actually happening in your body and mind, in plain words."
+        override val articleMinutesTemplate = "%d min read"
+        override val articleNotTreatment = "This is for understanding only. It is not a diagnosis or a treatment."
+        override val articleSeeProfessional = "If it is affecting your days, speak to a doctor or a mental health professional."
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

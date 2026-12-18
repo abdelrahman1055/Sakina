@@ -63,6 +63,8 @@ enum class SakinaDestination {
     SAFETY_PLAN,
     MEDS_LOG,
     EXERCISE_IMPACT,
+    ARTICLES,
+    ARTICLE_READER,
     SETTINGS
 }
 

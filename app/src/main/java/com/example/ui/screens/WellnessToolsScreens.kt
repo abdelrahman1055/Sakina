@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Description
@@ -76,7 +77,8 @@ fun ToolsHubScreen(
         Triple(SakinaDestination.SOS, Icons.Rounded.Sos, strings.sosTitle),
         Triple(SakinaDestination.EMERGENCY, Icons.Rounded.Call, strings.emergencyTitle),
         Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle),
-        Triple(SakinaDestination.EXERCISE_IMPACT, Icons.Rounded.Insights, strings.impactTitle)
+        Triple(SakinaDestination.EXERCISE_IMPACT, Icons.Rounded.Insights, strings.impactTitle),
+        Triple(SakinaDestination.ARTICLES, Icons.Rounded.MenuBook, strings.articlesTitle)
     )
 
     Column(

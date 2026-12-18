@@ -67,6 +67,9 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LockScreen
 import com.example.ui.screens.LowMoodCareDialog
 import com.example.ui.screens.MoodScreen
+import com.example.domain.ArticlesCatalog
+import com.example.ui.screens.ArticleReaderScreen
+import com.example.ui.screens.ArticlesScreen
 import com.example.ui.screens.ExerciseImpactScreen
 import com.example.ui.screens.MedicationLogScreen
 import com.example.ui.screens.PmrScreen
@@ -90,6 +93,8 @@ fun SakinaApp(
     viewModel: SakinaViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
+
     val medicationDoses by viewModel.medicationDosesFlow.collectAsStateWithLifecycle(
         initialValue = emptyList()
     )
@@ -231,6 +236,8 @@ fun SakinaApp(
                             SakinaDestination.SAFETY_PLAN -> strings.safetyPlanTitle
                             SakinaDestination.MEDS_LOG -> strings.medsLogTitle
                             SakinaDestination.EXERCISE_IMPACT -> strings.impactTitle
+                            SakinaDestination.ARTICLES -> strings.articlesTitle
+                            SakinaDestination.ARTICLE_READER -> strings.articlesTitle
                             SakinaDestination.SETTINGS -> strings.settingsTitle
                         }
 
@@ -473,6 +480,21 @@ fun SakinaApp(
                                             contacts = uiState.settings.safetyContacts,
                                             professionals = uiState.settings.safetyProfessionals,
                                             onSave = viewModel::saveSafetyPlan
+                                        )
+
+                                        SakinaDestination.ARTICLES -> ArticlesScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            onOpenArticle = { id ->
+                                                selectedArticleId = id
+                                                navigateTo(SakinaDestination.ARTICLE_READER)
+                                            }
+                                        )
+
+                                        SakinaDestination.ARTICLE_READER -> ArticleReaderScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            article = ArticlesCatalog.byId(selectedArticleId)
                                         )
 
                                         SakinaDestination.EXERCISE_IMPACT -> ExerciseImpactScreen(
