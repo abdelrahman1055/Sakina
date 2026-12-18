@@ -378,6 +378,11 @@ interface SakinaStrings {
     val articleMinutesTemplate: String
     val articleNotTreatment: String
     val articleSeeProfessional: String
+    val storiesTitle: String
+    val storiesIntro: String
+    val storyMinutesTemplate: String
+    val storyAudioPending: String
+    val storyGoodNight: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -762,6 +767,11 @@ object Localization {
         override val articleMinutesTemplate = "%d دقايق قراية"
         override val articleNotTreatment = "الكلام ده للفهم بس، ومش تشخيص ولا علاج."
         override val articleSeeProfessional = "لو الحالة مأثرة على يومك، اكلم دكتور أو مختص نفسي."
+        override val storiesTitle = "قصص قبل النوم"
+        override val storiesIntro = "قصص قصيرة هادية، مفيش فيها حاجة تحصل، وآخرها كله يهدى."
+        override val storyMinutesTemplate = "%d دقايق"
+        override val storyAudioPending = "التسجيل الصوتي لسه مجاش. اقراها دلوقتي، وأول ما يوصل التسجيل هيبقى هنا."
+        override val storyGoodNight = "تصبح على خير."
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -1142,6 +1152,11 @@ object Localization {
         override val articleMinutesTemplate = "%d min read"
         override val articleNotTreatment = "This is for understanding only. It is not a diagnosis or a treatment."
         override val articleSeeProfessional = "If it is affecting your days, speak to a doctor or a mental health professional."
+        override val storiesTitle = "Bedtime stories"
+        override val storiesIntro = "Short calm stories where nothing happens, and everything settles at the end."
+        override val storyMinutesTemplate = "%d min"
+        override val storyAudioPending = "The voice recording is not here yet. You can read it now; it will appear here once recorded."
+        override val storyGoodNight = "Good night."
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

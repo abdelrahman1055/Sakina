@@ -65,6 +65,8 @@ enum class SakinaDestination {
     EXERCISE_IMPACT,
     ARTICLES,
     ARTICLE_READER,
+    STORIES,
+    STORY_READER,
     SETTINGS
 }
 

@@ -68,9 +68,12 @@ import com.example.ui.screens.LockScreen
 import com.example.ui.screens.LowMoodCareDialog
 import com.example.ui.screens.MoodScreen
 import com.example.domain.ArticlesCatalog
+import com.example.domain.StoriesCatalog
 import com.example.ui.screens.ArticleReaderScreen
 import com.example.ui.screens.ArticlesScreen
 import com.example.ui.screens.ExerciseImpactScreen
+import com.example.ui.screens.StoriesScreen
+import com.example.ui.screens.StoryReaderScreen
 import com.example.ui.screens.MedicationLogScreen
 import com.example.ui.screens.PmrScreen
 import com.example.ui.screens.SafetyPlanScreen
@@ -94,6 +97,7 @@ fun SakinaApp(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedStoryId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val medicationDoses by viewModel.medicationDosesFlow.collectAsStateWithLifecycle(
         initialValue = emptyList()
@@ -238,6 +242,8 @@ fun SakinaApp(
                             SakinaDestination.EXERCISE_IMPACT -> strings.impactTitle
                             SakinaDestination.ARTICLES -> strings.articlesTitle
                             SakinaDestination.ARTICLE_READER -> strings.articlesTitle
+                            SakinaDestination.STORIES -> strings.storiesTitle
+                            SakinaDestination.STORY_READER -> strings.storiesTitle
                             SakinaDestination.SETTINGS -> strings.settingsTitle
                         }
 
@@ -495,6 +501,21 @@ fun SakinaApp(
                                             strings = strings,
                                             lang = uiState.settings.language,
                                             article = ArticlesCatalog.byId(selectedArticleId)
+                                        )
+
+                                        SakinaDestination.STORIES -> StoriesScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            onOpenStory = { id ->
+                                                selectedStoryId = id
+                                                navigateTo(SakinaDestination.STORY_READER)
+                                            }
+                                        )
+
+                                        SakinaDestination.STORY_READER -> StoryReaderScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            story = StoriesCatalog.byId(selectedStoryId)
                                         )
 
                                         SakinaDestination.EXERCISE_IMPACT -> ExerciseImpactScreen(

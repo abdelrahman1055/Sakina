@@ -66,6 +66,7 @@ import com.example.audio.SoundTrackSpec
 import com.example.data.SoundPreset
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.ExerciseMoodPrompt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.example.ui.theme.SakinaRadius
@@ -122,6 +123,7 @@ fun SoundsScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
+        ExerciseMoodPrompt(exerciseId = "sounds", strings = strings)
     ) {
         Card(
             shape = SakinaRadius.card,

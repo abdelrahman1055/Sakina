@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Nightlight
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Description
@@ -56,6 +57,7 @@ import com.example.data.GratitudeEntry
 import com.example.data.SakinaRepository
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.ExerciseMoodPrompt
 import com.example.ui.components.GuideCard
 import com.example.ui.components.GuideTopic
 import com.example.ui.viewmodel.SakinaDestination
@@ -78,7 +80,8 @@ fun ToolsHubScreen(
         Triple(SakinaDestination.EMERGENCY, Icons.Rounded.Call, strings.emergencyTitle),
         Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle),
         Triple(SakinaDestination.EXERCISE_IMPACT, Icons.Rounded.Insights, strings.impactTitle),
-        Triple(SakinaDestination.ARTICLES, Icons.Rounded.MenuBook, strings.articlesTitle)
+        Triple(SakinaDestination.ARTICLES, Icons.Rounded.MenuBook, strings.articlesTitle),
+        Triple(SakinaDestination.STORIES, Icons.Rounded.Nightlight, strings.storiesTitle)
     )
 
     Column(
@@ -154,6 +157,7 @@ fun ActivationScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.ACTIVATION, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "activation", strings = strings)
 
         Card(
             shape = SakinaRadius.card,
@@ -275,6 +279,7 @@ fun SosScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.SOS, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "sos", strings = strings)
         Card(
             shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f))
@@ -379,6 +384,7 @@ fun GratitudeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.GRATITUDE, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "gratitude", strings = strings)
 
         Card(
             shape = SakinaRadius.card,
