@@ -5,6 +5,7 @@ import com.example.i18n.AppLanguage
 import com.example.security.SakinaSecurity
 import com.example.ui.theme.SakinaThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.MessageDigest
@@ -14,6 +15,8 @@ import kotlin.math.roundToInt
 
 data class BackupPreview(
     val totalRecords: Int,
+    val dosesCount: Int = 0,
+    val hasSafetyPlan: Boolean = false,
     val moodsCount: Int,
     val sleepCount: Int,
     val cbtCount: Int,
@@ -274,7 +277,7 @@ class SakinaRepository(
 
     suspend fun exportBackupJson(password: String? = null): String {
         val root = JSONObject()
-        root.put("version", 2)
+        root.put("version", 3)
         root.put("exportedAt", System.currentTimeMillis())
 
         val moodsArr = JSONArray()
@@ -371,6 +374,26 @@ class SakinaRepository(
         }
         root.put("presets", presetsArr)
 
+        // Everything that is not a log row: the safety plan and the medication doses.
+        val dosesArr = JSONArray()
+        dao.getAllMedicationDosesOnce().forEach { d ->
+            dosesArr.put(JSONObject().apply {
+                put("dateIso", d.dateIso)
+                put("timeLabel", d.timeLabel)
+                put("taken", d.taken)
+                put("recordedAt", d.recordedAt)
+            })
+        }
+        root.put("medicationDoses", dosesArr)
+
+        val safety = prefs.settingsFlow.first()
+        root.put("safetyPlan", JSONObject().apply {
+            put("warningSigns", safety.safetyWarningSigns)
+            put("whatHelps", safety.safetyWhatHelps)
+            put("contacts", safety.safetyContacts)
+            put("professionals", safety.safetyProfessionals)
+        })
+
         val plainJson = root.toString(2)
         return if (!password.isNullOrBlank()) {
             SakinaSecurity.encryptBackupWithPassword(plainJson, password)
@@ -401,8 +424,17 @@ class SakinaRepository(
                 worries = parsed.worries,
                 gratitude = parsed.gratitude,
                 assessments = parsed.assessments,
-                presets = parsed.presets
+                presets = parsed.presets,
+                doses = parsed.doses
             )
+            parsed.safety?.let { plan ->
+                prefs.saveSafetyPlan(
+                    warningSigns = plan.warningSigns,
+                    whatHelps = plan.whatHelps,
+                    contacts = plan.contacts,
+                    professionals = plan.professionals
+                )
+            }
             true
         }.getOrDefault(false)
     }
@@ -420,7 +452,16 @@ class SakinaRepository(
     }
 
     companion object {
+        private data class SafetyPlanBackup(
+            val warningSigns: String,
+            val whatHelps: String,
+            val contacts: String,
+            val professionals: String
+        )
+
         private data class ParsedBundle(
+            val doses: List<MedicationDose>,
+            val safety: SafetyPlanBackup?,
             val moods: List<MoodEntry>,
             val sleep: List<SleepEntry>,
             val cbt: List<CbtRecord>,
@@ -434,7 +475,10 @@ class SakinaRepository(
             val bundle = parseBackupBundle(plainJson) ?: return null
             return BackupPreview(
                 totalRecords = bundle.moods.size + bundle.sleep.size + bundle.cbt.size +
-                    bundle.worries.size + bundle.gratitude.size + bundle.assessments.size + bundle.presets.size,
+                    bundle.worries.size + bundle.gratitude.size + bundle.assessments.size +
+                    bundle.presets.size + bundle.doses.size,
+                dosesCount = bundle.doses.size,
+                hasSafetyPlan = bundle.safety != null,
                 moodsCount = bundle.moods.size,
                 sleepCount = bundle.sleep.size,
                 cbtCount = bundle.cbt.size,
@@ -576,7 +620,34 @@ class SakinaRepository(
                     }
                 }
 
-                ParsedBundle(moods, sleep, cbt, worries, gratitude, assessments, presets)
+                val doses = buildList {
+                    val arr = root.optJSONArray("medicationDoses") ?: return@buildList
+                    for (i in 0 until arr.length()) {
+                        val o = arr.getJSONObject(i)
+                        val time = o.optString("timeLabel", "")
+                        val date = o.optString("dateIso", "")
+                        if (date.isBlank() || time.isBlank()) continue
+                        add(
+                            MedicationDose(
+                                dateIso = date,
+                                timeLabel = time,
+                                taken = o.optBoolean("taken", false),
+                                recordedAt = o.optLong("recordedAt", System.currentTimeMillis())
+                            )
+                        )
+                    }
+                }
+
+                val safety = root.optJSONObject("safetyPlan")?.let { o ->
+                    SafetyPlanBackup(
+                        warningSigns = o.optString("warningSigns", ""),
+                        whatHelps = o.optString("whatHelps", ""),
+                        contacts = o.optString("contacts", ""),
+                        professionals = o.optString("professionals", "")
+                    )
+                }
+
+                ParsedBundle(doses, safety, moods, sleep, cbt, worries, gratitude, assessments, presets)
             }.getOrNull()
         }
 

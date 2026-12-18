@@ -59,6 +59,8 @@ import com.example.security.SakinaSecurity
 import com.example.ui.theme.SakinaThemeMode
 import kotlinx.coroutines.launch
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -118,7 +120,8 @@ fun SettingsScreen(
     fun shareBackupText(content: String) {
         runCatching {
             val dir = File(context.cacheDir, "backups").apply { mkdirs() }
-            val file = File(dir, "sakina-backup-${SakinaRepository.todayIso()}.json")
+            val stamp = SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date())
+            val file = File(dir, "sakina-backup-$stamp.json")
             file.writeText(content)
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
             val share = Intent(Intent.ACTION_SEND).apply {
@@ -561,10 +564,24 @@ fun SettingsScreen(
             onDismissRequest = { pendingImportRaw = null },
             title = { Text(strings.backupImportTitle) },
             text = {
-                Text(
-                    text = "${preview.totalRecords} (${preview.moodsCount} • ${preview.sleepCount} • ${preview.cbtCount} • ${preview.assessmentsCount})",
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = "${preview.totalRecords} (${preview.moodsCount} • ${preview.sleepCount} • ${preview.cbtCount} • ${preview.assessmentsCount})",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    if (preview.dosesCount > 0) {
+                        Text(
+                            text = "${strings.medsLogTitle}: ${preview.dosesCount}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                    if (preview.hasSafetyPlan) {
+                        Text(
+                            text = strings.safetyPlanTitle,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
             },
             confirmButton = {
                 Button(

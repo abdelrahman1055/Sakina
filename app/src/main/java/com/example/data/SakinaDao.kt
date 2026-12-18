@@ -180,7 +180,8 @@ interface SakinaDao {
         worries: List<WorryEntry>,
         gratitude: List<GratitudeEntry>,
         assessments: List<AssessmentResult>,
-        presets: List<SoundPreset>
+        presets: List<SoundPreset>,
+        doses: List<MedicationDose> = emptyList()
     ) {
         if (replaceExisting) {
             clearMoods()
@@ -190,11 +191,13 @@ interface SakinaDao {
             clearGratitude()
             clearAssessments()
             clearSoundPresets()
+            clearMedicationDoses()
         }
         val existingMoodKeys = if (replaceExisting) emptySet() else getAllMoodsOnce().map { "${it.dateIso}|${it.timestamp}|${it.moodScore}" }.toSet()
         moods.forEach { m ->
             if ("${m.dateIso}|${m.timestamp}|${m.moodScore}" !in existingMoodKeys) insertMood(m)
         }
+        doses.forEach { dose -> insertMedicationDose(dose) }
         val existingSleepKeys = if (replaceExisting) emptySet() else getAllSleepOnce().map { "${it.dateIso}|${it.timestamp}|${it.bedTime}" }.toSet()
         sleepEntries.forEach { s ->
             if ("${s.dateIso}|${s.timestamp}|${s.bedTime}" !in existingSleepKeys) insertSleep(s)

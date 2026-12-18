@@ -180,7 +180,8 @@ abstract class SakinaDatabase : RoomDatabase() {
                         worries = worries,
                         gratitude = gratitude,
                         assessments = assessments,
-                        presets = presets
+                        presets = presets,
+                        doses = emptyList()
                     )
                     tasks.forEach { newDao.insertTask(it) }
 
