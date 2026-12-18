@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.SakinaEmptyState
 
 /**
  * خطة الأمان: he writes it once while calm, and it opens in one tap when things get hard.
@@ -91,6 +92,14 @@ fun SafetyPlanScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                if (warningSigns.isBlank() && whatHelps.isBlank() && contacts.isBlank() && professionals.isBlank()) {
+                    SakinaEmptyState(
+                        strings = strings,
+                        title = strings.safetyPlanTitle,
+                        message = strings.safetyPlanEmptyHint
+                    )
+                }
 
                 Text(strings.safetyPlanSignsTitle, style = MaterialTheme.typography.titleSmall)
                 OutlinedTextField(

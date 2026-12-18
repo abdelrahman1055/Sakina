@@ -358,6 +358,12 @@ interface SakinaStrings {
     val worryOneBoxBtn: String
     val worryFollowUpAsk: String
     val worryFollowUpSkip: String
+    val stateLoading: String
+    val stateErrorTitle: String
+    val stateErrorBody: String
+    val stateRetry: String
+    val safetyPlanEmptyHint: String
+    val medsWeekEmpty: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -722,6 +728,12 @@ object Localization {
         override val worryOneBoxBtn = "رميتها هنا"
         override val worryFollowUpAsk = "تحب تسأل نفسك سؤال صغير؟"
         override val worryFollowUpSkip = "خلاص، كفاية كده"
+        override val stateLoading = "لحظة… بنجهز حاجتك."
+        override val stateErrorTitle = "حصلت مشكلة"
+        override val stateErrorBody = "جرّب تاني، ولو المشكلة فضلت اقفل التطبيق وافتحه."
+        override val stateRetry = "جرّب تاني"
+        override val safetyPlanEmptyHint = "لسه فاضية. املاها وإنت هادي، وهتلاقيها جاهزة لما تحتاجها."
+        override val medsWeekEmpty = "لسه مفيش جرعات مسجلة. أول ما تسجل جرعة، الأسبوع هيبان هنا."
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -1082,6 +1094,12 @@ object Localization {
         override val worryOneBoxBtn = "Dropped it here"
         override val worryFollowUpAsk = "Want to ask yourself one small question?"
         override val worryFollowUpSkip = "No, that is enough"
+        override val stateLoading = "One moment, getting your things ready."
+        override val stateErrorTitle = "Something went wrong"
+        override val stateErrorBody = "Try again, and if it keeps happening close the app and open it once more."
+        override val stateRetry = "Try again"
+        override val safetyPlanEmptyHint = "Still empty. Fill it in while you are calm, so it is ready when you need it."
+        override val medsWeekEmpty = "No doses logged yet. Once you log one, the week shows up here."
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

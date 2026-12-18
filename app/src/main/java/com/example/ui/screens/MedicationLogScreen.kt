@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.MedicationDose
 import com.example.data.SakinaRepository
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.SakinaEmptyState
 import java.util.Calendar
 import java.util.Locale
 
@@ -116,6 +117,14 @@ fun MedicationLogScreen(
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(strings.medsAdherenceTitle, style = MaterialTheme.typography.titleLarge)
+
+                if (doses.isEmpty()) {
+                    SakinaEmptyState(
+                        strings = strings,
+                        title = strings.medsAdherenceTitle,
+                        message = strings.medsWeekEmpty
+                    )
+                }
 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("", modifier = Modifier.weight(1f))
