@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.SakinaEmptyState
+import com.example.ui.theme.SakinaRadius
 
 /**
  * خطة الأمان: he writes it once while calm, and it opens in one tap when things get hard.
@@ -78,7 +79,7 @@ fun SafetyPlanScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

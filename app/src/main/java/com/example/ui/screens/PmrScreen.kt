@@ -47,7 +47,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.ExerciseMoodPrompt
 import kotlinx.coroutines.delay
+import com.example.ui.theme.SakinaRadius
 
 private data class PmrMuscleGroup(
     val titleAr: String,
@@ -116,9 +118,10 @@ fun PmrScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.PMR, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "pmr", strings = strings)
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
@@ -135,7 +138,7 @@ fun PmrScreen(
                 )
 
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     color = if (isRunning && !isTensePhase) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
                     else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
                     modifier = Modifier
@@ -193,7 +196,7 @@ fun PmrScreen(
         }
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

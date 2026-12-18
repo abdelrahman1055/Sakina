@@ -17,6 +17,7 @@ import androidx.compose.material.icons.automirrored.rounded.Assignment
 import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Description
@@ -57,6 +58,7 @@ import com.example.i18n.SakinaStrings
 import com.example.ui.components.GuideCard
 import com.example.ui.components.GuideTopic
 import com.example.ui.viewmodel.SakinaDestination
+import com.example.ui.theme.SakinaRadius
 
 @Composable
 fun ToolsHubScreen(
@@ -73,7 +75,8 @@ fun ToolsHubScreen(
         Triple(SakinaDestination.GRATITUDE, Icons.Rounded.Favorite, strings.gratitudeTitle),
         Triple(SakinaDestination.SOS, Icons.Rounded.Sos, strings.sosTitle),
         Triple(SakinaDestination.EMERGENCY, Icons.Rounded.Call, strings.emergencyTitle),
-        Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle)
+        Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle),
+        Triple(SakinaDestination.EXERCISE_IMPACT, Icons.Rounded.Insights, strings.impactTitle)
     )
 
     Column(
@@ -110,7 +113,7 @@ private fun HubTile(
     onClick: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = SakinaRadius.innerCard,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = modifier.clickable(onClick = onClick)
     ) {
@@ -151,7 +154,7 @@ fun ActivationScreen(
         GuideCard(topic = GuideTopic.ACTIVATION, lang = lang)
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -183,7 +186,7 @@ fun ActivationScreen(
                         strings.localizedTaskTitle(task.taskKey, task.title)
                     }
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SakinaRadius.innerCard,
                         color = if (doneToday) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                         else MaterialTheme.colorScheme.surfaceVariant,
                         modifier = Modifier
@@ -271,7 +274,7 @@ fun SosScreen(
     ) {
         GuideCard(topic = GuideTopic.SOS, lang = lang)
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f))
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -308,7 +311,7 @@ fun SosScreen(
         }
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -329,7 +332,7 @@ fun SosScreen(
                 }
                 if (answers.all { it.isNotBlank() }) {
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SakinaRadius.innerCard,
                         color = MaterialTheme.colorScheme.secondaryContainer
                     ) {
                         Row(
@@ -376,7 +379,7 @@ fun GratitudeScreen(
         GuideCard(topic = GuideTopic.GRATITUDE, lang = lang)
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -413,13 +416,13 @@ fun GratitudeScreen(
 
         if (entries.isNotEmpty()) {
             Card(
-                shape = RoundedCornerShape(24.dp),
+                shape = SakinaRadius.card,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(strings.gratitudeHistory, style = MaterialTheme.typography.titleMedium)
                     entries.take(10).forEach { entry ->
-                        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Surface(shape = SakinaRadius.innerCard, color = MaterialTheme.colorScheme.surfaceVariant) {
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(12.dp),
                                 verticalAlignment = Alignment.CenterVertically,

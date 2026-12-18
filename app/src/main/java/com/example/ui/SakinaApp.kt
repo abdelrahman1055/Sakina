@@ -67,6 +67,7 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.LockScreen
 import com.example.ui.screens.LowMoodCareDialog
 import com.example.ui.screens.MoodScreen
+import com.example.ui.screens.ExerciseImpactScreen
 import com.example.ui.screens.MedicationLogScreen
 import com.example.ui.screens.PmrScreen
 import com.example.ui.screens.SafetyPlanScreen
@@ -229,6 +230,7 @@ fun SakinaApp(
                             SakinaDestination.ASSESSMENTS -> strings.assessmentsTitle
                             SakinaDestination.SAFETY_PLAN -> strings.safetyPlanTitle
                             SakinaDestination.MEDS_LOG -> strings.medsLogTitle
+                            SakinaDestination.EXERCISE_IMPACT -> strings.impactTitle
                             SakinaDestination.SETTINGS -> strings.settingsTitle
                         }
 
@@ -471,6 +473,10 @@ fun SakinaApp(
                                             contacts = uiState.settings.safetyContacts,
                                             professionals = uiState.settings.safetyProfessionals,
                                             onSave = viewModel::saveSafetyPlan
+                                        )
+
+                                        SakinaDestination.EXERCISE_IMPACT -> ExerciseImpactScreen(
+                                            strings = strings
                                         )
 
                                         SakinaDestination.MEDS_LOG -> MedicationLogScreen(

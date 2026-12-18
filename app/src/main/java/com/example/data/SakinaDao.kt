@@ -171,6 +171,22 @@ interface SakinaDao {
     @Query("DELETE FROM medication_doses")
     suspend fun clearMedicationDoses()
 
+    // Exercise effect (before / after mood)
+    @Query("SELECT * FROM exercise_sessions ORDER BY startedAt DESC")
+    fun observeExerciseSessions(): Flow<List<ExerciseSession>>
+
+    @Query("SELECT * FROM exercise_sessions ORDER BY startedAt DESC")
+    suspend fun getAllExerciseSessionsOnce(): List<ExerciseSession>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertExerciseSession(session: ExerciseSession): Long
+
+    @Update
+    suspend fun updateExerciseSession(session: ExerciseSession)
+
+    @Query("DELETE FROM exercise_sessions")
+    suspend fun clearExerciseSessions()
+
     @Transaction
     suspend fun importBundleTransaction(
         replaceExisting: Boolean,

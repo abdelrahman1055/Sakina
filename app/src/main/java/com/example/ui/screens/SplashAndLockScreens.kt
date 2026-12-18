@@ -63,6 +63,7 @@ import com.example.R
 import com.example.data.OnboardingGoal
 import com.example.i18n.SakinaStrings
 import kotlinx.coroutines.delay
+import com.example.ui.theme.SakinaRadius
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -88,7 +89,7 @@ fun SplashDisclaimerScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(24.dp)
+            shape = SakinaRadius.card
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -101,7 +102,7 @@ fun SplashDisclaimerScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(150.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(SakinaRadius.innerCard)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(
@@ -130,7 +131,7 @@ fun SplashDisclaimerScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 Surface(
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -207,7 +208,7 @@ fun SplashDisclaimerScreen(
                         .fillMaxWidth()
                         .height(54.dp)
                         .testTag("splash_continue_button"),
-                    shape = RoundedCornerShape(16.dp)
+                    shape = SakinaRadius.innerCard
                 ) {
                     Text(text = strings.continueBtn, style = MaterialTheme.typography.labelLarge)
                 }
@@ -256,7 +257,7 @@ fun LockScreen(
         Card(
             modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            shape = RoundedCornerShape(24.dp)
+            shape = SakinaRadius.card
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),

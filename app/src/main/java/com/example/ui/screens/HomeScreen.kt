@@ -55,6 +55,7 @@ import com.example.domain.RecommendationCategory
 import com.example.domain.RecommendationTarget
 import com.example.ui.viewmodel.SakinaDestination
 import com.example.ui.viewmodel.SakinaUiState
+import com.example.ui.theme.SakinaRadius
 
 private data class HomeTileItem(
     val tag: String,
@@ -123,7 +124,7 @@ fun HomeScreen(
     ) {
         // Hero Banner Card
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column {
@@ -228,7 +229,7 @@ fun HomeScreen(
                     RecommendationCategory.POSITIVE -> MaterialTheme.colorScheme.surfaceVariant
                 }
                 Card(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = SakinaRadius.card,
                     colors = CardDefaults.cardColors(containerColor = containerColor),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -265,7 +266,7 @@ fun HomeScreen(
                         )
                         rec.items.forEach { item ->
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = SakinaRadius.innerCard,
                                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -313,7 +314,7 @@ fun HomeScreen(
 
         // Insights & Patterns Card (Offline engine)
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             modifier = Modifier.fillMaxWidth().testTag("home_insights_card")
         ) {
@@ -334,7 +335,7 @@ fun HomeScreen(
                 } else {
                     uiState.insights.forEach { insight ->
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
@@ -357,7 +358,7 @@ fun HomeScreen(
 
         // Quick Summary
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -405,7 +406,7 @@ private fun QuickTile(
     onClick: () -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(16.dp),
+        shape = SakinaRadius.innerCard,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = modifier.clickable(onClick = onClick)
     ) {

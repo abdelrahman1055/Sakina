@@ -62,6 +62,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.ui.theme.SakinaRadius
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -176,7 +177,7 @@ fun SettingsScreen(
     ) {
         // Language & Theme
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -215,7 +216,7 @@ fun SettingsScreen(
 
         // Gentle Reminders (4 categories)
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -346,7 +347,7 @@ fun SettingsScreen(
 
         // Privacy, PIN, Biometrics, Screenshots, Notifs, Encrypted Backup & Delete
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -461,7 +462,7 @@ fun SettingsScreen(
 
         // Medical Disclaimer, Privacy Policy & About App
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

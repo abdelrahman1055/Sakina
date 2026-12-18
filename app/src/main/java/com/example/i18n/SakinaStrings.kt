@@ -364,6 +364,15 @@ interface SakinaStrings {
     val stateRetry: String
     val safetyPlanEmptyHint: String
     val medsWeekEmpty: String
+    val moodPromptBefore: String
+    val moodPromptAfter: String
+    val moodPromptBetterTemplate: String
+    val moodPromptSame: String
+    val moodPromptHeavier: String
+    val impactTitle: String
+    val impactSubtitle: String
+    val impactEmpty: String
+    val impactSessionsTemplate: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -734,6 +743,15 @@ object Localization {
         override val stateRetry = "جرّب تاني"
         override val safetyPlanEmptyHint = "لسه فاضية. املاها وإنت هادي، وهتلاقيها جاهزة لما تحتاجها."
         override val medsWeekEmpty = "لسه مفيش جرعات مسجلة. أول ما تسجل جرعة، الأسبوع هيبان هنا."
+        override val moodPromptBefore = "قبل ما تبدأ… إزاي حاسس دلوقتي؟"
+        override val moodPromptAfter = "خلصت؟ إزاي حاسس دلوقتي؟"
+        override val moodPromptBetterTemplate = "أحسن من قبله بـ %d"
+        override val moodPromptSame = "زي ما كنت"
+        override val moodPromptHeavier = "حسّيت إنه تقل شوية"
+        override val impactTitle = "أي تمرين بينفع معاك"
+        override val impactSubtitle = "الأرقام دي من قراياتك إنت، مش كلام عام. كل مرة تدّي قراية قبل التمرين وبعده، الصورة تبقى أوضح."
+        override val impactEmpty = "لسه مفيش قرايات. جرّب أي تمرين واقرا مزاجك قبله وبعده."
+        override val impactSessionsTemplate = "%d مرة"
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -1100,6 +1118,15 @@ object Localization {
         override val stateRetry = "Try again"
         override val safetyPlanEmptyHint = "Still empty. Fill it in while you are calm, so it is ready when you need it."
         override val medsWeekEmpty = "No doses logged yet. Once you log one, the week shows up here."
+        override val moodPromptBefore = "Before you start, how do you feel right now?"
+        override val moodPromptAfter = "Done. How do you feel right now?"
+        override val moodPromptBetterTemplate = "%d better than before"
+        override val moodPromptSame = "About the same"
+        override val moodPromptHeavier = "It felt a bit heavier"
+        override val impactTitle = "Which exercises work for you"
+        override val impactSubtitle = "These numbers come from your own readings, not general advice. Every before and after reading makes the picture clearer."
+        override val impactEmpty = "No readings yet. Try any exercise and rate how you feel before and after."
+        override val impactSessionsTemplate = "%d times"
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

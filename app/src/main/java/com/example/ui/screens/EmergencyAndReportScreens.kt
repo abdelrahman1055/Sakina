@@ -51,6 +51,7 @@ import com.example.domain.ReportExporter
 import com.example.domain.WellnessInsight
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.theme.SakinaRadius
 
 @Composable
 fun EmergencyScreen(
@@ -73,7 +74,7 @@ fun EmergencyScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -117,14 +118,14 @@ fun EmergencyScreen(
         }
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(country.countryName, style = MaterialTheme.typography.titleMedium)
                 country.lines.forEach { line ->
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SakinaRadius.innerCard,
                         color = MaterialTheme.colorScheme.surfaceVariant
                     ) {
                         Row(
@@ -192,7 +193,7 @@ fun WeeklyReportScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -237,7 +238,7 @@ fun WeeklyReportScreen(
                 StatBox(strings.topTags, activeSummary.topTags, Modifier.fillMaxWidth())
 
                 if (activeSummary.assessmentLines.isNotEmpty()) {
-                    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Surface(shape = SakinaRadius.innerCard, color = MaterialTheme.colorScheme.surfaceVariant) {
                         Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(strings.reportAssessmentsTitle, style = MaterialTheme.typography.titleMedium)
                             activeSummary.assessmentLines.forEach { line ->
@@ -248,7 +249,7 @@ fun WeeklyReportScreen(
                 }
 
                 if (activeSummary.insightLines.isNotEmpty()) {
-                    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Surface(shape = SakinaRadius.innerCard, color = MaterialTheme.colorScheme.surfaceVariant) {
                         Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(strings.insightsTitle, style = MaterialTheme.typography.titleMedium)
                             activeSummary.insightLines.forEach { line ->
@@ -301,7 +302,7 @@ fun WeeklyReportScreen(
 @Composable
 private fun StatBox(label: String, value: String, modifier: Modifier = Modifier) {
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = SakinaRadius.innerCard,
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = modifier
     ) {

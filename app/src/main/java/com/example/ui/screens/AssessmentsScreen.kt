@@ -57,6 +57,7 @@ import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.AssessmentTrendChart
 import org.json.JSONArray
+import com.example.ui.theme.SakinaRadius
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -229,7 +230,7 @@ fun AssessmentsScreen(
                 }
 
                 Card(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = SakinaRadius.card,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(
@@ -246,7 +247,7 @@ fun AssessmentsScreen(
                         }
                         if (def.isProvisionalInstruction) {
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = SakinaRadius.innerCard,
                                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)
                             ) {
                                 Text(
@@ -317,7 +318,7 @@ fun AssessmentsScreen(
 
                 allTests.forEach { def ->
                     Card(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SakinaRadius.innerCard,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -378,7 +379,7 @@ fun AssessmentsScreen(
                     else history.filter { it.type == selectedFilterType }
 
                     Card(
-                        shape = RoundedCornerShape(24.dp),
+                        shape = SakinaRadius.card,
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                     ) {
                         Column(
@@ -422,7 +423,7 @@ fun AssessmentsScreen(
                                     SelfAssessmentsCatalog.getDefinition(AssessmentType.valueOf(item.type), lang, context).title
                                 }.getOrDefault(item.type)
                                 Surface(
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = SakinaRadius.innerCard,
                                     color = MaterialTheme.colorScheme.surfaceVariant
                                 ) {
                                     Row(
@@ -462,7 +463,7 @@ private fun AssessmentResultCard(
     val context = LocalContext.current
 
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = SakinaRadius.card,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.testTag("assessment_result_card")
     ) {
@@ -489,7 +490,7 @@ private fun AssessmentResultCard(
 
             if (eval.immediateItem9Alert) {
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f),
                     modifier = Modifier.fillMaxWidth().testTag("phq9_item9_support_banner")
                 ) {
@@ -504,7 +505,7 @@ private fun AssessmentResultCard(
 
             if (!eval.unofficialNote.isNullOrBlank()) {
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -526,7 +527,7 @@ private fun AssessmentResultCard(
 
             if (definition.citation.isNotBlank()) {
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     modifier = Modifier.fillMaxWidth()
                 ) {

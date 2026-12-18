@@ -33,6 +33,7 @@ import com.example.i18n.SakinaStrings
 import com.example.ui.components.SakinaEmptyState
 import java.util.Calendar
 import java.util.Locale
+import com.example.ui.theme.SakinaRadius
 
 /**
  * سجل الدوا: one tap per dose, and a plain seven-day view of what he took.
@@ -59,7 +60,7 @@ fun MedicationLogScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -112,7 +113,7 @@ fun MedicationLogScreen(
         }
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

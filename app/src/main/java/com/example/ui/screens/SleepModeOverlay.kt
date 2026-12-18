@@ -36,6 +36,7 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.example.ui.theme.SakinaRadius
 
 @Composable
 fun SleepModeOverlay(
@@ -124,7 +125,7 @@ fun SleepModeOverlay(
             Spacer(modifier = Modifier.height(34.dp))
             OutlinedButton(
                 onClick = onExit,
-                shape = RoundedCornerShape(16.dp),
+                shape = SakinaRadius.innerCard,
                 modifier = Modifier.height(48.dp).testTag("sleep_mode_exit_btn")
             ) {
                 Text(strings.exitSleepMode, color = dimText)

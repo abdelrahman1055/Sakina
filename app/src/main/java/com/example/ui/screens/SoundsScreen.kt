@@ -68,6 +68,7 @@ import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.example.ui.theme.SakinaRadius
 
 @Composable
 fun SoundsScreen(
@@ -123,7 +124,7 @@ fun SoundsScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -186,7 +187,7 @@ fun SoundsScreen(
         }
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -259,7 +260,7 @@ fun SoundsScreen(
 
         // Saved Custom Sound Mix Presets
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -288,7 +289,7 @@ fun SoundsScreen(
                 } else {
                     soundPresets.forEach { preset ->
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier.fillMaxWidth().testTag("sound_preset_${preset.id}")
                         ) {
@@ -322,7 +323,7 @@ fun SoundsScreen(
         if (lastError != null) {
             Surface(
                 color = MaterialTheme.colorScheme.errorContainer,
-                shape = RoundedCornerShape(16.dp),
+                shape = SakinaRadius.innerCard,
                 modifier = Modifier.fillMaxWidth().testTag("sounds_error_banner")
             ) {
                 Row(
@@ -383,7 +384,7 @@ fun SoundsScreen(
 
         Surface(
             color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
-            shape = RoundedCornerShape(16.dp),
+            shape = SakinaRadius.innerCard,
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -453,7 +454,7 @@ private fun SoundGroupCard(
     onVolumeChange: (String, Float) -> Unit
 ) {
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = SakinaRadius.card,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -462,7 +463,7 @@ private fun SoundGroupCard(
                 val isActive = audioState.activeTracks.containsKey(track.id)
                 val vol = audioState.activeTracks[track.id] ?: 0.45f
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
                     else MaterialTheme.colorScheme.surfaceVariant
                 ) {

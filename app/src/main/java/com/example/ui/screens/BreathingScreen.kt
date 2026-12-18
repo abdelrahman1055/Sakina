@@ -63,6 +63,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.ExerciseMoodPrompt
 import com.example.ui.viewmodel.BreathingPattern
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -71,6 +72,7 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import com.example.ui.theme.SakinaRadius
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -164,9 +166,10 @@ fun BreathingScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.BREATHING, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "breathing", strings = strings)
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(

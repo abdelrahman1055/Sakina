@@ -105,3 +105,14 @@ data class MedicationDose(
     val taken: Boolean,
     val recordedAt: Long = System.currentTimeMillis()
 )
+
+/** One run of one exercise, with how he felt before and after. Delta = before - after. */
+@Entity(tableName = "exercise_sessions")
+data class ExerciseSession(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val exerciseId: String,
+    val startedAt: Long = System.currentTimeMillis(),
+    val beforeScore: Int,
+    val afterScore: Int? = null,
+    val finishedAt: Long? = null
+)

@@ -50,6 +50,7 @@ import com.example.ui.components.MoodAnxietyChart
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.example.ui.theme.SakinaRadius
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -107,7 +108,7 @@ fun MoodScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -132,7 +133,7 @@ fun MoodScreen(
                         val selected = selectedMood == score
                         Surface(
                             onClick = { selectedMood = score },
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = if (selected) MaterialTheme.colorScheme.primaryContainer
                             else MaterialTheme.colorScheme.surfaceVariant,
                             border = if (selected) androidx.compose.foundation.BorderStroke(
@@ -265,7 +266,7 @@ fun MoodScreen(
 
         // Mood & Anxiety Chart
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -284,7 +285,7 @@ fun MoodScreen(
         // Recent Entries with Edit & Delete
         if (moods.isNotEmpty()) {
             Card(
-                shape = RoundedCornerShape(24.dp),
+                shape = SakinaRadius.card,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -292,7 +293,7 @@ fun MoodScreen(
                     moods.take(15).forEach { entry ->
                         val emoji = emojis.firstOrNull { it.first == entry.moodScore }?.second ?: "😐"
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier.fillMaxWidth().testTag("mood_entry_${entry.id}")
                         ) {

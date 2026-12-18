@@ -52,6 +52,7 @@ import com.example.ui.components.SleepBarChart
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.example.ui.theme.SakinaRadius
 
 @Composable
 fun SleepScreen(
@@ -114,7 +115,7 @@ fun SleepScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -268,7 +269,7 @@ fun SleepScreen(
 
         // Sleep Chart Card (Weekly & Monthly)
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -306,14 +307,14 @@ fun SleepScreen(
         // Recent Sleep Logs with Edit & Delete
         if (sleepEntries.isNotEmpty()) {
             Card(
-                shape = RoundedCornerShape(24.dp),
+                shape = SakinaRadius.card,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(strings.recentEntries, style = MaterialTheme.typography.titleLarge)
                     sleepEntries.take(15).forEach { entry ->
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier.fillMaxWidth().testTag("sleep_entry_${entry.id}")
                         ) {

@@ -50,11 +50,13 @@ import com.example.data.WorryEntry
 import com.example.domain.CognitiveDistortions
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.ExerciseMoodPrompt
 import com.example.ui.components.GuideCard
 import com.example.ui.components.GuideTopic
 import kotlinx.coroutines.delay
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.example.ui.theme.SakinaRadius
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -109,9 +111,10 @@ fun CbtScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.CBT, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "cbt", strings = strings)
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -163,7 +166,7 @@ fun CbtScreen(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = SakinaRadius.innerCard,
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -253,7 +256,7 @@ fun CbtScreen(
         }
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -268,14 +271,14 @@ fun CbtScreen(
 
         if (records.isNotEmpty()) {
             Card(
-                shape = RoundedCornerShape(24.dp),
+                shape = SakinaRadius.card,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(strings.cbtPastRecords, style = MaterialTheme.typography.titleMedium)
                     records.take(12).forEach { rec ->
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Row(
@@ -369,9 +372,10 @@ fun WorryTimeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GuideCard(topic = GuideTopic.WORRY, lang = lang)
+        ExerciseMoodPrompt(exerciseId = "worry", strings = strings)
 
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
@@ -469,13 +473,13 @@ fun WorryTimeScreen(
 
         if (worries.isNotEmpty()) {
             Card(
-                shape = RoundedCornerShape(24.dp),
+                shape = SakinaRadius.card,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     worries.take(12).forEach { w ->
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant
                         ) {
                             Row(

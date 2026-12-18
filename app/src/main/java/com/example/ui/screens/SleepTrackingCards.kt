@@ -53,6 +53,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.example.ui.theme.SakinaRadius
 
 /**
  * Microphone sleep tracker card: measures how loud the room is and turns that into
@@ -132,7 +133,7 @@ fun MicSleepCard(strings: SakinaStrings, lang: AppLanguage) {
     }
 
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = SakinaRadius.card,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(
@@ -208,7 +209,7 @@ fun MicSleepCard(strings: SakinaStrings, lang: AppLanguage) {
 fun HealthConnectSleepCard(strings: SakinaStrings) {
     if (!HealthConnectSleep.isSupported()) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -248,7 +249,7 @@ private fun HealthConnectSleepCardBody(strings: SakinaStrings) {
     }
 
     Card(
-        shape = RoundedCornerShape(24.dp),
+        shape = SakinaRadius.card,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(
