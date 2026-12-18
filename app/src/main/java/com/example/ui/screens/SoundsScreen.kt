@@ -123,8 +123,8 @@ fun SoundsScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
-        ExerciseMoodPrompt(exerciseId = "sounds", strings = strings)
     ) {
+        ExerciseMoodPrompt(exerciseId = "sounds", strings = strings)
         Card(
             shape = SakinaRadius.card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
