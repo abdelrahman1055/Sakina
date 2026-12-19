@@ -162,18 +162,18 @@ fun SakinaDatabaseBlockedScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(SakinaSpacing.lg)
+            .padding(SakinaSpacing.xxl)
             .testTag("db_blocked_screen"),
         contentAlignment = Alignment.Center
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
-            shape = RoundedCornerShape(SakinaRadius.lg)
+            shape = RoundedCornerShape(SakinaRadius.l)
         ) {
             Column(
-                modifier = Modifier.padding(SakinaSpacing.lg),
-                verticalArrangement = Arrangement.spacedBy(SakinaSpacing.md)
+                modifier = Modifier.padding(SakinaSpacing.xxl),
+                verticalArrangement = Arrangement.spacedBy(SakinaSpacing.m)
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Lock,
