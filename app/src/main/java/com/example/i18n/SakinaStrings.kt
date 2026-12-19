@@ -383,6 +383,9 @@ interface SakinaStrings {
     val storyMinutesTemplate: String
     val storyAudioPending: String
     val storyGoodNight: String
+    val dbUnsafeTitle: String
+    val dbUnsafeBody: String
+    val dbUnsafeRetry: String
 
     fun localizedTaskTitle(taskKey: String, fallback: String): String =
         defaultTaskPairs.firstOrNull { it.first == taskKey }?.second ?: fallback
@@ -653,7 +656,7 @@ object Localization {
         override val reminderAddTime = "زوّد وقت"
         override val saveReminders = "احفظ التذكيرات"
         override val privacyTitle = "الخصوصية والأمان"
-        override val privacySub = "كل بياناتك متسجلة محلياً ومشفّرة على موبايلك إنت بس. مفيش إنترنت ومفيش أي تتبع."
+        override val privacySub = "بياناتك بتتخزن على تليفونك إنت بس، وقاعدة البيانات متشفرة. مفيش حساب ومفيش تتبع، ومفيش حاجة بتطلع من الجهاز."
         override val setPinLabel = "رمز القفل (4 لـ 6 أرقام)"
         override val setPinBtn = "احفظ الرمز"
         override val clearPinBtn = "الغي القفل"
@@ -677,7 +680,7 @@ object Localization {
         override val confirmDelete = "أيوة، امسح الكل"
         override val cancel = "إلغاء"
         override val privacyPolicyTitle = "سياسة الخصوصية"
-        override val privacyPolicyBody = "تطبيق سكينة يشتغل 100% بدون إنترنت، ويحفظ كل بياناتك محلياً داخل قاعدة بيانات مشفّرة على جهازك فقط من غير أي تتبع أو إعلانات."
+        override val privacyPolicyBody = "سكينة بتشتغل على تليفونك بس: مفيش حساب، ومفيش سيرفرات، ومفيش تتبع ولا إعلانات، وقاعدة البيانات متشفرة على الجهاز. خلي بالك من حاجة واحدة: النسخة الاحتياطية بتتشفر لما تحط باسورد، ولو صدّرتها من غير باسورد بتطلع ملف JSON عادي، فالملف ده لازم يتحفظ في مكان أمين."
         override val aboutAppTitle = "عن التطبيق"
         override val backLabel = "رجوع"
         override val audioTest = "تجربة الصوت"
@@ -772,6 +775,9 @@ object Localization {
         override val storyMinutesTemplate = "%d دقايق"
         override val storyAudioPending = "التسجيل الصوتي لسه مجاش. اقراها دلوقتي، وأول ما يوصل التسجيل هيبقى هنا."
         override val storyGoodNight = "تصبح على خير."
+        override val dbUnsafeTitle = "مش قادرين نأمّن بياناتك"
+        override val dbUnsafeBody = "قاعدة بياناتك القديمة لسه موجودة على تليفونك زي ما هي، بس تحويلها لقاعدة مشفرة مكمّلش. سكينة مش هتشتغل على نسخة غير مشفرة ومش هتكتب أي بيانات جديدة، عشان مفيش حاجة تتلخبط. اقفل التطبيق وافتحه تاني، ولو المشكلة فضلت متعملش أي حاجة قبل ما تاخد نسخة من بياناتك."
+        override val dbUnsafeRetry = "جرب تاني"
     }
 
     private object EnSakinaStrings : SakinaStrings {
@@ -1038,7 +1044,7 @@ object Localization {
         override val reminderAddTime = "Add a time"
         override val saveReminders = "Save Reminders"
         override val privacyTitle = "Privacy & Security"
-        override val privacySub = "All personal data is stored locally and encrypted on your device. Zero internet, zero tracking."
+        override val privacySub = "Your data lives on your phone only, and the database is encrypted. No account, no tracking, nothing leaves the device."
         override val setPinLabel = "PIN Lock (4-6 digits)"
         override val setPinBtn = "Set PIN"
         override val clearPinBtn = "Remove Lock"
@@ -1062,7 +1068,7 @@ object Localization {
         override val confirmDelete = "Delete Everything"
         override val cancel = "Cancel"
         override val privacyPolicyTitle = "Privacy Policy"
-        override val privacyPolicyBody = "Sakina operates 100% offline. All personal records are stored locally in an encrypted database on your device with zero servers, zero ads, and zero tracking."
+        override val privacyPolicyBody = "Sakina runs on your phone only: no account, no servers, no tracking and no ads, and the database is encrypted on the device. One thing to know: a backup is encrypted when you set a password; exported without one it is plain JSON, so keep that file somewhere safe."
         override val aboutAppTitle = "About the App"
         override val backLabel = "Back"
         override val audioTest = "Test sound"
@@ -1157,6 +1163,9 @@ object Localization {
         override val storyMinutesTemplate = "%d min"
         override val storyAudioPending = "The voice recording is not here yet. You can read it now; it will appear here once recorded."
         override val storyGoodNight = "Good night."
+        override val dbUnsafeTitle = "We cannot secure your data"
+        override val dbUnsafeBody = "Your old database is still on your phone exactly as it was, but converting it to an encrypted one did not finish. Sakina will not run on an unencrypted store and will not write anything new, so nothing gets mixed up. Close the app and open it again, and if it keeps happening do not go further before you take a copy of your data."
+        override val dbUnsafeRetry = "Try again"
     }
 
     fun strings(lang: AppLanguage): SakinaStrings = when (lang) {

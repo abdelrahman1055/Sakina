@@ -1,7 +1,9 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -10,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Inbox
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -145,3 +148,53 @@ fun SakinaErrorState(
 
 /** Kept for the card shape used by most screens, so a change lands everywhere at once. */
 val SakinaCardShape = RoundedCornerShape(SakinaRadius.l)
+
+/**
+ * Shown when the old unencrypted database could not be converted. The app stays unusable on
+ * purpose: it must never write to an unencrypted store, so the only way forward is a retry.
+ */
+@Composable
+fun SakinaDatabaseBlockedScreen(
+    strings: SakinaStrings,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(SakinaSpacing.lg)
+            .testTag("db_blocked_screen"),
+        contentAlignment = Alignment.Center
+    ) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+            shape = RoundedCornerShape(SakinaRadius.lg)
+        ) {
+            Column(
+                modifier = Modifier.padding(SakinaSpacing.lg),
+                verticalArrangement = Arrangement.spacedBy(SakinaSpacing.md)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Lock,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                    modifier = Modifier.size(SakinaSize.inlineIcon)
+                )
+                Text(
+                    text = strings.dbUnsafeTitle,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onErrorContainer
+                )
+                Text(
+                    text = strings.dbUnsafeBody,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onErrorContainer
+                )
+                Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                    Text(strings.dbUnsafeRetry)
+                }
+            }
+        }
+    }
+}

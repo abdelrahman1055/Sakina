@@ -3,6 +3,7 @@ package com.example.ui
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.view.WindowManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -57,6 +58,9 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audio.SakinaAudioController
+import com.example.data.DatabaseSecurityState
+import com.example.data.SakinaDatabase
+import com.example.ui.components.SakinaDatabaseBlockedScreen
 import com.example.ui.screens.ActivationScreen
 import com.example.ui.screens.AssessmentsScreen
 import com.example.ui.screens.BreathingScreen
@@ -178,6 +182,8 @@ fun SakinaApp(
         }
     }
 
+    val dbSecurity by SakinaDatabase.securityState.collectAsStateWithLifecycle()
+
     CompositionLocalProvider(LocalLayoutDirection provides uiState.settings.language.layoutDirection) {
         SakinaTheme(
             themeMode = uiState.settings.themeMode,
@@ -189,6 +195,26 @@ fun SakinaApp(
                     .background(MaterialTheme.colorScheme.background)
             ) {
                 when {
+                    dbSecurity == DatabaseSecurityState.MIGRATION_FAILED -> {
+                        SakinaDatabaseBlockedScreen(
+                            strings = strings,
+                            onRetry = {
+                                if (SakinaDatabase.retrySecurityMigration(context)) {
+                                    // Restart the process so the view model opens the encrypted store.
+                                    val relaunch = context.packageManager
+                                        .getLaunchIntentForPackage(context.packageName)
+                                    if (relaunch != null) {
+                                        relaunch.addFlags(
+                                            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                        )
+                                        context.startActivity(relaunch)
+                                    }
+                                    Runtime.getRuntime().exit(0)
+                                }
+                            }
+                        )
+                    }
+
                     !uiState.isReady -> {
                         Box(modifier = Modifier.fillMaxSize())
                     }

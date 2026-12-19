@@ -8,6 +8,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import com.example.security.SakinaSecurity
 import kotlinx.coroutines.runBlocking
 import net.sqlcipher.database.SQLiteDatabase
@@ -39,6 +41,11 @@ abstract class SakinaDatabase : RoomDatabase() {
 
         @Volatile
         private var INSTANCE: SakinaDatabase? = null
+
+        private val _securityState = MutableStateFlow(DatabaseSecurityState.SECURE)
+
+        /** Readable before any instance exists, so the UI can block before touching data. */
+        val securityState: StateFlow<DatabaseSecurityState> = _securityState
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -139,20 +146,43 @@ abstract class SakinaDatabase : RoomDatabase() {
                 val passphrase = SakinaSecurity.getOrCreateDbPassphrase(appContext)
                 SQLiteDatabase.loadLibs(appContext)
 
-                val usePlainFallback = !migratePlainDbToEncryptedIfNeeded(appContext, passphrase)
-                val db = if (usePlainFallback) {
-                    Room.databaseBuilder(appContext, SakinaDatabase::class.java, PLAIN_DB_NAME)
+                val plainExists = appContext.getDatabasePath(PLAIN_DB_NAME).exists()
+                val secureExists = appContext.getDatabasePath(SECURE_DB_NAME).exists()
+                val migrationRan = if (plainExists && !secureExists) {
+                    migratePlainDbToEncryptedIfNeeded(appContext, passphrase)
+                } else {
+                    true
+                }
+                val state = DatabaseSecurity.resolve(
+                    plainDatabaseExists = plainExists && !secureExists,
+                    secureDatabaseExists = secureExists,
+                    migrationSucceeded = migrationRan
+                )
+                _securityState.value = state
+
+                val db = if (state == DatabaseSecurityState.SECURE) {
+                    Room.databaseBuilder(appContext, SakinaDatabase::class.java, SECURE_DB_NAME)
+                        .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
                         .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                         .build()
                 } else {
-                    Room.databaseBuilder(appContext, SakinaDatabase::class.java, SECURE_DB_NAME)
-                        .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
+                    // Never run on the plaintext file. The app shows a blocking message instead,
+                    // and the old unencrypted database stays untouched on disk for recovery.
+                    Log.e(TAG, "Encrypted store unavailable; refusing to write to the plaintext database")
+                    Room.inMemoryDatabaseBuilder(appContext, SakinaDatabase::class.java)
                         .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                         .build()
                 }
                 INSTANCE = db
                 db
             }
+        }
+
+        /** Drops the blocked in-memory instance and tries the encrypted migration again. */
+        fun retrySecurityMigration(context: Context): Boolean {
+            synchronized(this) { INSTANCE = null }
+            runCatching { getInstance(context.applicationContext) }
+            return _securityState.value == DatabaseSecurityState.SECURE
         }
 
         /**
@@ -189,6 +219,7 @@ abstract class SakinaDatabase : RoomDatabase() {
                     val tasks = oldDao.getAllTasksOnce()
                     val assessments = oldDao.getAllAssessmentsOnce()
                     val presets = oldDao.getAllSoundPresetsOnce()
+                    val doses = oldDao.getAllMedicationDosesOnce()
 
                     newDao.importBundleTransaction(
                         replaceExisting = true,
@@ -199,7 +230,7 @@ abstract class SakinaDatabase : RoomDatabase() {
                         gratitude = gratitude,
                         assessments = assessments,
                         presets = presets,
-                        doses = emptyList()
+                        doses = doses
                     )
                     tasks.forEach { newDao.insertTask(it) }
 
@@ -210,6 +241,7 @@ abstract class SakinaDatabase : RoomDatabase() {
                     check(newDao.getAllGratitudeOnce().size == gratitude.size) { "Gratitude count mismatch" }
                     check(newDao.getAllTasksOnce().size == tasks.size) { "Task count mismatch" }
                     check(newDao.getAllAssessmentsOnce().size == assessments.size) { "Assessment count mismatch" }
+                    check(newDao.getAllMedicationDosesOnce().size == doses.size) { "Dose count mismatch" }
                 }
 
                 oldDb.close()
