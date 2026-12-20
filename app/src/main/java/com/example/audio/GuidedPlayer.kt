@@ -24,6 +24,7 @@ object GuidedPlayer {
     val state: StateFlow<GuidedState> = _state
 
     fun toggle(context: Context, session: GuidedSession) {
+        if (!GuidedSessions.AUDIO_READY) return
         val current = player
         if (current != null && _state.value.sessionId == session.id) {
             runCatching {
@@ -41,6 +42,7 @@ object GuidedPlayer {
     }
 
     fun play(context: Context, session: GuidedSession) {
+        if (!GuidedSessions.AUDIO_READY) return
         stop()
         // A guided voice and the tone bed together sound muddy, so the mixer steps aside.
         runCatching { SakinaAudioController.stopAll(context) }

@@ -199,9 +199,11 @@ fun SettingsScreen(
                 Text(strings.themeLabel, style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(
+                        SakinaThemeMode.CALM_LIGHT to strings.themeLight,
                         SakinaThemeMode.MIDNIGHT_BLUE to strings.themeMidnight,
-                        SakinaThemeMode.TWILIGHT_PURPLE to strings.themeTwilight,
-                        SakinaThemeMode.CALM_LIGHT to strings.themeLight
+                        SakinaThemeMode.AMOLED_BLACK to strings.themeAmoled,
+                        SakinaThemeMode.WARM_NIGHT to strings.themeWarm,
+                        SakinaThemeMode.TWILIGHT_PURPLE to strings.themeTwilight
                     ).forEach { (mode, label) ->
                         FilterChip(
                             selected = settings.themeMode == mode,

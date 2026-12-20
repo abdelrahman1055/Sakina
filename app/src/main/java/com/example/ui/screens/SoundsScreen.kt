@@ -132,7 +132,7 @@ fun SoundsScreen(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(strings.guidedTitle, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    text = strings.guidedSubtitle,
+                    text = if (GuidedSessions.AUDIO_READY) strings.guidedSubtitle else strings.guidedComingSoon,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -166,13 +166,22 @@ fun SoundsScreen(
                                 )
                             }
                         }
-                        FilledTonalButton(
-                            onClick = { GuidedPlayer.toggle(context, session) },
-                            modifier = Modifier.testTag("guided_${session.id}")
-                        ) {
+                        if (GuidedSessions.AUDIO_READY) {
+                            FilledTonalButton(
+                                onClick = { GuidedPlayer.toggle(context, session) },
+                                modifier = Modifier.testTag("guided_${session.id}")
+                            ) {
+                                Text(
+                                    if (isThis && guidedState.isPlaying) strings.pause else strings.play,
+                                    maxLines = 1
+                                )
+                            }
+                        } else {
                             Text(
-                                if (isThis && guidedState.isPlaying) strings.pause else strings.play,
-                                maxLines = 1
+                                strings.guidedSoonChip,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.testTag("guided_coming_${session.id}")
                             )
                         }
                     }

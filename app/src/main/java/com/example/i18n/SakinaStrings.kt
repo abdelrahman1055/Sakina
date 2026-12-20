@@ -249,6 +249,10 @@ interface SakinaStrings {
     val themeMidnight: String
     val themeTwilight: String
     val themeLight: String
+    val themeAmoled: String
+    val themeWarm: String
+    val guidedComingSoon: String
+    val guidedSoonChip: String
     val remindersTitle: String
     val remindersSub: String
     val remBedtime: String
@@ -545,6 +549,8 @@ object Localization {
         override val stop = "وقّف"
         override val soundMixerTitle = "مازج الأصوات الهادية"
         override val guidedTitle = "جلسات بصوت حقيقي"
+        override val guidedComingSoon = "التسجيلات دي هتكون بصوتي أنا. لسه بتتسجل، وأول ما توصل هتلاقيها هنا."
+        override val guidedSoonChip = "قريب"
         override val guidedSubtitle = "صوت بشري بيوجهك خطوة خطوة، مش نغمات. كلهم بنفس الجودة ومفيش طقطقة."
         override val soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض."
         override val stopAll = "وقّف الكل"
@@ -672,6 +678,8 @@ object Localization {
         override val themeMidnight = "أزرق ليلي غامق (افتراضي)"
         override val themeTwilight = "بنفسجي هادي"
         override val themeLight = "نهاري ناعم"
+        override val themeAmoled = "أسود كامل (أوفر)"
+        override val themeWarm = "ليلي دافي للقراية"
         override val remindersTitle = "تذكيرات لطيفة"
         override val remindersSub = "من غير إزعاج. تذكير الدوا بيفكرك بس بميعاد الدوا اللي كاتبهولك الدكتور من غير أي توصية مننا."
         override val remBedtime = "ميعاد النوم"
@@ -964,6 +972,8 @@ object Localization {
         override val stop = "Stop"
         override val soundMixerTitle = "Calm Sound Mixer"
         override val guidedTitle = "Guided voice sessions"
+        override val guidedComingSoon = "These will be in my own voice. They are still being recorded and will appear here when they arrive."
+        override val guidedSoonChip = "Soon"
         override val guidedSubtitle = "A real voice walking you through it, not tones. Same quality across all of them."
         override val soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease."
         override val stopAll = "Stop All"
@@ -1091,6 +1101,8 @@ object Localization {
         override val themeMidnight = "Midnight Blue Dark (Default)"
         override val themeTwilight = "Soft Purple Twilight"
         override val themeLight = "Calm Soft Light"
+        override val themeAmoled = "True Black (AMOLED)"
+        override val themeWarm = "Warm Night Reading"
         override val remindersTitle = "Gentle Reminders"
         override val remindersSub = "No annoying alerts. Medication reminder only reminds you of what your doctor prescribed."
         override val remBedtime = "Bedtime"

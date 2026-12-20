@@ -12,7 +12,9 @@ import androidx.compose.ui.unit.dp
 enum class SakinaThemeMode {
     MIDNIGHT_BLUE,
     TWILIGHT_PURPLE,
-    CALM_LIGHT
+    CALM_LIGHT,
+    AMOLED_BLACK,
+    WARM_NIGHT
 }
 
 private val MidnightColorScheme = darkColorScheme(
@@ -80,6 +82,50 @@ private val CalmLightColorScheme = lightColorScheme(
     onErrorContainer = Color(0xFF7F1D1D)
 )
 
+private val AmoledColorScheme = darkColorScheme(
+    primary = AmoledPrimary,
+    onPrimary = Color(0xFF1A1033),
+    primaryContainer = AmoledPrimaryContainer,
+    onPrimaryContainer = Color(0xFFEDE8FF),
+    secondary = AmoledSecondary,
+    onSecondary = Color(0xFF00201C),
+    secondaryContainer = AmoledSecondaryContainer,
+    onSecondaryContainer = Color(0xFF8FF3E6),
+    tertiary = Color(0xFFA9B6FF),
+    background = AmoledBg,
+    onBackground = AmoledText,
+    surface = AmoledSurface,
+    onSurface = AmoledText,
+    surfaceVariant = AmoledSurfaceElevated,
+    onSurfaceVariant = AmoledMuted,
+    outline = AmoledOutline,
+    error = Color(0xFFFCA5A5),
+    errorContainer = Color(0xFF3A1414),
+    onErrorContainer = Color(0xFFFCA5A5)
+)
+
+private val WarmNightColorScheme = darkColorScheme(
+    primary = WarmPrimary,
+    onPrimary = Color(0xFF2A1C08),
+    primaryContainer = WarmPrimaryContainer,
+    onPrimaryContainer = Color(0xFFF0DFC4),
+    secondary = WarmSecondary,
+    onSecondary = Color(0xFF1B2417),
+    secondaryContainer = WarmSecondaryContainer,
+    onSecondaryContainer = Color(0xFFC9D6BC),
+    tertiary = Color(0xFFC9A88A),
+    background = WarmBg,
+    onBackground = WarmText,
+    surface = WarmSurface,
+    onSurface = WarmText,
+    surfaceVariant = WarmSurfaceElevated,
+    onSurfaceVariant = WarmMuted,
+    outline = WarmOutline,
+    error = Color(0xFFE0A48F),
+    errorContainer = Color(0xFF3D2620),
+    onErrorContainer = Color(0xFFE8BCA9)
+)
+
 val SakinaShapes = Shapes(
     small = RoundedCornerShape(16.dp),
     medium = RoundedCornerShape(16.dp),
@@ -97,6 +143,8 @@ fun SakinaTheme(
         SakinaThemeMode.MIDNIGHT_BLUE -> MidnightColorScheme
         SakinaThemeMode.TWILIGHT_PURPLE -> TwilightColorScheme
         SakinaThemeMode.CALM_LIGHT -> CalmLightColorScheme
+        SakinaThemeMode.AMOLED_BLACK -> AmoledColorScheme
+        SakinaThemeMode.WARM_NIGHT -> WarmNightColorScheme
     }
     val fontFamily = if (language == com.example.i18n.AppLanguage.AR) CairoFontFamily else PlusJakartaFontFamily
 

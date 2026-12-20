@@ -302,6 +302,34 @@ object AngerGuide {
                         ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: NHS, Get help with anger; American Psychological Association, Control anger before it controls you."
+                    ),
+                    GuideRead(
+                        id = "anger_cant_leave",
+                        titleAr = "لما مفيش خروج: الغضب في مكان مقفول",
+                        titleEn = "When you cannot leave: anger in a closed room",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "أصعب مواقف الغضب هي اللي مش تقدر تخرج منها: اجتماع، عربية في زحمة، مطعم، أو مكان شغل قدام ناس.",
+                            "في الحالات دي الوقت المستقطع مش متاح بشكل كامل، فتحتاج نسخة مصغّرة منه: تهدي جسمك وإنت في مكانك، وتأجل الرد بدل ما تمنعه.",
+                            "أول حاجة: تنزّل النفس. شهيق قصير من الأنف وزفير طويل، من غير ما حد يلاحظ. جرب ٦ مرات. الزفير الأطول بيهدي أسرع من أي حاجة تانية.",
+                            "تاني حاجة: تمسك حاجة بسيطة بإيدك، أو تحط رجليك على الأرض وتشد شوية، أو تشرب ماية ببطء. الإحساس الجسمي بيرجعك للحاضر.",
+                            "تالت حاجة: جملة داخلية قصيرة: مش دلوقتي. هرد بعدين. الكلام ده مش ضعف، ده تنظيم. الرد وإنت في القمة غالبًا بيخسرك أكتر مما بيكسبك.",
+                            "رابع حاجة: لو حد بيسألك رأيك على طول، استخدم جملة تأجيل محترمة: خليني أفكر فيها وأرد عليك. أو: عايز أقرا التفاصيل قبل ما أقول رأيي.",
+                            "وبعد ما تخرج، اكتب الموقف في سجل الغضب. المرة الجاية هتعرف العلامات بدري أكتر، وتقدر تختار مكان وزمان أحسن للكلام.",
+                            "ولو بقيت بتتجنب اجتماعات أو مواقف خوفًا من انفجارك، ده مش حل. الحل إنك تتعلم تتعامل، وده بيحتاج تدريب أو مختص."
+                        ),
+                        bodyEn = listOf(
+                            "The hardest anger situations are the ones you cannot leave: a meeting, traffic, a restaurant, or the workplace in front of people.",
+                            "There a full time-out is not available, so you need a smaller version: settle your body where you are and postpone the response instead of blocking it.",
+                            "First: slow the breath. A short inhale through the nose and a long exhale, without anyone noticing. Six times. The longer exhale settles you faster than anything else.",
+                            "Second: hold something small, press your feet into the floor, or drink water slowly. Physical sensation brings you back to the present.",
+                            "Third: a short internal line: not now. I will answer later. That is not weakness, it is organisation. Answering at the peak usually costs you more than it wins.",
+                            "Fourth: if someone asks for your opinion immediately, use a respectful delay: let me think about it and come back to you. Or: I want to read the details before I say.",
+                            "Afterwards, write the situation in the log. Next time you will spot the signs earlier and can choose a better place and time for the conversation.",
+                            "If you have started avoiding meetings or situations for fear of your own reaction, that is not a solution. The solution is learning to handle it, and that takes practice or a professional."
+                        ),
+                        sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
+                        sourceEn = "Sources: NHS, Get help with anger; American Psychological Association, Control anger before it controls you."
                     )
                 )
             ),
@@ -343,6 +371,154 @@ object AngerGuide {
                         ),
                         sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Get help with anger على موقع NHS.",
                         sourceEn = "Sources: Mind, Understanding anger; NHS, Get help with anger."
+                    ),
+                    GuideRead(
+                        id = "anger_with_kids",
+                        titleAr = "لما تغضب قدام ولادك",
+                        titleEn = "When you get angry in front of your kids",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "الأطفال بيتعلموا من اللي بيشوفوه مش من اللي بنقوله. لما يشوفوك بتغضب وتزعق، بيتعلموا إن ده شكل التعامل مع الضغط، حتى لو عمرهم سنين قليلة.",
+                            "ده مش حكم عليك. كل أب وأم بيغضب. اللي بيفرق هو اللي بيحصل بعد الغضب، وهل الطفل بيفهم إنه مش السبب.",
+                            "أول حاجة: افصل. الطفل مش طرف في خناقة الكبار. لو الغضب بينك وبين حد تاني، خلي الطفل برّه المشهد.",
+                            "تاني حاجة: لو زعقت على الطفل، اعتذر بكلام يفهمه: أنا زعقت عليك بصوت عالي، وده مش صح، وأنا آسف. مش أنت السبب. أنا كنت متضايق من حاجة تانية وطلّعتها عليك.",
+                            "تالت حاجة: قول له إيه اللي هيحصل بعدين: هنقعد نتكلم لما أهدى. الطفل محتاج يعرف إن الدنيا هترجع طبيعية.",
+                            "رابع حاجة: اشرحله الإحساس مش الفعل: أنا بغضب ساعات، وبحاول أهدى. لو شفتني باخد نفس عميق وبخرج شوية، ده أنا بحدّي الغضب، مش أنا زعلان منك.",
+                            "خامس حاجة: لو حصل إنك خضّفت طفل أو آذيته، ده مش وقت لوم نفسك لوحدك. اطلب مساعدة مختص. حماية الطفل أهم من صورة الأب المثالي.",
+                            "ولو الغضب في البيت بيتكرر بشكل مرعب للولاد، ده نمط مش موقف. اطلب مساعدة، ومتسيبش الموضوع يتكرر."
+                        ),
+                        bodyEn = listOf(
+                            "Children learn from what they see, not what they are told. Watching you get angry and shout teaches them that this is how pressure is handled, even at a very young age.",
+                            "That is not a verdict on you. Every parent gets angry. What matters is what happens afterwards, and whether the child understands it was not their fault.",
+                            "First: separate. A child is not a party to an argument between adults. If the anger is between you and someone else, keep the child out of the scene.",
+                            "Second: if you shouted at the child, apologise in words they understand: I shouted at you loudly, that was not right, and I am sorry. It is not your fault. I was upset about something else and I brought it to you.",
+                            "Third: tell them what happens next: we will talk when I am calm. A child needs to know the world returns to normal.",
+                            "Fourth: explain the feeling, not the act: I get angry sometimes and I am trying to calm down. If you see me taking a deep breath and stepping out, that is me handling it, not me being upset with you.",
+                            "Fifth: if you frightened or hurt a child, this is not the moment to sit alone with the guilt. Get professional help. Protecting the child matters more than the picture of a perfect parent.",
+                            "And if the anger at home is repeated in a way that frightens the children, that is a pattern, not an incident. Get help and do not let it keep repeating."
+                        ),
+                        sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Get help with anger على موقع NHS.",
+                        sourceEn = "Sources: Mind, Understanding anger; NHS, Get help with anger."
+                    )
+                )
+            ),
+            GuideTopic(
+                id = "anger_relationships",
+                titleAr = "الغضب في العلاقات",
+                titleEn = "Anger in relationships",
+                reads = listOf(
+                    GuideRead(
+                        id = "anger_closest",
+                        titleAr = "الغضب مع أقرب الناس",
+                        titleEn = "Anger with the people closest to you",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "أكتر حد بنغضب عليه هو اللي بنحبه أكتر: الأم، الأب، الشريك، الأخ. وده مش تناقض غريب، وله تفسير.",
+                            "البيت هو المكان اللي بنقل فيه التعب. لو اليوم كله كنت متحامل على نفسك في الشغل، أول مكان بتسيبه فيه هو البيت، وأول حد بيشوفك متعب هو أقرب الناس.",
+                            "وفيه سبب تاني: التوقعات. بنتوقع من القريب إنه يفهم من غير ما نقول، ولما ميفهمش بنغضب. التوقع ده مش عادل، لأن محدش بيقرا الأفكار.",
+                            "وفيه سبب تالت: الكلام القديم. خناقة صغيرة بتفتح ملف سنين، والرد بيبقى على الملف مش على الموقف. ده اللي بيخلي نفس الخناقة تتكرر بنفس الجمل.",
+                            "اللي بيساعد: تتكلم عن نفسك مش عن الطرف التاني. جملة أنا بحس إني مش مسموع لما بشرح وأنا بتقاطع، غير جملة إنت عمرك ما بتسمعني. الأولى بتفتح باب، والتانية بتقفله.",
+                            "وحاول تختار وقت مناسب. الكلام عن مشكلة كبيرة وإنت تعبان أو جعان أو داخل البيت لسه متعصب مش هيطلع منه حاجة. اتفقوا على وقت تهدوا فيه قبل ما تتكلموا.",
+                            "ولو لقيت نفسك بتستخدم الغضب عشان تسيطر أو تخلي الطرف التاني يخاف يقول رأيه، ده مش خلاف، ده نمط مؤذي. اطلب مساعدة مختص، وده مش وقت تجميل الصورة."
+                        ),
+                        bodyEn = listOf(
+                            "The people we get angriest with are the ones we love most: a parent, a partner, a sibling. That is not a strange contradiction, and it has an explanation.",
+                            "Home is where we unload. If you spent the day holding yourself together at work, home is where you put it down, and the first person to see you tired is the person closest to you.",
+                            "There is a second cause: expectations. We expect the person close to us to understand without being told, and get angry when they do not. That expectation is unfair, because nobody reads minds.",
+                            "A third cause: old words. A small argument opens a file of years, and the reply is aimed at the file, not the moment. That is why the same fight returns with the same sentences.",
+                            "What helps is talking about yourself, not about them: I feel unheard when I am explaining and being cut off, is not the same as you never listen to me. The first opens a door, the second closes it.",
+                            "Pick the time too. Discussing something big while you are tired, hungry or just home and wound up will not produce anything. Agree on a calmer time before you talk.",
+                            "And if you find you use anger to control, to make the other person afraid to say what they think, that is not a disagreement, that is a harmful pattern. Get professional help, and this is not the moment to protect your image."
+                        ),
+                        sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
+                        sourceEn = "Sources: Mind, Understanding anger; American Psychological Association, Control anger before it controls you."
+                    ),
+                    GuideRead(
+                        id = "anger_abuse_line",
+                        titleAr = "الخناق ولا الإساءة: الفرق اللي لازم تعرفه",
+                        titleEn = "Conflict or abuse: the line you need to know",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "كل العلاقات فيها خلاف. لكن مش كل خلاف إساءة، والفرق بينهم مش في الصوت العالي بس، الفرق في التوازن والخوف.",
+                            "خلاف عادي: الاتنين بيقولوا رأيهم، وممكن يزعقوا، وبعدين يهدوا ويتكلموا. كل واحد بيقدر يقول لأ. مفيش حد بيخاف من التاني.",
+                            "إساءة: طرف بيستخدم الغضب أو التهديد عشان يسيطر. علاماتها: تخويف، تهديد، إهانة متكررة، منع الفلوس، التحكم في الخروج والموبايل، إيذاء بدني، أو تهديد بإيذاء نفسه لو سابته.",
+                            "وفيه علامة مهمة: الخوف. لو بتعدّل كلامك عشان متولّعش رد فعل، أو بتخبي حاجات صغيرة، أو بتحس إنك ماشي على قشر بيض، ده مش حساسية، ده مؤشر.",
+                            "ولو إنت اللي بتعمل الحاجات دي، الاعتراف بيها أول خطوة. الغضب اللي بيتحول لسيطرة مش بيخف بالوقت، وبيأذي اللي حواليك حتى لو كنت بتحبهم.",
+                            "في الحالة دي المساعدة مش كلام تحفيزي. محتاج مختص، وممكن تحتاج خطة سلامة للطرف التاني، ومكان آمن لو في خطر.",
+                            "ولو إنت في علاقة فيها إساءة، متحاولش تصلّحها لوحدك. اتكلم مع حد برّه العلاقة أو مع جهة مختصة، ولو في خطر فوري اتصل بالطوارئ."
+                        ),
+                        bodyEn = listOf(
+                            "Every relationship has conflict. But not every conflict is abuse, and the difference is not volume, it is balance and fear.",
+                            "Ordinary conflict: both people say what they think, voices may rise, then it settles and they talk. Each can say no. Nobody is afraid of the other.",
+                            "Abuse: one person uses anger or threats to control. Signs include intimidation, threats, repeated humiliation, controlling money, controlling who you see and your phone, physical harm, or threatening to hurt themselves if you leave.",
+                            "One sign matters most: fear. If you edit what you say to avoid a reaction, hide small things, or feel you are walking on eggshells, that is not sensitivity, it is a signal.",
+                            "If you are the one doing these things, admitting it is the first step. Anger that turns into control does not fade with time, and it hurts the people around you even when you love them.",
+                            "In that case help is not motivational talk. It needs a professional, and the other person may need a safety plan and a safe place if there is danger.",
+                            "If you are in a relationship with abuse, do not try to repair it alone. Talk to someone outside it or to a specialised service, and if there is immediate danger call emergency services."
+                        ),
+                        sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Get help with anger على موقع NHS.",
+                        sourceEn = "Sources: Mind, Understanding anger; NHS, Get help with anger."
+                    )
+                )
+            ),
+            GuideTopic(
+                id = "anger_work",
+                titleAr = "الغضب في الشغل",
+                titleEn = "Anger at work",
+                reads = listOf(
+                    GuideRead(
+                        id = "anger_at_work",
+                        titleAr = "الغضب في الشغل",
+                        titleEn = "Anger at work",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "الشغل مكان خطر للغضب: ضغط، تعامل مع ناس، وقواعد مش من عندك. والفرق إن الغضب في الشغل بيكلّفك حاجة ملموسة: سمعتك، وعلاقاتك، وممكن شغلك نفسه.",
+                            "أول حاجة: مفيش رد في اللحظة. أي رسالة أو إيميل بتكتبه وإنت غضبان، اكتبه وسيبه Draft. راجع بعد ساعة. أغلب اللي هتحذفه كان هيكلفك كتير.",
+                            "تاني حاجة: حوّل الشكوى لحاجة قابلة للتنفيذ. بدل ما تقول ده مش معقول، قول: عايز أفهم إيه المطلوب بالظبط وإيه الموعد. الجملة التانية بتوصلك لحل، والأولى بتوصلك لخناقة.",
+                            "تالت حاجة: اختار المعركة. مش كل تعليق يستحق رد. اسأل نفسك: هل ده هيأثر على شغلي بعد شهر؟ لو لأ، سيبه.",
+                            "رابع حاجة: خد مساحة صغيرة. خمس دقايق مشي، أو طلعة سلم، أو ماية. الجسم لما يهدى، القرار بيتحسن.",
+                            "خامس حاجة: لو المشكلة متكررة مع نفس الشخص أو نفس النوع من المواقف، اتعامل معاها كنمط: اتكلم مع المسؤول، أو اطلب تغيير في التوزيع، أو وثّق اللي بيحصل.",
+                            "وسادس حاجة: لو الشغل نفسه بقى مؤذي — تنمّر، إهانة، ساعات مستحيلة، تهديد مستمر — ده مش موضوع غضب، ده موضوع شغل محتاج قرار. اطلب مساعدة، ومتخليش الغضب يبقى العَرَض اللي بتتعامل معاه بدل السبب."
+                        ),
+                        bodyEn = listOf(
+                            "Work is dangerous ground for anger: pressure, people, and rules you did not write. The difference is that anger at work costs something concrete: your reputation, your relationships, and possibly the job.",
+                            "First: no replies in the moment. Any message or email written while angry should sit in drafts. Review it in an hour. Most of what you would have deleted would have cost you.",
+                            "Second: turn the complaint into something actionable. Instead of this is absurd, say: I want to understand exactly what is needed and by when. The second sentence gets you a solution, the first gets you a fight.",
+                            "Third: choose your battles. Not every comment deserves a reply. Ask whether it will matter to your work in a month. If not, let it go.",
+                            "Fourth: take a small break. Five minutes walking, a flight of stairs, water. When the body settles, decisions improve.",
+                            "Fifth: if the problem repeats with the same person or the same kind of situation, treat it as a pattern: talk to whoever is responsible, ask for a change in the setup, or document what is happening.",
+                            "Sixth: if the job itself has become harmful, with bullying, humiliation, impossible hours or constant threats, that is not an anger problem, that is a job decision. Get help, and do not let anger become the symptom you treat instead of the cause."
+                        ),
+                        sourceAr = "المصدر: صفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA)، وصفحة Get help with anger على موقع NHS.",
+                        sourceEn = "Sources: American Psychological Association, Control anger before it controls you; NHS, Get help with anger."
+                    ),
+                    GuideRead(
+                        id = "anger_boss",
+                        titleAr = "لما مديرك هو اللي بيولّعك",
+                        titleEn = "When your manager is the trigger",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "فيه نوع غضب خاص بالشغل: الغضب من اللي فوقك. لأنه مش متاح لك ترد، ومش متاح لك تخرج، ومش متاح لك تتكلم بحرية.",
+                            "الغضب في الحالة دي بياخد شكل تاني: جسمك بيتوتر قبل الاجتماعات، وبتصحى بتفكر في الشغل، وبتلاقي نفسك بتتكلم عنه مع نفسك في العربية.",
+                            "أول خطوة إنك تفرّق بين أسلوب مزعج وإساءة. مدير صوته عالي ومش منظم ده مزعج. مدير بيهينك قدام الناس، أو بيخوفك، أو بيستخدم سلطته عشان يذلك، ده إساءة ومحتاجة تصعيد أو تغيير مكان.",
+                            "تاني خطوة: وثّق. اكتب التاريخ واللي حصل واللي اتقال، بنفسك، من غير تعليق. التوثيق بيديك حقيقة بدل إحساس، وده بيقلل الغضب لأنه بيرجع لك التحكم.",
+                            "تالت خطوة: حدد طلبك. هل عايز تغيير أسلوب؟ تغيير توزيع؟ نقل؟ خروج؟ لما تكون عارف اللي عايزه، الكلام بيبقى أوضح وأهدى.",
+                            "رابع خطوة: اختار الطريق الصح. الكلام المباشر مع المدير لو ده ممكن، أو مع الـHR، أو مع اللي فوقه. ولو مفيش طريق جوّه الشركة، فده معلومة عن الشركة، مش عنك.",
+                            "خامس خطوة: اهتم بصحتك. الغضب المزمن من الشغل بيأثر على النوم والضغط، وده مش رفاهية. ولو بقى بيأثر على صحتك، القرار بيبقى اسمه حماية نفسك.",
+                            "ولو بقيت بتخاف تروح الشغل، أو بتفكر في الشغل طول الوقت، أو حسيت إنك مش قادر تكمل، اكلم مختص. ده مش ضعف، ده إدارة ضرر."
+                        ),
+                        bodyEn = listOf(
+                            "There is a specific work anger: anger at the person above you. Because you cannot answer back, cannot leave, cannot speak freely.",
+                            "It takes a different shape: your body tightens before meetings, you wake up thinking about work, and you argue with them in your head in the car.",
+                            "First, separate an annoying style from abuse. A loud, disorganised manager is annoying. A manager who humiliates you in front of others, frightens you, or uses power to degrade you is abuse, and that needs escalation or a change of place.",
+                            "Second, document. Write the date, what happened and what was said, in your own words, without commentary. Documentation gives you facts instead of feelings, and that reduces anger because it returns control to you.",
+                            "Third, define your request. Do you want a change of style, a change of allocation, a transfer, an exit? When you know what you want, the conversation is clearer and calmer.",
+                            "Fourth, choose the right route: direct conversation if possible, HR, or the person above them. And if there is no route inside the company, that is information about the company, not about you.",
+                            "Fifth, look after your health. Chronic work anger affects sleep and blood pressure, and that is not a luxury. If it is affecting your health, the decision is called protecting yourself.",
+                            "If you have started dreading going to work, thinking about it constantly, or feeling you cannot continue, speak to a professional. That is not weakness, that is harm reduction."
+                        ),
+                        sourceAr = "المصدر: صفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA)، وصفحة Understanding anger على موقع Mind.",
+                        sourceEn = "Sources: American Psychological Association, Control anger before it controls you; Mind, Understanding anger."
                     )
                 )
             ),
@@ -545,6 +721,32 @@ object StressGuide {
                         ),
                         sourceAr = "المصدر: صفحة I'm So Stressed Out على موقع NIMH، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: NIMH, I am So Stressed Out; World Health Organization, Stress."
+                    ),
+                    GuideRead(
+                        id = "stress_acute_chronic",
+                        titleAr = "الضغط الحاد والضغط المزمن",
+                        titleEn = "Acute stress and chronic stress",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "الضغط مش نوع واحد. فيه ضغط قصير بيخلص، وضغط طويل بيفضل، والفرق بينهم هو اللي بيحدد تأثيره على صحتك.",
+                            "الضغط الحاد هو اللي بييجي في موقف: مقابلة، امتحان، خناقة، حادثة. الجسم بيستنفر، وبعد ما الموقف يخلص بيرجع لطبيعته. ده مفيد في موضعه، وبينتهي.",
+                            "الضغط المزمن هو اللي بيفضل أسابيع أو شهور: شغل مرهق، فلوس، مرض، علاقة متعبة، أو رعاية حد. الجسم بيفضل في حالة استنفار نصّية، ومفيش وقت للرجوع.",
+                            "الضغط المزمن هو اللي بيرتبط بالأمراض: ضغط الدم، مشاكل القلب، السكر، ضعف المناعة، واضطرابات النوم والمزاج. منظمة الصحة العالمية بتقول إنه ممكن يزوّد استخدام التدخين والكحول، ويسوّء حالات صحية موجودة.",
+                            "وفيه نوع تالت بيسموه الضغط الصدمي: حدث كبير مرة واحدة، زي فقد أو حادثة. ده ممكن يفضل في الجسم سنين على شكل ذكريات واستنفار، ومحتاج علاج متخصص.",
+                            "عشان كده السؤال المهم مش هل عندي ضغط، السؤال: الضغط ده بيخلص ولا بيفضل؟ لو بيفضل من شهور، فالتعامل معاه بيبقى مختلف عن إدارة يوم صعب.",
+                            "ولو الضغط المزمن معاه أعراض جسمية مستمرة أو مزاج واطي أو أرق، اكلم دكتور. ده مش ضعف، ده جسمك بيقولك إن الحِمل زاد عن طاقته."
+                        ),
+                        bodyEn = listOf(
+                            "Stress is not one thing. There is short stress that ends, and long stress that stays, and the difference decides what it does to your health.",
+                            "Acute stress arrives with a situation: an interview, an exam, an argument, an accident. The body goes on alert, and when the situation ends it returns to normal. It is useful in its place and it ends.",
+                            "Chronic stress stays for weeks or months: exhausting work, money, illness, a draining relationship, caring for someone. The body sits half on alert with no time to come down.",
+                            "Chronic stress is the one linked to disease: blood pressure, heart problems, diabetes, weaker immunity, sleep and mood disorders. The World Health Organization notes it can increase smoking and alcohol use and worsen existing conditions.",
+                            "There is a third kind, traumatic stress: one large event such as a loss or an accident. It can stay in the body for years as memories and alertness, and it needs specialised treatment.",
+                            "So the important question is not whether you have stress, it is whether this stress ends or stays. If it has been there for months, handling it is different from managing one hard day.",
+                            "If chronic stress comes with ongoing physical symptoms, low mood or insomnia, see a doctor. That is not weakness, your body is telling you the load is beyond its capacity."
+                        ),
+                        sourceAr = "المصدر: صفحة Stress على موقع منظمة الصحة العالمية، وصفحة I'm So Stressed Out على موقع NIMH.",
+                        sourceEn = "Sources: World Health Organization, Stress; NIMH, I am So Stressed Out."
                     )
                 )
             ),
@@ -616,6 +818,32 @@ object StressGuide {
                         ),
                         sourceAr = "المصدر: صفحة Managing stress and building resilience على موقع Mind، وصفحة Stress symptoms على موقع Mayo Clinic.",
                         sourceEn = "Sources: Mind, Managing stress and building resilience; Mayo Clinic, Stress symptoms."
+                    ),
+                    GuideRead(
+                        id = "stress_work",
+                        titleAr = "لما الشغل يبقى دايم",
+                        titleEn = "When work never stops",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "فيه نوع شغل مش بينتهي: الموبايل فيه رسايل، والإيميلات بتوصل بالليل، ومفيش حد بيقفل. المشكلة إن الجسم مش بيعرف يفرّق بين شغل وشغل، فبيفضل مستنفر.",
+                            "أول أثر بيبان في النوم: بتنام متأخر لأن دماغك لسه شغال، وبتصحى بدري لأن أول حاجة في دماغك حاجة متأخرة في الشغل.",
+                            "تاني أثر: الإنهاك. لما الشغل يبقى مستمر، الإنتاجية بتنزل مش بتزيد، والأخطاء بتزيد، والتركيز بيقل. ده مش كلام تحفيزي، ده اللي بيحصل في الجسم.",
+                            "اللي بيساعد: حدود واضحة، مش نوايا. وقت معين بعد كده مفيش شغل، ولو مش ممكن كل يوم، خليه ٣ أيام في الأسبوع. وحدد إشعارات الشغل في الموبايل بدل ما تسيبها مفتوحة.",
+                            "وفيه حاجة اسمها إغلاق اليوم: ٥ دقايق تكتب فيها اللي خلص، واللي باقي، وأول حاجة هتعملها بكرة. الكتابة دي بتقفل الدايرة، وبتقلل التفكير الليلي.",
+                            "ولو الشغل بيطلب منك أكتر من طاقتك بشكل مستمر، ده مش مشكلة تنظيم وقت، ده مشكلة حمل عمل. اطلب تغيير، أو اتكلم مع المسؤول، أو فكر في بديل. صحتك مش قابلة للتعويض.",
+                            "ولو لقيت نفسك بتشتغل عشان تتجنب إحساس تاني، أو مش قادر تبطّل حتى في الأجازة، ده نمط محتاج وقفة. اكلم مختص أو حد قريب يسمعك."
+                        ),
+                        bodyEn = listOf(
+                            "Some work never ends: messages on the phone, emails at night, nobody shutting it down. The body cannot tell one work from another, so it stays on alert.",
+                            "The first effect shows in sleep: you go to bed late because your mind is still running, and wake early because the first thing in your head is something overdue.",
+                            "Second: exhaustion. When work is constant, productivity falls rather than rises, mistakes increase and focus drops. That is not motivational talk, it is what happens in the body.",
+                            "What helps is boundaries, not intentions. A time after which there is no work, and if not every day, then three days a week. Turn work notifications off rather than leaving them open.",
+                            "There is also a closing ritual: five minutes writing what got done, what is left, and the first thing tomorrow. That closes the loop and cuts the night-time thinking.",
+                            "If work consistently demands more than your capacity, that is not a time-management problem, it is a workload problem. Ask for a change, talk to whoever is responsible, or consider an alternative. Your health has no replacement.",
+                            "If you notice you work to avoid another feeling, or you cannot stop even on holiday, that is a pattern that needs a pause. Speak to a professional or to someone close who will listen."
+                        ),
+                        sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind.",
+                        sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience."
                     )
                 )
             ),
@@ -758,6 +986,124 @@ object StressGuide {
                         ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience; World Health Organization, Stress."
+                    )
+                )
+            ),
+            GuideTopic(
+                id = "stress_home",
+                titleAr = "الضغط في البيت والناس",
+                titleEn = "Stress at home and with people",
+                reads = listOf(
+                    GuideRead(
+                        id = "stress_home",
+                        titleAr = "لما البيت يبقى مصدر شد",
+                        titleEn = "When home is the pressure",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "فيه ضغط بنشيله معانا للبيت، وفيه ضغط بيستقبلنا في البيت. النوع التاني أصعب، لأن البيت هو المكان اللي المفروض ترتاح فيه.",
+                            "مصادر ضغط البيت: خلافات متكررة، مسؤوليات مش متقسمة، فلوس، أطفال، أو حد كبير محتاج رعاية. وأحيانًا سبب واحد صغير بيتكرر كل يوم وبيبقى أثقل من مشكلة كبيرة بتحصل مرة.",
+                            "أول حاجة تنتبه لها: الحِمل غير المتساوي. لو طرف واحد شايل كل حاجة تنظيمية في البيت، ده بيخلق غضب مستمر مش مفهوم. اكتبوا قائمة واقسموها، مش بالكلام العام، بالأسماء.",
+                            "تاني حاجة: الخلافات المتكررة. لو نفس الخناقة بتتكرر، غالبًا مش على الموضوع، على حاجة تحته: إحساس بعدم التقدير، أو خوف، أو تعب. الكلام عن الحاجة اللي تحت بيحل أكتر من الكلام عن الموضوع.",
+                            "تالت حاجة: مساحة شخصية. حتى لو نص متر، محتاج مكان ووقت محدش يكلمك فيه. من غير المساحة دي، الضغط بيتراكم.",
+                            "رابع حاجة: اطلبوا مساعدة خارجية لو محتاجين: حد يساعد في البيت، أو رعاية نهارية، أو مختص للعلاقة. طلب المساعدة مش فشل، هو توزيع للحمل.",
+                            "ولو في البيت خوف أو عنف أو تهديد، ده مش ضغط، ده خطر. اطلب مساعدة مختصة، ولو في خطر فوري اتصل بالطوارئ."
+                        ),
+                        bodyEn = listOf(
+                            "Some stress we bring home, and some meets us there. The second is harder, because home is where you are supposed to rest.",
+                            "Sources of pressure at home: repeated arguments, uneven responsibilities, money, children, or an older relative needing care. Sometimes one small thing that repeats daily is heavier than a large problem that happens once.",
+                            "First thing to watch: an uneven load. If one person carries all the organising at home, that creates constant, unexplained anger. Write a list and split it by name, not in general terms.",
+                            "Second: repeated arguments. If the same fight returns, it is usually not about the topic but something underneath: feeling unappreciated, fear, or exhaustion. Talking about what is underneath solves more than talking about the topic.",
+                            "Third: personal space. Even half a metre, you need a place and a time when nobody talks to you. Without it, pressure accumulates.",
+                            "Fourth: get outside help if you need it: someone to help at home, daytime care, or a professional for the relationship. Asking for help is not failure, it is redistributing the load.",
+                            "And if there is fear, violence or threats at home, that is not stress, it is danger. Get specialised help, and if there is immediate danger call emergency services."
+                        ),
+                        sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind.",
+                        sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience."
+                    ),
+                    GuideRead(
+                        id = "stress_helping_someone",
+                        titleAr = "لما حد قريب متضايق ومش عارف تساعده",
+                        titleEn = "When someone close is struggling",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "الضغط مش بيتولد من اللي بيحصلك بس. اللي بيحصل لحد قريب منك بيسحب منك كمان، وده ضغط حقيقي حتى لو مفيش مشكلة في حياتك إنت.",
+                            "أول حاجة: اسمع بدل ما تحل. أغلب الناس وقت الضغط مش عايزين حلول، عايزين حد يسمع من غير ما يحكم. جملة زي: قولي إيه اللي حصل، وأنا سامع، بتعمل أكتر من عشرة حلول.",
+                            "تاني حاجة: متقولش أنا عارف إحساسك. حتى لو مريت بحاجة شبهها، تجربتك مش تجربته. قول: مش عارف إحساسك بالظبط، بس أنا معاك.",
+                            "تالت حاجة: اسأل عن الحاجة العملية. محتاج حد يقف معاك في حاجة؟ محتاج مساحة؟ محتاج حد يسمع بس؟ السؤال ده بيدي الطرف التاني تحكم، وده بيهدي.",
+                            "رابع حاجة: خد بالك من نفسك. لو بقيت الحاوية الوحيدة لمشاكل حد تاني، هتتعب. حدد حدود: أنا موجود، بس مش قادر أتكلم كل يوم في الموضوع ده.",
+                            "خامس حاجة: لو حسيت إن في خطر — كلام عن إيذاء النفس، أو يأس شديد، أو تهديد — متسيبش الموضوع. اسأل مباشرة، واتصل بالطوارئ أو بمختص، ولو في خطر فوري خلي حد معاه.",
+                            "ولو إنت نفسك بدأت تحس بأعراض الضغط بسبب مساعدة حد تاني، ده طبيعي ومش عيب. اطلب دعم لنفسك، وده مش تخلي عن حد."
+                        ),
+                        bodyEn = listOf(
+                            "Stress is not only produced by what happens to you. What happens to someone close drains you too, and that is real stress even when nothing is wrong in your own life.",
+                            "First: listen instead of solving. Most people under pressure do not want solutions, they want someone to listen without judging. A line like tell me what happened, I am listening does more than ten solutions.",
+                            "Second: do not say I know how you feel. Even if you went through something similar, your experience is not theirs. Say: I do not know exactly how this feels, but I am with you.",
+                            "Third: ask about the practical thing. Do you need someone to stand with you on something? Do you need space? Do you just need someone to listen? That question gives the other person control, and that calms.",
+                            "Fourth: watch yourself. If you become the only container for someone else's problems, you will wear down. Set limits: I am here, but I cannot talk about this every day.",
+                            "Fifth: if you sense danger, such as talk of self-harm, deep hopelessness or threats, do not let it pass. Ask directly, call emergency services or a professional, and if there is immediate risk stay with them.",
+                            "And if you start feeling stress symptoms from supporting someone else, that is normal and not shameful. Get support for yourself; it is not abandoning them."
+                        ),
+                        sourceAr = "المصدر: صفحة Managing stress and building resilience على موقع Mind، وصفحة Get help with stress على موقع NHS.",
+                        sourceEn = "Sources: Mind, Managing stress and building resilience; NHS, Get help with stress."
+                    )
+                )
+            ),
+            GuideTopic(
+                id = "stress_body",
+                titleAr = "الضغط والجسم",
+                titleEn = "Stress and the body",
+                reads = listOf(
+                    GuideRead(
+                        id = "stress_pain",
+                        titleAr = "الضغط والألم اللي ملوش سبب واضح",
+                        titleEn = "Stress and pain with no clear cause",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "ناس كتير بتوصل لدكتور بوجع في المعدة أو صداع أو شد في الرقبة، والفحوصات بتطلع سليمة. ده مش معناه إن الوجع في دماغك، معناه إن الجسم بيعبّر عن الضغط بطريقته.",
+                            "الضغط بيغيّر حساسية الجسم للألم، وبيشد العضلات، وبيأثر على الهضم، وبيقلل جودة النوم. النتيجة وجع حقيقي من غير سبب ظاهر في الأشعة.",
+                            "أول خطوة دايمًا: اكشف. متفترضش إنه ضغط من غير ما تستبعد سبب طبي. الدكتور هو اللي يقولك إن الفحوصات سليمة.",
+                            "تاني خطوة: لاحظ التوقيت. الوجع بيزيد إمتى؟ قبل الشغل؟ بعد خناقة؟ في الويك إند؟ النمط ده معلومة مهمة بتوفر وقت.",
+                            "تالت خطوة: اشتغل على الجسم والضغط مع بعض. حركة يومية، نوم منتظم، وتنفس بطيء وقت الشد. دي مش بتشيل الوجع فورًا، لكنها بتقلل شدته على مدى أسابيع.",
+                            "رابع خطوة: متستخدمش مسكنات بكثرة من غير متابعة. المسكن المتكرر ممكن يعمل صداع من نوع تاني، والموضوع بيبقى دايرة.",
+                            "ولو الوجع معاه مزاج واطي أو قلق مستمر أو نوم متلخبط، اكلم مختص. التعامل مع الضغط والقلق بيقلل الأعراض الجسمية بشكل ملموس عند ناس كتير."
+                        ),
+                        bodyEn = listOf(
+                            "Many people see a doctor with stomach pain, headaches or a tight neck, and the tests come back normal. That does not mean the pain is in your head, it means the body is expressing stress in its own way.",
+                            "Stress changes pain sensitivity, tightens muscles, affects digestion and lowers sleep quality. The result is real pain with no visible cause on a scan.",
+                            "First step, always: get examined. Do not assume it is stress without ruling out a medical cause. It is the doctor who tells you the tests are clear.",
+                            "Second: notice the timing. When does the pain rise? Before work? After an argument? At the weekend? That pattern is useful information.",
+                            "Third: work on the body and the stress together. Daily movement, steady sleep and slow breathing during tension. They do not remove the pain immediately, but they reduce its intensity over weeks.",
+                            "Fourth: do not take painkillers repeatedly without follow-up. Frequent use can cause a different kind of headache, and you end up in a loop.",
+                            "If the pain comes with low mood, constant anxiety or broken sleep, speak to a professional. Treating stress and anxiety measurably reduces physical symptoms for many people."
+                        ),
+                        sourceAr = "المصدر: صفحة Stress symptoms على موقع Mayo Clinic، وصفحة Stress على موقع منظمة الصحة العالمية.",
+                        sourceEn = "Sources: Mayo Clinic, Stress symptoms; World Health Organization, Stress."
+                    ),
+                    GuideRead(
+                        id = "stress_substances",
+                        titleAr = "الضغط والكافيين والتدخين",
+                        titleEn = "Stress, caffeine and smoking",
+                        minutes = 2,
+                        bodyAr = listOf(
+                            "لما الضغط يزيد، بنزيد الحاجات اللي بتهدّي بسرعة: قهوة، سجاير، وأحيانًا حاجات أكبر. المشكلة إنها بتقلل الضغط لدقايق وبتزوّده بعدها.",
+                            "الكافيين بيزوّد اليقظة وسرعة القلب. لو بتشرب ٤ لـ ٥ فناجين في اليوم، ممكن تعيش في حالة شبه استنفار، وده بيتلخبط مع الضغط نفسه. ولو بتشرب بعد العصر، النوم بيتأثر، والنوم هو أهم أداة عندك.",
+                            "التدخين: النيكوتين بيدّي إحساس استرخاء قصير، لكنه بيرفع معدل ضربات القلب والضغط. وناس كتير بتدخن أكتر وقت الضغط، والنتيجة إحساس دايم بالتوتر.",
+                            "الكحول: بيساعد على النوم في أول ساعة، لكنه بيقلل جودة النوم وبيصحّيك في نص الليل. منظمة الصحة العالمية وصفحات NHS بتذكر إنه بيزوّد التوتر وسوء النوم على المدى الطويل.",
+                            "اللي بيساعد إنك تجرب تجربة صغيرة: أسبوع واحد تقلل فيه الكافيين بعد الظهر، وتشوف النوم والقلق اتحسنوا ولا لأ. التجربة بتحسم أكتر من الجدل.",
+                            "ولو بتستخدم أي حاجة عشان تهدى بشكل منتظم، أو حاسس إنك مش قادر تقلل، ده موضوع يستحق مساعدة مختص، ومش موضوع إرادة.",
+                            "ولو الضغط معاه خفقان أو أرق أو توتر مستمر، اكلم دكتور. فيه بدائل وحلول عملية، ومش لازم تعيش في الحالة دي."
+                        ),
+                        bodyEn = listOf(
+                            "When stress rises we increase whatever calms fastest: coffee, cigarettes, sometimes more. The trouble is they lower stress for minutes and raise it afterwards.",
+                            "Caffeine increases alertness and heart rate. At four or five cups a day you may live in a state close to alert, which mixes with stress itself. And if you drink it after the afternoon, sleep suffers, and sleep is your most important tool.",
+                            "Smoking: nicotine gives a brief sense of relaxation but raises heart rate and blood pressure. Many people smoke more under stress, and the result is a permanent sense of tension.",
+                            "Alcohol helps you fall asleep in the first hour, then reduces sleep quality and wakes you in the night. Both the World Health Organization and NHS note that it raises tension and worsens sleep over time.",
+                            "What helps is a small experiment: one week with less caffeine after midday, then look at sleep and anxiety. An experiment settles more than an argument.",
+                            "If you use something regularly to calm down, or feel you cannot cut down, that deserves professional help and is not a matter of willpower.",
+                            "If stress comes with a racing heart, insomnia or constant tension, see a doctor. There are practical options, and you do not have to live in that state."
+                        ),
+                        sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Stress على موقع منظمة الصحة العالمية.",
+                        sourceEn = "Sources: NHS, Get help with stress; World Health Organization, Stress."
                     )
                 )
             )

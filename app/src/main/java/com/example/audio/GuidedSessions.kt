@@ -18,6 +18,13 @@ data class GuidedSession(
 
 object GuidedSessions {
 
+    /**
+     * His own recordings are not here yet, so the synthesised tracks stay silent and the screen
+     * marks them as coming. When his files land in assets/guided with the same names, flip this
+     * to true: nothing else changes.
+     */
+    const val AUDIO_READY: Boolean = false
+
     val all: List<GuidedSession> = listOf(
         GuidedSession(
             id = "quick_calm",

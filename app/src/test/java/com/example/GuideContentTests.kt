@@ -27,7 +27,7 @@ class GuideContentTests {
     @Test
     fun eachSectionHasEnoughReads() {
         GuidesCatalog.all.forEach { section ->
-            assertTrue("${section.id} has ${section.reads.size} reads", section.reads.size >= 8)
+            assertTrue("${section.id} has ${section.reads.size} reads", section.reads.size >= 12)
         }
     }
 
@@ -71,6 +71,13 @@ class GuideContentTests {
                 assertTrue("${section.id} -> ${exercise.key}", exercise.key in knownExerciseKeys)
                 assertTrue(exercise.titleAr.isNotBlank() && exercise.titleEn.isNotBlank())
             }
+        }
+    }
+
+    @Test
+    fun eachSectionHasSeveralSubTopics() {
+        GuidesCatalog.all.forEach { section ->
+            assertTrue("${section.id} topics ${section.topics.size}", section.topics.size >= 4)
         }
     }
 
