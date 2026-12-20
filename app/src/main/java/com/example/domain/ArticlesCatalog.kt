@@ -14,6 +14,8 @@ data class SakinaArticle(
     val minutes: Int,
     val bodyAr: List<String>,
     val bodyEn: List<String>,
+    val summaryAr: List<String> = emptyList(),
+    val summaryEn: List<String> = emptyList(),
     val sourceAr: String,
     val sourceEn: String
 )
@@ -23,6 +25,8 @@ object ArticlesCatalog {
     val all: List<SakinaArticle> = listOf(
         SakinaArticle(
             id = "anxiety",
+            summaryAr = listOf("القلق نظام إنذار طبيعي في جسمك، مش عيب فيك.", "بيطلع هرمونات بتسرّع القلب والنفس وتشد العضلات.", "بيبقى مشكلة لما يفضل شغال معظم الوقت على حاجات مش خطرة."),
+            summaryEn = listOf("Anxiety is a normal alarm system, not a personal flaw.", "It releases hormones that speed the heart and tighten the body.", "It becomes a problem when it stays on for things that are not dangerous."),
             titleAr = "القلق: جسمك وهو بيحاول يحميك",
             titleEn = "Anxiety: your body trying to protect you",
             minutes = 2,
@@ -46,6 +50,8 @@ object ArticlesCatalog {
         ),
         SakinaArticle(
             id = "panic",
+            summaryAr = listOf("نوبة الهلع مرعبة لكنها مش خطرة، وبتعدي في دقايق.", "أعراضها جسمية: خفقان، نفس متقطع، دوخة، إحساس بالاختناق.", "التجنب بعدها هو اللي بيكبّر الخوف، والعلاج معروف."),
+            summaryEn = listOf("A panic attack is terrifying but not dangerous, and it passes in minutes.", "The symptoms are physical: racing heart, short breath, dizziness, choking.", "Avoidance afterwards is what grows the fear, and it is treatable."),
             titleAr = "نوبة الهلع: دقايق صعبة وبتعدي",
             titleEn = "A panic attack: hard minutes that pass",
             minutes = 2,
@@ -70,6 +76,8 @@ object ArticlesCatalog {
         ),
         SakinaArticle(
             id = "rumination",
+            summaryAr = listOf("التفكير الدائري بيلف في نفس المكان من غير ما يوصل لحل.", "بيخلي جهاز الإنذار شغال، فبتفضل متوتر وبتنام وحش.", "السؤال الفاصل: الفكرة دي بتوصّل لحاجة أعملها؟"),
+            summaryEn = listOf("Rumination circles the same thought without reaching a solution.", "It keeps the alarm on, so you stay tense and sleep badly.", "The separating question: does this thought lead to something I can do?"),
             titleAr = "التفكير الدائري: لما دماغك تلف في نفس المكان",
             titleEn = "Rumination: when your mind circles the same spot",
             minutes = 2,
@@ -93,6 +101,8 @@ object ArticlesCatalog {
         ),
         SakinaArticle(
             id = "sleep",
+            summaryAr = listOf("الأرق مش بس سهر، هو صعوبة نوم أو صحو متكرر أو صحو بدري.", "فيه دايرة: مش بتنام فبتقلق، والقلق بيسهرك أكتر.", "العلاج السلوكي للأرق فعّال ومش دوا."),
+            summaryEn = listOf("Insomnia is not only staying up: it is trouble falling or staying asleep.", "There is a loop: you do not sleep, you worry, the worry keeps you awake.", "Cognitive behavioural therapy for insomnia works and is not medication."),
             titleAr = "لما النوم يبقى صعب",
             titleEn = "When sleep gets hard",
             minutes = 2,
@@ -116,6 +126,8 @@ object ArticlesCatalog {
         ),
         SakinaArticle(
             id = "low_mood",
+            summaryAr = listOf("المزاج الواطي مش كسل ولا ضعف إرادة.", "بيفرق عن اليوم الوحش لما يفضل أسبوعين أو أكتر معظم الأيام.", "قابل للعلاج، والكلام مع مختص أول خطوة."),
+            summaryEn = listOf("Low mood is not laziness or weak willpower.", "It differs from a bad day when it lasts two weeks or more, most days.", "It is treatable, and talking to a professional is the first step."),
             titleAr = "المزاج الواطي: مش كسل ومش ضعف",
             titleEn = "Low mood is not laziness",
             minutes = 2,

@@ -2,6 +2,7 @@ package com.example
 
 import com.example.data.AngerLogCodec
 import com.example.data.AngerLogEntry
+import com.example.domain.ArticlesCatalog
 import com.example.domain.GuideExerciseMap
 import com.example.domain.GuidesCatalog
 import com.example.domain.LibrarySearch
@@ -127,6 +128,22 @@ class GuideContentTests {
         assertEquals(AngerLogCodec.MAX_ENTRIES, added.size)
         assertEquals("new", added.first().id)
         assertEquals(AngerLogCodec.MAX_ENTRIES, AngerLogCodec.decode(AngerLogCodec.encode(added)).size)
+    }
+
+    @Test
+    fun summariesAreThreeLinesInBothLanguages() {
+        val summarised = GuidesCatalog.all.flatMap { it.reads }.filter { it.summaryAr.isNotEmpty() }
+        assertTrue(summarised.isNotEmpty())
+        summarised.forEach { read ->
+            assertEquals("${read.id} ar", 3, read.summaryAr.size)
+            assertEquals("${read.id} en", 3, read.summaryEn.size)
+            read.summaryAr.forEach { assertTrue(it.length > 15) }
+            read.summaryEn.forEach { assertTrue(it.length > 15) }
+        }
+        ArticlesCatalog.all.forEach { article ->
+            assertEquals("${article.id} ar", 3, article.summaryAr.size)
+            assertEquals("${article.id} en", 3, article.summaryEn.size)
+        }
     }
 
     @Test

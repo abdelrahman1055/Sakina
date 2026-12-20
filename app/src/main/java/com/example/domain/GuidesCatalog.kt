@@ -16,6 +16,8 @@ data class GuideRead(
     val minutes: Int,
     val bodyAr: List<String>,
     val bodyEn: List<String>,
+    val summaryAr: List<String> = emptyList(),
+    val summaryEn: List<String> = emptyList(),
     val sourceAr: String,
     val sourceEn: String
 )
@@ -90,6 +92,16 @@ object AngerGuide {
                             "And some situations make anger entirely reasonable: someone crossing your limits, treating you unfairly, or repeating abuse. There the anger is not the problem to fix; it is a signal that something has to stop, which is a very different conversation.",
                             "If anger is hurting someone with words or actions, or frightening the people around you, that is not a self-improvement moment, that is a moment for professional help. The end of this section covers that."
                         ),
+                        summaryAr = listOf(
+                            "الغضب إحساس طبيعي بيقولك في حاجة محتاجة تتغير.",
+                            "المشكلة في الشدة والتكرار والأذى، مش في الإحساس نفسه.",
+                            "الإحساس مش باختيارك، واللي بتعمله بعده فيه اختيار."
+                        ),
+                        summaryEn = listOf(
+                            "Anger is a normal feeling telling you something needs to change.",
+                            "The problem is intensity, frequency and harm, not the feeling.",
+                            "The feeling is not chosen; what you do next is."
+                        ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Understanding anger على موقع Mind.",
                         sourceEn = "Sources: NHS, Get help with anger; Mind, Understanding anger."
                     ),
@@ -122,6 +134,16 @@ object AngerGuide {
                             "Which is why calming exercises are not a luxury. They teach your body to come down faster, and every time you use one while angry you strengthen that path like a muscle.",
                             "And if these body signs come often and frighten you, speak to a doctor or a professional. They can be part of anxiety or another condition that has treatment."
                         ),
+                        summaryAr = listOf(
+                            "جسمك بيستنفر في ثواني: قلب أسرع، عضلات مشدودة، نفس قصير.",
+                            "ده رد فعل قديم للخطر، وبيحصل قبل ما دماغك تقرر.",
+                            "أول ما تلاحظ العلامات دي، دي إشارة تقف مش إشارة ترد."
+                        ),
+                        summaryEn = listOf(
+                            "Your body goes on alert in seconds: faster heart, tight muscles, short breath.",
+                            "That is an old danger response, and it fires before you decide.",
+                            "Noticing those signs is a signal to stop, not a signal to answer."
+                        ),
                         sourceAr = "المصدر: صفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA)، وصفحة Get help with anger على موقع NHS.",
                         sourceEn = "Sources: American Psychological Association, Control anger before it controls you; NHS, Get help with anger."
                     ),
@@ -153,6 +175,16 @@ object AngerGuide {
                             "Enforcing is punishment: swearing, breaking things, or a week of silence to make the other person feel it. That is not expression, it is retaliation, and it leaves the original problem in place.",
                             "If you are on the receiving end of someone else's anger, you are not required to absorb it. You can set a limit: I will not continue while you are shouting; we can talk when you are calmer. That is not disrespect, it protects the relationship.",
                             "If you have already hurt someone, broken something, or been frightened of yourself, this is not the moment for blame or big speeches. It is the moment for professional help, and that is protection for you and the people around you, not a verdict."
+                        ),
+                        summaryAr = listOf(
+                            "الغضب إحساس، والعدوان سلوك، والفرق بينهم هو المساحة اللي بتتعلم فيها.",
+                            "تفريغ الغضب بالخناق مش بيهدي على المدى الطويل.",
+                            "اللي بيهدي: تهدئة الجسم، ومراجعة الفكرة، وتعلّم مهارة."
+                        ),
+                        summaryEn = listOf(
+                            "Anger is a feeling, aggression is a behaviour, and the gap is where control is learned.",
+                            "Venting through conflict does not calm you in the long run.",
+                            "What calms is settling the body, re-reading the thought, and learning a skill."
                         ),
                         sourceAr = "المصدر: صفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA)، وصفحة Understanding anger على موقع Mind.",
                         sourceEn = "Sources: American Psychological Association, Control anger before it controls you; Mind, Understanding anger."
@@ -195,6 +227,16 @@ object AngerGuide {
                             "Some triggers are about time and place: end of the day, hunger, traffic, little sleep. If you know that hour is dangerous, arrange your day so you are not making big decisions in it.",
                             "If the pattern involves someone close to you, or a work situation that is hurting someone, do not try to solve it alone. Speak to a professional, or at least someone outside the situation."
                         ),
+                        summaryAr = listOf(
+                            "الغضب بييجي من موقف برّه ومن كلام جوّه دماغك.",
+                            "أفكار زي لازم وهو قاصد هي اللي بتحوّل الموقف لانفجار.",
+                            "اكتب آخر تلات مواقف وهتلاقي نمط، والنمط هو اللي بيتغير."
+                        ),
+                        summaryEn = listOf(
+                            "Anger comes from a situation outside and a sentence inside your head.",
+                            "Thoughts like he meant it turn an event into an explosion.",
+                            "Write the last three incidents and a pattern appears; the pattern is what changes."
+                        ),
                         sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: Mind, Understanding anger; American Psychological Association, Control anger before it controls you."
                     ),
@@ -226,6 +268,16 @@ object AngerGuide {
                             "Some medications affect mood and reactivity. If your irritability rose after starting something new, that is a fair question for your doctor, and never stop a medicine on your own.",
                             "There is also broken sleep: seven hours split across four wake-ups feels like none. Quality matters as much as hours, and that kind of insomnia has well-known treatment.",
                             "If your sleep is bad three nights a week or more for months, or it is affecting your work and mood, see a doctor. Insomnia has well-known treatment and it is not necessarily medication."
+                        ),
+                        summaryAr = listOf(
+                            "قلة النوم والجوع والكافيين بيقللوا صبرك وبيزوّدوا سرعة انفعالك.",
+                            "الضغط المزمن بيخليك على الحافة، فأي حاجة صغيرة تولّع.",
+                            "الكحول والتدخين بيدّوا هدوء دقايق وبعدها بيزوّدوا التوتر."
+                        ),
+                        summaryEn = listOf(
+                            "Poor sleep, hunger and caffeine lower patience and raise reactivity.",
+                            "Chronic stress keeps you on edge, so small things ignite.",
+                            "Alcohol and smoking buy minutes of calm and then raise tension."
                         ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Stress symptoms على موقع Mayo Clinic.",
                         sourceEn = "Sources: NHS, Get help with anger; Mayo Clinic, Stress symptoms."
@@ -268,6 +320,16 @@ object AngerGuide {
                             "When you return, open with a sentence that settles things: thank you for waiting; I want to understand how you saw it. That does more than any argument.",
                             "If a time-out is not enough and you feel close to hurting someone or yourself, this is not the moment for experiments. Leave the situation, call someone you trust or emergency services, and build a safety plan with a professional."
                         ),
+                        summaryAr = listOf(
+                            "الوقت المستقطع مساحة مقصودة، مش عقاب ولا هروب.",
+                            "الجملة تكون قصيرة وواضحة: محتاج خمس دقايق وأرجع.",
+                            "الجسم محتاج ١٠ لـ ٢٠ دقيقة، والرجوع بدري بيرجّع نفس المشهد."
+                        ),
+                        summaryEn = listOf(
+                            "A time-out is a deliberate pause, not punishment or escape.",
+                            "Keep the sentence short: I need five minutes and I will come back.",
+                            "The body needs 10 to 20 minutes; returning early replays the scene."
+                        ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: NHS, Get help with anger; American Psychological Association, Control anger before it controls you."
                     ),
@@ -300,6 +362,16 @@ object AngerGuide {
                             "If your angry thoughts turn into plans, such as sending a long message or going to confront someone now, use the golden rule: make no decisions at the peak. Wait twenty minutes and see what you think then.",
                             "If, while angry, your thoughts turn to hurting yourself or someone else, speak to a professional immediately. That is not weakness, it is protection."
                         ),
+                        summaryAr = listOf(
+                            "تنزيل سرعة الجسم بيسبق أي كلام منطقي وإنت غضبان.",
+                            "زفير أطول من الشهيق، وعد للحاضر، وحركة سريعة بتصرف الإثارة.",
+                            "جرب التمارين وإنت هادي الأول، مش أول مرة وإنت في خناقة."
+                        ),
+                        summaryEn = listOf(
+                            "Slowing the body comes before any reasoning while angry.",
+                            "A longer exhale, coming back to the present, and quick movement burn the arousal.",
+                            "Practise the tools while calm, not for the first time mid-argument."
+                        ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: NHS, Get help with anger; American Psychological Association, Control anger before it controls you."
                     ),
@@ -327,6 +399,16 @@ object AngerGuide {
                             "Fourth: if someone asks for your opinion immediately, use a respectful delay: let me think about it and come back to you. Or: I want to read the details before I say.",
                             "Afterwards, write the situation in the log. Next time you will spot the signs earlier and can choose a better place and time for the conversation.",
                             "If you have started avoiding meetings or situations for fear of your own reaction, that is not a solution. The solution is learning to handle it, and that takes practice or a professional."
+                        ),
+                        summaryAr = listOf(
+                            "لما مش تقدر تخرج، تحتاج نسخة مصغّرة من الوقت المستقطع.",
+                            "نفس بطيء وإحساس جسمي وجملة تأجيل محترمة.",
+                            "وبعدها اكتب الموقف عشان تختار مكان وزمان أحسن للكلام."
+                        ),
+                        summaryEn = listOf(
+                            "When you cannot leave, you need a smaller time-out.",
+                            "Slow breathing, a physical anchor, and a respectful delay line.",
+                            "Then log it, so next time you pick a better place and time."
                         ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: NHS, Get help with anger; American Psychological Association, Control anger before it controls you."
@@ -369,6 +451,16 @@ object AngerGuide {
                             "If you find yourself apologising for the same thing every month, that is a sign the problem is not the situation but a missing skill that needs help to learn.",
                             "If the same situation returns every week, that is not bad luck and it is not your nature. It is a pattern that needs work, and work with a professional is faster and safer than trying alone."
                         ),
+                        summaryAr = listOf(
+                            "أهم جزء في إدارة الغضب بيحصل بعد ما يخلص.",
+                            "سجل بسيط بيوريك النمط: الوقت، الشخص، نوع الكلام.",
+                            "الاعتذار المفيد بيتكلم عن الفعل، ومن غير بس."
+                        ),
+                        summaryEn = listOf(
+                            "The most important part of managing anger happens afterwards.",
+                            "A simple log shows the pattern: the time, the person, the kind of words.",
+                            "A useful apology is about the action, with no but attached."
+                        ),
                         sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Get help with anger على موقع NHS.",
                         sourceEn = "Sources: Mind, Understanding anger; NHS, Get help with anger."
                     ),
@@ -396,6 +488,16 @@ object AngerGuide {
                             "Fourth: explain the feeling, not the act: I get angry sometimes and I am trying to calm down. If you see me taking a deep breath and stepping out, that is me handling it, not me being upset with you.",
                             "Fifth: if you frightened or hurt a child, this is not the moment to sit alone with the guilt. Get professional help. Protecting the child matters more than the picture of a perfect parent.",
                             "And if the anger at home is repeated in a way that frightens the children, that is a pattern, not an incident. Get help and do not let it keep repeating."
+                        ),
+                        summaryAr = listOf(
+                            "الولاد بيتعلموا من اللي بيشوفوه، مش من اللي بنقوله.",
+                            "لو زعقت، اعتذر عن الفعل وقول للطفل إنه مش السبب.",
+                            "الإساءة أو التخويف المتكرر محتاج مساعدة مختص، مش صبر."
+                        ),
+                        summaryEn = listOf(
+                            "Children learn from what they see, not what they are told.",
+                            "If you shouted, apologise for the act and say it was not their fault.",
+                            "Repeated frightening or abusive anger needs professional help, not patience."
                         ),
                         sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Get help with anger على موقع NHS.",
                         sourceEn = "Sources: Mind, Understanding anger; NHS, Get help with anger."
@@ -430,6 +532,16 @@ object AngerGuide {
                             "Pick the time too. Discussing something big while you are tired, hungry or just home and wound up will not produce anything. Agree on a calmer time before you talk.",
                             "And if you find you use anger to control, to make the other person afraid to say what they think, that is not a disagreement, that is a harmful pattern. Get professional help, and this is not the moment to protect your image."
                         ),
+                        summaryAr = listOf(
+                            "أكتر حد بنغضب عليه هو أقرب الناس، لأن البيت مكان تفريغ التعب.",
+                            "التوقعات غير المعلنة والملفات القديمة بتكبّر الخناقة الصغيرة.",
+                            "اتكلم عن نفسك مش عن الطرف التاني، واختار وقت هادي."
+                        ),
+                        summaryEn = listOf(
+                            "We get angriest with the closest people because home is where we unload.",
+                            "Unspoken expectations and old files enlarge small arguments.",
+                            "Talk about yourself, not about them, and choose a calm time."
+                        ),
                         sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: Mind, Understanding anger; American Psychological Association, Control anger before it controls you."
                     ),
@@ -455,6 +567,16 @@ object AngerGuide {
                             "If you are the one doing these things, admitting it is the first step. Anger that turns into control does not fade with time, and it hurts the people around you even when you love them.",
                             "In that case help is not motivational talk. It needs a professional, and the other person may need a safety plan and a safe place if there is danger.",
                             "If you are in a relationship with abuse, do not try to repair it alone. Talk to someone outside it or to a specialised service, and if there is immediate danger call emergency services."
+                        ),
+                        summaryAr = listOf(
+                            "الخلاف العادي فيه رأيين وخوف صفر، والإساءة فيها سيطرة وخوف.",
+                            "العلامة الأهم إنك بتعدّل كلامك خوفًا من رد الفعل.",
+                            "الإساءة محتاجة مختص وخطة سلامة، مش محاولة إصلاح لوحدك."
+                        ),
+                        summaryEn = listOf(
+                            "Ordinary conflict has two opinions and no fear; abuse has control and fear.",
+                            "The clearest sign is editing what you say to avoid a reaction.",
+                            "Abuse needs a professional and a safety plan, not a solo repair attempt."
                         ),
                         sourceAr = "المصدر: صفحة Understanding anger على موقع Mind، وصفحة Get help with anger على موقع NHS.",
                         sourceEn = "Sources: Mind, Understanding anger; NHS, Get help with anger."
@@ -489,6 +611,16 @@ object AngerGuide {
                             "Fifth: if the problem repeats with the same person or the same kind of situation, treat it as a pattern: talk to whoever is responsible, ask for a change in the setup, or document what is happening.",
                             "Sixth: if the job itself has become harmful, with bullying, humiliation, impossible hours or constant threats, that is not an anger problem, that is a job decision. Get help, and do not let anger become the symptom you treat instead of the cause."
                         ),
+                        summaryAr = listOf(
+                            "الغضب في الشغل بيكلّف سمعتك وعلاقاتك، فالقرار فيه أهم من الرد.",
+                            "اكتب الرد وسيبه Draft، وحوّل الشكوى لحاجة قابلة للتنفيذ.",
+                            "لو المشكلة نمط متكرر، تعامل معاها كنمط مش كموقف."
+                        ),
+                        summaryEn = listOf(
+                            "Anger at work costs your reputation and relationships, so the decision matters more than the reply.",
+                            "Write the reply and leave it in drafts; turn the complaint into something actionable.",
+                            "If the problem repeats, treat it as a pattern, not an incident."
+                        ),
                         sourceAr = "المصدر: صفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA)، وصفحة Get help with anger على موقع NHS.",
                         sourceEn = "Sources: American Psychological Association, Control anger before it controls you; NHS, Get help with anger."
                     ),
@@ -516,6 +648,16 @@ object AngerGuide {
                             "Fourth, choose the right route: direct conversation if possible, HR, or the person above them. And if there is no route inside the company, that is information about the company, not about you.",
                             "Fifth, look after your health. Chronic work anger affects sleep and blood pressure, and that is not a luxury. If it is affecting your health, the decision is called protecting yourself.",
                             "If you have started dreading going to work, thinking about it constantly, or feeling you cannot continue, speak to a professional. That is not weakness, that is harm reduction."
+                        ),
+                        summaryAr = listOf(
+                            "الغضب من اللي فوقك بياخد شكل توتر جسمي وتفكير دايم.",
+                            "فرّق بين أسلوب مزعج وإساءة، ووثّق اللي بيحصل بتاريخه.",
+                            "حدد طلبك، واختار الطريق: كلام مباشر أو تصعيد أو تغيير مكان."
+                        ),
+                        summaryEn = listOf(
+                            "Anger at the person above you shows up as body tension and constant thinking.",
+                            "Separate an annoying style from abuse, and document what happens with dates.",
+                            "Define your request and choose the route: direct talk, escalation, or moving."
                         ),
                         sourceAr = "المصدر: صفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA)، وصفحة Understanding anger على موقع Mind.",
                         sourceEn = "Sources: American Psychological Association, Control anger before it controls you; Mind, Understanding anger."
@@ -557,6 +699,16 @@ object AngerGuide {
                             "If you are unsure whether you need help, start with your family doctor. One question in a clinic is cheaper and faster than years of denial or fear of a label.",
                             "Remember: getting help with anger does not change how people see you. It changes how comfortable they are around you, and how comfortable you are with yourself.",
                             "If you fear you will hurt someone right now: leave the situation, put distance between you and anything that could cause harm, and call someone you trust or your local emergency number. If a child or anyone else is at risk, do not leave them alone."
+                        ),
+                        summaryAr = listOf(
+                            "اطلب مساعدة لو الغضب بيأذي حد أو بيخوّف اللي حواليك.",
+                            "اطلبها كمان لو بقيت بتتجنب مواقف أو بتشرب عشان تهدى.",
+                            "العلاج بيتعلّم مهارات، ومفيش دوا للغضب بيتاخد لوحده."
+                        ),
+                        summaryEn = listOf(
+                            "Ask for help if anger is hurting someone or frightening people around you.",
+                            "Also ask if you are avoiding situations or drinking to calm down.",
+                            "Treatment teaches skills, and there is no stand-alone anger pill."
                         ),
                         sourceAr = "المصدر: صفحة Get help with anger على موقع NHS، وصفحة Understanding anger على موقع Mind، وصفحة Control anger before it controls you على موقع الجمعية الأمريكية لعلم النفس (APA).",
                         sourceEn = "Sources: NHS, Get help with anger; Mind, Understanding anger; American Psychological Association, Control anger before it controls you."

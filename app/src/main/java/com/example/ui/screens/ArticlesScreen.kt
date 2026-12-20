@@ -92,6 +92,7 @@ fun ArticleReaderScreen(
     val paragraphs = if (lang == AppLanguage.AR) article.bodyAr else article.bodyEn
     val bodyStyle = readerBodyStyle(readingScale, comfortableReading)
     val exerciseKey = GuideExerciseMap.forRead(article.id)
+    val summary = if (lang == AppLanguage.AR) article.summaryAr else article.summaryEn
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -108,6 +109,30 @@ fun ArticleReaderScreen(
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (summary.isNotEmpty()) {
+            Card(
+                shape = SakinaRadius.innerCard,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            ) {
+                Column(
+                    modifier = Modifier.padding(SakinaSpacing.m),
+                    verticalArrangement = Arrangement.spacedBy(SakinaSpacing.xxs)
+                ) {
+                    Text(
+                        strings.summaryLabel,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    summary.forEach { line ->
+                        Text(
+                            line,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                }
+            }
+        }
         paragraphs.forEach { paragraph ->
             Text(paragraph, style = bodyStyle)
         }
