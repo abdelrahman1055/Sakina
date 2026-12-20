@@ -17,7 +17,11 @@ import androidx.compose.material.icons.automirrored.rounded.Assignment
 import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Insights
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Nightlight
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -80,6 +84,10 @@ fun ToolsHubScreen(
         Triple(SakinaDestination.EMERGENCY, Icons.Rounded.Call, strings.emergencyTitle),
         Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle),
         Triple(SakinaDestination.EXERCISE_IMPACT, Icons.Rounded.Insights, strings.impactTitle),
+        Triple(SakinaDestination.ANGER_GUIDE, Icons.Rounded.LocalFireDepartment, strings.angerSectionTitle),
+        Triple(SakinaDestination.STRESS_GUIDE, Icons.Rounded.Spa, strings.stressSectionTitle),
+        Triple(SakinaDestination.TIMEOUT_PLAN, Icons.Rounded.Timer, strings.timeoutPlanTitle),
+        Triple(SakinaDestination.ANGER_LOG, Icons.Rounded.EditNote, strings.angerLogTitle),
         Triple(SakinaDestination.ARTICLES, Icons.Rounded.MenuBook, strings.articlesTitle),
         Triple(SakinaDestination.STORIES, Icons.Rounded.Nightlight, strings.storiesTitle)
     )

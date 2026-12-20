@@ -67,7 +67,14 @@ data class UserSettings(
     val safetyWarningSigns: String = "",
     val safetyWhatHelps: String = "",
     val safetyContacts: String = "",
-    val safetyProfessionals: String = ""
+    val safetyProfessionals: String = "",
+    val timeoutSigns: String = "",
+    val timeoutLine: String = "",
+    val timeoutPlace: String = "",
+    val timeoutMinutes: Int = 15,
+    val timeoutCalm: String = "",
+    val timeoutReturn: String = "",
+    val angerLogRaw: String = ""
 ) {
     /** First chosen goal, kept so older screens that highlight one goal keep working. */
     val onboardingGoal: OnboardingGoal? get() = onboardingGoals.firstOrNull()
@@ -105,6 +112,13 @@ class SettingsPreferences(private val context: Context) {
         val SAFETY_HELPS = stringPreferencesKey("safety_helps")
         val SAFETY_CONTACTS = stringPreferencesKey("safety_contacts")
         val SAFETY_PRO = stringPreferencesKey("safety_professionals")
+        val TIMEOUT_SIGNS = stringPreferencesKey("timeout_signs")
+        val TIMEOUT_LINE = stringPreferencesKey("timeout_line")
+        val TIMEOUT_PLACE = stringPreferencesKey("timeout_place")
+        val TIMEOUT_MINUTES = intPreferencesKey("timeout_minutes")
+        val TIMEOUT_CALM = stringPreferencesKey("timeout_calm")
+        val TIMEOUT_RETURN = stringPreferencesKey("timeout_return")
+        val ANGER_LOG = stringPreferencesKey("anger_log")
     }
 
     val settingsFlow: Flow<UserSettings> = context.sakinaDataStore.data.map { prefs ->
@@ -150,7 +164,14 @@ class SettingsPreferences(private val context: Context) {
             safetyWarningSigns = prefs[Keys.SAFETY_SIGNS] ?: "",
             safetyWhatHelps = prefs[Keys.SAFETY_HELPS] ?: "",
             safetyContacts = prefs[Keys.SAFETY_CONTACTS] ?: "",
-            safetyProfessionals = prefs[Keys.SAFETY_PRO] ?: ""
+            safetyProfessionals = prefs[Keys.SAFETY_PRO] ?: "",
+            timeoutSigns = prefs[Keys.TIMEOUT_SIGNS] ?: "",
+            timeoutLine = prefs[Keys.TIMEOUT_LINE] ?: "",
+            timeoutPlace = prefs[Keys.TIMEOUT_PLACE] ?: "",
+            timeoutMinutes = prefs[Keys.TIMEOUT_MINUTES] ?: 15,
+            timeoutCalm = prefs[Keys.TIMEOUT_CALM] ?: "",
+            timeoutReturn = prefs[Keys.TIMEOUT_RETURN] ?: "",
+            angerLogRaw = prefs[Keys.ANGER_LOG] ?: ""
         )
     }
 
@@ -210,6 +231,23 @@ class SettingsPreferences(private val context: Context) {
             prefs[Keys.SAFETY_HELPS] = whatHelps
             prefs[Keys.SAFETY_CONTACTS] = contacts
             prefs[Keys.SAFETY_PRO] = professionals
+        }
+    }
+
+    suspend fun saveTimeoutPlan(plan: TimeoutPlan) {
+        context.sakinaDataStore.edit { prefs ->
+            prefs[Keys.TIMEOUT_SIGNS] = plan.signs
+            prefs[Keys.TIMEOUT_LINE] = plan.line
+            prefs[Keys.TIMEOUT_PLACE] = plan.place
+            prefs[Keys.TIMEOUT_MINUTES] = plan.minutes
+            prefs[Keys.TIMEOUT_CALM] = plan.calmDown
+            prefs[Keys.TIMEOUT_RETURN] = plan.returnLine
+        }
+    }
+
+    suspend fun saveAngerLog(entries: List<AngerLogEntry>) {
+        context.sakinaDataStore.edit { prefs ->
+            prefs[Keys.ANGER_LOG] = AngerLogCodec.encode(entries)
         }
     }
 

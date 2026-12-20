@@ -60,8 +60,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audio.SakinaAudioController
 import com.example.data.DatabaseSecurityState
 import com.example.data.SakinaDatabase
+import com.example.domain.GuidesCatalog
 import com.example.ui.components.SakinaDatabaseBlockedScreen
 import com.example.ui.screens.ActivationScreen
+import com.example.ui.screens.AngerLogScreen
+import com.example.ui.screens.GuideReaderScreen
+import com.example.ui.screens.GuideSectionScreen
+import com.example.ui.screens.TimeOutPlanScreen
 import com.example.ui.screens.AssessmentsScreen
 import com.example.ui.screens.BreathingScreen
 import com.example.ui.screens.CbtScreen
@@ -101,6 +106,8 @@ fun SakinaApp(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedGuideSectionId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedGuideReadId by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedStoryId by rememberSaveable { mutableStateOf<String?>(null) }
 
     val medicationDoses by viewModel.medicationDosesFlow.collectAsStateWithLifecycle(
@@ -270,6 +277,12 @@ fun SakinaApp(
                             SakinaDestination.ARTICLE_READER -> strings.articlesTitle
                             SakinaDestination.STORIES -> strings.storiesTitle
                             SakinaDestination.STORY_READER -> strings.storiesTitle
+                            SakinaDestination.ANGER_GUIDE -> strings.angerSectionTitle
+                            SakinaDestination.ANGER_READER -> strings.angerSectionTitle
+                            SakinaDestination.STRESS_GUIDE -> strings.stressSectionTitle
+                            SakinaDestination.STRESS_READER -> strings.stressSectionTitle
+                            SakinaDestination.TIMEOUT_PLAN -> strings.timeoutPlanTitle
+                            SakinaDestination.ANGER_LOG -> strings.angerLogTitle
                             SakinaDestination.SETTINGS -> strings.settingsTitle
                         }
 
@@ -544,6 +557,59 @@ fun SakinaApp(
                                             story = StoriesCatalog.byId(selectedStoryId)
                                         )
 
+                                        SakinaDestination.ANGER_GUIDE -> GuideSectionScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            section = GuidesCatalog.section("anger"),
+                                            onOpenRead = { id ->
+                                                selectedGuideSectionId = "anger"
+                                                selectedGuideReadId = id
+                                                navigateTo(SakinaDestination.ANGER_READER)
+                                            },
+                                            onOpenExercise = { key ->
+                                                destinationForExercise(key)?.let { navigateTo(it) }
+                                            }
+                                        )
+
+                                        SakinaDestination.ANGER_READER -> GuideReaderScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            read = GuidesCatalog.read(selectedGuideSectionId, selectedGuideReadId)
+                                        )
+
+                                        SakinaDestination.STRESS_GUIDE -> GuideSectionScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            section = GuidesCatalog.section("stress"),
+                                            onOpenRead = { id ->
+                                                selectedGuideSectionId = "stress"
+                                                selectedGuideReadId = id
+                                                navigateTo(SakinaDestination.STRESS_READER)
+                                            },
+                                            onOpenExercise = { key ->
+                                                destinationForExercise(key)?.let { navigateTo(it) }
+                                            }
+                                        )
+
+                                        SakinaDestination.STRESS_READER -> GuideReaderScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            read = GuidesCatalog.read(selectedGuideSectionId, selectedGuideReadId)
+                                        )
+
+                                        SakinaDestination.TIMEOUT_PLAN -> TimeOutPlanScreen(
+                                            strings = strings,
+                                            plan = uiState.timeoutPlan,
+                                            onSave = viewModel::saveTimeoutPlan
+                                        )
+
+                                        SakinaDestination.ANGER_LOG -> AngerLogScreen(
+                                            strings = strings,
+                                            entries = uiState.angerLog,
+                                            onAdd = viewModel::addAngerLogEntry,
+                                            onClear = viewModel::clearAngerLog
+                                        )
+
                                         SakinaDestination.EXERCISE_IMPACT -> ExerciseImpactScreen(
                                             strings = strings
                                         )
@@ -610,5 +676,18 @@ fun SakinaApp(
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+/** Guide exercises point at screens the app already has, or at the two anger tools. */
+private fun destinationForExercise(key: String): SakinaDestination? = when (key) {
+    "TIMEOUT_PLAN" -> SakinaDestination.TIMEOUT_PLAN
+    "ANGER_LOG" -> SakinaDestination.ANGER_LOG
+    "BREATHING" -> SakinaDestination.BREATHING
+    "PMR" -> SakinaDestination.PMR
+    "WORRY_TIME" -> SakinaDestination.WORRY_TIME
+    "ACTIVATION" -> SakinaDestination.ACTIVATION
+    "GRATITUDE" -> SakinaDestination.GRATITUDE
+    "MOOD" -> SakinaDestination.MOOD
     else -> null
 }

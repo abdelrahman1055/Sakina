@@ -383,6 +383,37 @@ interface SakinaStrings {
     val storyMinutesTemplate: String
     val storyAudioPending: String
     val storyGoodNight: String
+    val guideTopicsLabel: String
+    val guideExercisesLabel: String
+    val angerSectionTitle: String
+    val stressSectionTitle: String
+    val timeoutPlanTitle: String
+    val timeoutPlanIntro: String
+    val timeoutSignsTitle: String
+    val timeoutSignsHint: String
+    val timeoutLineTitle: String
+    val timeoutLineHint: String
+    val timeoutPlaceTitle: String
+    val timeoutPlaceHint: String
+    val timeoutMinutesTitle: String
+    val timeoutCalmTitle: String
+    val timeoutCalmHint: String
+    val timeoutReturnTitle: String
+    val timeoutReturnHint: String
+    val timeoutPlanSave: String
+    val timeoutPlanSaved: String
+    val angerLogTitle: String
+    val angerLogIntro: String
+    val angerLogSituation: String
+    val angerLogIntensity: String
+    val angerLogThoughts: String
+    val angerLogBody: String
+    val angerLogAction: String
+    val angerLogBetter: String
+    val angerLogAdd: String
+    val angerLogClear: String
+    val angerLogEmpty: String
+    val angerLogEntriesLabel: String
     val dbUnsafeTitle: String
     val dbUnsafeBody: String
     val dbUnsafeRetry: String
@@ -775,6 +806,37 @@ object Localization {
         override val storyMinutesTemplate = "%d دقايق"
         override val storyAudioPending = "التسجيل الصوتي لسه مجاش. اقراها دلوقتي، وأول ما يوصل التسجيل هيبقى هنا."
         override val storyGoodNight = "تصبح على خير."
+        override val guideTopicsLabel = "المواضيع"
+        override val guideExercisesLabel = "تمارين القسم"
+        override val angerSectionTitle = "إدارة الغضب"
+        override val stressSectionTitle = "إدارة الضغط"
+        override val timeoutPlanTitle = "خطة الوقت المستقطع"
+        override val timeoutPlanIntro = "اكتبها وإنت هادي، عشان تلاقيها جاهزة لما تحتاجها."
+        override val timeoutSignsTitle = "علاماتك البدري"
+        override val timeoutSignsHint = "مثال: الفك بيتقفل، صوتي بيعلى، إحساس سخونة في الوش"
+        override val timeoutLineTitle = "الجملة اللي هتقولها"
+        override val timeoutLineHint = "مثال: أنا محتاج خمس دقايق أرجع بعدها وأكمل"
+        override val timeoutPlaceTitle = "هتروح فين"
+        override val timeoutPlaceHint = "مثال: البلكونة، أو مشي حول البيت"
+        override val timeoutMinutesTitle = "المدة بالدقايق"
+        override val timeoutCalmTitle = "هتعمل إيه عشان تهدى"
+        override val timeoutCalmHint = "مثال: نفس بطيء ٦ مرات، وبعدها مشي"
+        override val timeoutReturnTitle = "أول حاجة هتقولها لما ترجع"
+        override val timeoutReturnHint = "مثال: شكرًا إنك استنيت. عايز أفهم إيه اللي حصل من وجهة نظرك"
+        override val timeoutPlanSave = "احفظ خطة الوقت المستقطع"
+        override val timeoutPlanSaved = "الخطة اتحفظت ✓"
+        override val angerLogTitle = "سجل الغضب"
+        override val angerLogIntro = "موقف واحد في كل مرة. بعد أسبوعين هتشوف النمط: نفس الوقت، نفس الشخص، نفس نوع الكلام."
+        override val angerLogSituation = "الموقف"
+        override val angerLogIntensity = "شدة الغضب من ١٠"
+        override val angerLogThoughts = "الأفكار اللي عدّت في دماغك"
+        override val angerLogBody = "إحساس جسمك"
+        override val angerLogAction = "عملت إيه"
+        override val angerLogBetter = "اللي كان ينفع تعمله"
+        override val angerLogAdd = "أضف للملف"
+        override val angerLogClear = "امسح السجل"
+        override val angerLogEmpty = "لسه مفيش مواقف متسجلة. أول موقف تكتبه هو أول خطوة."
+        override val angerLogEntriesLabel = "المواقف المسجلة"
         override val dbUnsafeTitle = "مش قادرين نأمّن بياناتك"
         override val dbUnsafeBody = "قاعدة بياناتك القديمة لسه موجودة على تليفونك زي ما هي، بس تحويلها لقاعدة مشفرة مكمّلش. سكينة مش هتشتغل على نسخة غير مشفرة ومش هتكتب أي بيانات جديدة، عشان مفيش حاجة تتلخبط. اقفل التطبيق وافتحه تاني، ولو المشكلة فضلت متعملش أي حاجة قبل ما تاخد نسخة من بياناتك."
         override val dbUnsafeRetry = "جرب تاني"
@@ -1163,6 +1225,37 @@ object Localization {
         override val storyMinutesTemplate = "%d min"
         override val storyAudioPending = "The voice recording is not here yet. You can read it now; it will appear here once recorded."
         override val storyGoodNight = "Good night."
+        override val guideTopicsLabel = "Topics"
+        override val guideExercisesLabel = "Exercises in this section"
+        override val angerSectionTitle = "Anger management"
+        override val stressSectionTitle = "Stress management"
+        override val timeoutPlanTitle = "Time-out plan"
+        override val timeoutPlanIntro = "Write it while you are calm, so it is ready when you need it."
+        override val timeoutSignsTitle = "Your early signs"
+        override val timeoutSignsHint = "For example: jaw tightens, voice rises, face gets hot"
+        override val timeoutLineTitle = "The sentence you will say"
+        override val timeoutLineHint = "For example: I need five minutes and then I will come back"
+        override val timeoutPlaceTitle = "Where you go"
+        override val timeoutPlaceHint = "For example: the balcony, or a walk around the block"
+        override val timeoutMinutesTitle = "How many minutes"
+        override val timeoutCalmTitle = "What you do to calm down"
+        override val timeoutCalmHint = "For example: slow breathing six times, then a walk"
+        override val timeoutReturnTitle = "The first thing you say when you return"
+        override val timeoutReturnHint = "For example: thank you for waiting; I want to hear how you saw it"
+        override val timeoutPlanSave = "Save the time-out plan"
+        override val timeoutPlanSaved = "Plan saved ✓"
+        override val angerLogTitle = "Anger log"
+        override val angerLogIntro = "One situation at a time. After two weeks a pattern shows: same time, same person, same kind of words."
+        override val angerLogSituation = "The situation"
+        override val angerLogIntensity = "Intensity out of 10"
+        override val angerLogThoughts = "The thoughts that went through your head"
+        override val angerLogBody = "What your body did"
+        override val angerLogAction = "What you did"
+        override val angerLogBetter = "What would have helped"
+        override val angerLogAdd = "Add to the log"
+        override val angerLogClear = "Clear the log"
+        override val angerLogEmpty = "No situations logged yet. The first one you write is the first step."
+        override val angerLogEntriesLabel = "Logged situations"
         override val dbUnsafeTitle = "We cannot secure your data"
         override val dbUnsafeBody = "Your old database is still on your phone exactly as it was, but converting it to an encrypted one did not finish. Sakina will not run on an unencrypted store and will not write anything new, so nothing gets mixed up. Close the app and open it again, and if it keeps happening do not go further before you take a copy of your data."
         override val dbUnsafeRetry = "Try again"

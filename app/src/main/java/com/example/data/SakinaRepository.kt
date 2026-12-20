@@ -49,6 +49,16 @@ class SakinaRepository(
         prefs.setAssessmentNoticeAcknowledged(acknowledged)
     suspend fun setCountryCode(code: String) = prefs.setCountryCode(code)
 
+    suspend fun saveTimeoutPlan(plan: TimeoutPlan) = prefs.saveTimeoutPlan(plan)
+
+    /** Adds one anger log entry at the top of the stored list. */
+    suspend fun addAngerLogEntry(entry: AngerLogEntry) {
+        val current = AngerLogCodec.decode(prefs.settingsFlow.first().angerLogRaw)
+        prefs.saveAngerLog(AngerLogCodec.add(current, entry))
+    }
+
+    suspend fun clearAngerLog() = prefs.saveAngerLog(emptyList())
+
     suspend fun saveSafetyPlan(
         warningSigns: String,
         whatHelps: String,
@@ -394,6 +404,30 @@ class SakinaRepository(
             put("professionals", safety.safetyProfessionals)
         })
 
+        root.put("timeoutPlan", JSONObject().apply {
+            put("signs", safety.timeoutSigns)
+            put("line", safety.timeoutLine)
+            put("place", safety.timeoutPlace)
+            put("minutes", safety.timeoutMinutes)
+            put("calmDown", safety.timeoutCalm)
+            put("returnLine", safety.timeoutReturn)
+        })
+
+        val angerArr = JSONArray()
+        AngerLogCodec.decode(safety.angerLogRaw).forEach { e ->
+            angerArr.put(JSONObject().apply {
+                put("id", e.id)
+                put("date", e.dateIso)
+                put("situation", e.situation)
+                put("intensity", e.intensity)
+                put("thoughts", e.thoughts)
+                put("body", e.body)
+                put("action", e.action)
+                put("better", e.betterNextTime)
+            })
+        }
+        root.put("angerLog", angerArr)
+
         val plainJson = root.toString(2)
         return if (!password.isNullOrBlank()) {
             SakinaSecurity.encryptBackupWithPassword(plainJson, password)
@@ -427,6 +461,8 @@ class SakinaRepository(
                 presets = parsed.presets,
                 doses = parsed.doses
             )
+            parsed.timeoutPlan?.let { prefs.saveTimeoutPlan(it) }
+            parsed.angerLog?.let { prefs.saveAngerLog(it) }
             parsed.safety?.let { plan ->
                 prefs.saveSafetyPlan(
                     warningSigns = plan.warningSigns,
@@ -462,6 +498,8 @@ class SakinaRepository(
         private data class ParsedBundle(
             val doses: List<MedicationDose>,
             val safety: SafetyPlanBackup?,
+            val timeoutPlan: TimeoutPlan? = null,
+            val angerLog: List<AngerLogEntry>? = null,
             val moods: List<MoodEntry>,
             val sleep: List<SleepEntry>,
             val cbt: List<CbtRecord>,
@@ -647,7 +685,46 @@ class SakinaRepository(
                     )
                 }
 
-                ParsedBundle(doses, safety, moods, sleep, cbt, worries, gratitude, assessments, presets)
+                val timeoutPlan = root.optJSONObject("timeoutPlan")?.let { o ->
+                    TimeoutPlan(
+                        signs = o.optString("signs", ""),
+                        line = o.optString("line", ""),
+                        place = o.optString("place", ""),
+                        minutes = o.optInt("minutes", 15),
+                        calmDown = o.optString("calmDown", ""),
+                        returnLine = o.optString("returnLine", "")
+                    )
+                }
+
+                val angerLog = root.optJSONArray("angerLog")?.let { arr ->
+                    (0 until arr.length()).mapNotNull { i ->
+                        val o = arr.optJSONObject(i) ?: return@mapNotNull null
+                        AngerLogEntry(
+                            id = o.optString("id"),
+                            dateIso = o.optString("date"),
+                            situation = o.optString("situation"),
+                            intensity = o.optInt("intensity", 0),
+                            thoughts = o.optString("thoughts"),
+                            body = o.optString("body"),
+                            action = o.optString("action"),
+                            betterNextTime = o.optString("better")
+                        )
+                    }
+                }
+
+                ParsedBundle(
+                    doses = doses,
+                    safety = safety,
+                    timeoutPlan = timeoutPlan,
+                    angerLog = angerLog,
+                    moods = moods,
+                    sleep = sleep,
+                    cbt = cbt,
+                    worries = worries,
+                    gratitude = gratitude,
+                    assessments = assessments,
+                    presets = presets
+                )
             }.getOrNull()
         }
 

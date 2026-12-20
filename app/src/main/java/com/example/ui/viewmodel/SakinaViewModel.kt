@@ -15,7 +15,10 @@ import com.example.data.MoodEntry
 import com.example.data.OnboardingGoal
 import com.example.data.ReminderSettings
 import com.example.data.SakinaDatabase
+import com.example.data.AngerLogCodec
+import com.example.data.AngerLogEntry
 import com.example.data.SakinaRepository
+import com.example.data.TimeoutPlan
 import com.example.data.SettingsPreferences
 import com.example.data.SleepEntry
 import com.example.data.SoundPreset
@@ -67,6 +70,12 @@ enum class SakinaDestination {
     ARTICLE_READER,
     STORIES,
     STORY_READER,
+    ANGER_GUIDE,
+    ANGER_READER,
+    STRESS_GUIDE,
+    STRESS_READER,
+    TIMEOUT_PLAN,
+    ANGER_LOG,
     SETTINGS
 }
 
@@ -92,6 +101,8 @@ data class SakinaUiState(
     val recommendation: RecommendationResult? = null,
     val weeklySummary: WeeklyReportSummary = ReportExporter.computeWeeklySummary(emptyList(), emptyList()),
     val monthlySummary: WeeklyReportSummary = ReportExporter.computeReportSummary(emptyList(), emptyList(), isMonthly = true),
+    val timeoutPlan: TimeoutPlan = TimeoutPlan(),
+    val angerLog: List<AngerLogEntry> = emptyList(),
     val isLocked: Boolean = false,
     val showLowMoodAlert: Boolean = false,
     val isSleepModeVisible: Boolean = false,
@@ -205,6 +216,15 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
                 lang = settings.language,
                 privacyRedacted = false
             ),
+            timeoutPlan = TimeoutPlan(
+                signs = settings.timeoutSigns,
+                line = settings.timeoutLine,
+                place = settings.timeoutPlace,
+                minutes = settings.timeoutMinutes,
+                calmDown = settings.timeoutCalm,
+                returnLine = settings.timeoutReturn
+            ),
+            angerLog = AngerLogCodec.decode(settings.angerLogRaw),
             isLocked = locked,
             showLowMoodAlert = trans.showLowMood,
             isSleepModeVisible = trans.sleepMode,
@@ -278,6 +298,18 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun logDose(dateIso: String, timeLabel: String, taken: Boolean) {
         viewModelScope.launch { repo.logDose(dateIso, timeLabel, taken) }
+    }
+
+    fun saveTimeoutPlan(plan: TimeoutPlan) {
+        viewModelScope.launch { repo.saveTimeoutPlan(plan) }
+    }
+
+    fun addAngerLogEntry(entry: AngerLogEntry) {
+        viewModelScope.launch { repo.addAngerLogEntry(entry) }
+    }
+
+    fun clearAngerLog() {
+        viewModelScope.launch { repo.clearAngerLog() }
     }
 
     fun saveSafetyPlan(
