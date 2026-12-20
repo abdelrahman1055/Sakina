@@ -76,6 +76,7 @@ enum class SakinaDestination {
     STRESS_READER,
     TIMEOUT_PLAN,
     ANGER_LOG,
+    LIBRARY_SEARCH,
     SETTINGS
 }
 
@@ -298,6 +299,14 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun logDose(dateIso: String, timeLabel: String, taken: Boolean) {
         viewModelScope.launch { repo.logDose(dateIso, timeLabel, taken) }
+    }
+
+    fun setReadingScale(scale: Float) {
+        viewModelScope.launch { repo.setReadingScale(scale) }
+    }
+
+    fun setComfortableReading(enabled: Boolean) {
+        viewModelScope.launch { repo.setComfortableReading(enabled) }
     }
 
     fun saveTimeoutPlan(plan: TimeoutPlan) {

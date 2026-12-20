@@ -66,6 +66,7 @@ import com.example.ui.screens.ActivationScreen
 import com.example.ui.screens.AngerLogScreen
 import com.example.ui.screens.GuideReaderScreen
 import com.example.ui.screens.GuideSectionScreen
+import com.example.ui.screens.LibrarySearchScreen
 import com.example.ui.screens.TimeOutPlanScreen
 import com.example.ui.screens.AssessmentsScreen
 import com.example.ui.screens.BreathingScreen
@@ -283,6 +284,7 @@ fun SakinaApp(
                             SakinaDestination.STRESS_READER -> strings.stressSectionTitle
                             SakinaDestination.TIMEOUT_PLAN -> strings.timeoutPlanTitle
                             SakinaDestination.ANGER_LOG -> strings.angerLogTitle
+                            SakinaDestination.LIBRARY_SEARCH -> strings.librarySearchTitle
                             SakinaDestination.SETTINGS -> strings.settingsTitle
                         }
 
@@ -539,7 +541,10 @@ fun SakinaApp(
                                         SakinaDestination.ARTICLE_READER -> ArticleReaderScreen(
                                             strings = strings,
                                             lang = uiState.settings.language,
-                                            article = ArticlesCatalog.byId(selectedArticleId)
+                                            article = ArticlesCatalog.byId(selectedArticleId),
+                                            readingScale = uiState.settings.readingScale,
+                                            comfortableReading = uiState.settings.comfortableReading,
+                                            onOpenExercise = { key -> destinationForExercise(key)?.let { navigateTo(it) } }
                                         )
 
                                         SakinaDestination.STORIES -> StoriesScreen(
@@ -574,7 +579,10 @@ fun SakinaApp(
                                         SakinaDestination.ANGER_READER -> GuideReaderScreen(
                                             strings = strings,
                                             lang = uiState.settings.language,
-                                            read = GuidesCatalog.read(selectedGuideSectionId, selectedGuideReadId)
+                                            read = GuidesCatalog.read(selectedGuideSectionId, selectedGuideReadId),
+                                            readingScale = uiState.settings.readingScale,
+                                            comfortableReading = uiState.settings.comfortableReading,
+                                            onOpenExercise = { key -> destinationForExercise(key)?.let { navigateTo(it) } }
                                         )
 
                                         SakinaDestination.STRESS_GUIDE -> GuideSectionScreen(
@@ -594,7 +602,10 @@ fun SakinaApp(
                                         SakinaDestination.STRESS_READER -> GuideReaderScreen(
                                             strings = strings,
                                             lang = uiState.settings.language,
-                                            read = GuidesCatalog.read(selectedGuideSectionId, selectedGuideReadId)
+                                            read = GuidesCatalog.read(selectedGuideSectionId, selectedGuideReadId),
+                                            readingScale = uiState.settings.readingScale,
+                                            comfortableReading = uiState.settings.comfortableReading,
+                                            onOpenExercise = { key -> destinationForExercise(key)?.let { navigateTo(it) } }
                                         )
 
                                         SakinaDestination.TIMEOUT_PLAN -> TimeOutPlanScreen(
@@ -621,11 +632,30 @@ fun SakinaApp(
                                             onLogDose = viewModel::logDose
                                         )
 
+                                        SakinaDestination.LIBRARY_SEARCH -> LibrarySearchScreen(
+                                            strings = strings,
+                                            lang = uiState.settings.language,
+                                            onOpenArticle = { id ->
+                                                selectedArticleId = id
+                                                navigateTo(SakinaDestination.ARTICLE_READER)
+                                            },
+                                            onOpenRead = { sectionId, readId ->
+                                                selectedGuideSectionId = sectionId
+                                                selectedGuideReadId = readId
+                                                navigateTo(
+                                                    if (sectionId == "anger") SakinaDestination.ANGER_READER
+                                                    else SakinaDestination.STRESS_READER
+                                                )
+                                            }
+                                        )
+
                                         SakinaDestination.SETTINGS -> SettingsScreen(
                                             strings = strings,
                                             settings = uiState.settings,
                                             onSelectLanguage = viewModel::setLanguage,
                                             onSelectTheme = viewModel::setTheme,
+                                            onSelectReadingScale = viewModel::setReadingScale,
+                                            onToggleComfortableReading = viewModel::setComfortableReading,
                                             onSaveReminders = { reminders ->
                                                 viewModel.saveReminders(context, reminders)
                                             },

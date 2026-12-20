@@ -74,7 +74,9 @@ data class UserSettings(
     val timeoutMinutes: Int = 15,
     val timeoutCalm: String = "",
     val timeoutReturn: String = "",
-    val angerLogRaw: String = ""
+    val angerLogRaw: String = "",
+    val readingScale: Float = 1f,
+    val comfortableReading: Boolean = false
 ) {
     /** First chosen goal, kept so older screens that highlight one goal keep working. */
     val onboardingGoal: OnboardingGoal? get() = onboardingGoals.firstOrNull()
@@ -119,6 +121,8 @@ class SettingsPreferences(private val context: Context) {
         val TIMEOUT_CALM = stringPreferencesKey("timeout_calm")
         val TIMEOUT_RETURN = stringPreferencesKey("timeout_return")
         val ANGER_LOG = stringPreferencesKey("anger_log")
+        val READING_SCALE = stringPreferencesKey("reading_scale")
+        val READING_COMFORT = booleanPreferencesKey("reading_comfort")
     }
 
     val settingsFlow: Flow<UserSettings> = context.sakinaDataStore.data.map { prefs ->
@@ -171,7 +175,9 @@ class SettingsPreferences(private val context: Context) {
             timeoutMinutes = prefs[Keys.TIMEOUT_MINUTES] ?: 15,
             timeoutCalm = prefs[Keys.TIMEOUT_CALM] ?: "",
             timeoutReturn = prefs[Keys.TIMEOUT_RETURN] ?: "",
-            angerLogRaw = prefs[Keys.ANGER_LOG] ?: ""
+            angerLogRaw = prefs[Keys.ANGER_LOG] ?: "",
+            readingScale = (prefs[Keys.READING_SCALE] ?: "1.0").toFloatOrNull() ?: 1f,
+            comfortableReading = prefs[Keys.READING_COMFORT] ?: false
         )
     }
 
@@ -232,6 +238,14 @@ class SettingsPreferences(private val context: Context) {
             prefs[Keys.SAFETY_CONTACTS] = contacts
             prefs[Keys.SAFETY_PRO] = professionals
         }
+    }
+
+    suspend fun setReadingScale(scale: Float) {
+        context.sakinaDataStore.edit { it[Keys.READING_SCALE] = scale.toString() }
+    }
+
+    suspend fun setComfortableReading(enabled: Boolean) {
+        context.sakinaDataStore.edit { it[Keys.READING_COMFORT] = enabled }
     }
 
     suspend fun saveTimeoutPlan(plan: TimeoutPlan) {

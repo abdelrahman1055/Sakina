@@ -2,7 +2,9 @@ package com.example
 
 import com.example.data.AngerLogCodec
 import com.example.data.AngerLogEntry
+import com.example.domain.GuideExerciseMap
 import com.example.domain.GuidesCatalog
+import com.example.domain.LibrarySearch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -125,6 +127,32 @@ class GuideContentTests {
         assertEquals(AngerLogCodec.MAX_ENTRIES, added.size)
         assertEquals("new", added.first().id)
         assertEquals(AngerLogCodec.MAX_ENTRIES, AngerLogCodec.decode(AngerLogCodec.encode(added)).size)
+    }
+
+    @Test
+    fun everyReadHasAKnownExerciseOrNone() {
+        GuidesCatalog.all.flatMap { it.reads }.forEach { read ->
+            val key = GuideExerciseMap.forRead(read.id)
+            if (key != null) {
+                assertTrue("${read.id} -> $key", key in GuideExerciseMap.knownKeys)
+            }
+        }
+    }
+
+    @Test
+    fun searchFindsByTitleAndBody() {
+        assertTrue(LibrarySearch.search("الغضب").isNotEmpty())
+        assertTrue(LibrarySearch.search("الضغط").isNotEmpty())
+        assertTrue(LibrarySearch.search("نوم").isNotEmpty())
+        assertTrue(LibrarySearch.search("x").isEmpty())
+    }
+
+    @Test
+    fun searchIgnoresDiacriticsAndLetterVariants() {
+        val withHamza = LibrarySearch.search("إدارة")
+        val withoutHamza = LibrarySearch.search("اداره")
+        assertEquals(withHamza.size, withoutHamza.size)
+        assertTrue(withHamza.isNotEmpty())
     }
 
     @Test

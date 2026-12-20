@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Insights
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.MenuBook
@@ -84,6 +85,7 @@ fun ToolsHubScreen(
         Triple(SakinaDestination.EMERGENCY, Icons.Rounded.Call, strings.emergencyTitle),
         Triple(SakinaDestination.REPORT, Icons.Rounded.Description, strings.reportTitle),
         Triple(SakinaDestination.EXERCISE_IMPACT, Icons.Rounded.Insights, strings.impactTitle),
+        Triple(SakinaDestination.LIBRARY_SEARCH, Icons.Rounded.Search, strings.librarySearchTitle),
         Triple(SakinaDestination.ANGER_GUIDE, Icons.Rounded.LocalFireDepartment, strings.angerSectionTitle),
         Triple(SakinaDestination.STRESS_GUIDE, Icons.Rounded.Spa, strings.stressSectionTitle),
         Triple(SakinaDestination.TIMEOUT_PLAN, Icons.Rounded.Timer, strings.timeoutPlanTitle),

@@ -253,6 +253,18 @@ interface SakinaStrings {
     val themeWarm: String
     val guidedComingSoon: String
     val guidedSoonChip: String
+    val readingTitle: String
+    val readingFontNormal: String
+    val readingFontLarge: String
+    val readingFontHuge: String
+    val readingComfortLabel: String
+    val readingComfortHint: String
+    val librarySearchTitle: String
+    val librarySearchHint: String
+    val searchNoResults: String
+    val searchResultsLabel: String
+    val openExercise: String
+    val summaryLabel: String
     val remindersTitle: String
     val remindersSub: String
     val remBedtime: String
@@ -551,6 +563,18 @@ object Localization {
         override val guidedTitle = "جلسات بصوت حقيقي"
         override val guidedComingSoon = "التسجيلات دي هتكون بصوتي أنا. لسه بتتسجل، وأول ما توصل هتلاقيها هنا."
         override val guidedSoonChip = "قريب"
+        override val readingTitle = "القراية"
+        override val readingFontNormal = "خط عادي"
+        override val readingFontLarge = "خط أكبر"
+        override val readingFontHuge = "خط كبير أوي"
+        override val readingComfortLabel = "وضع القراية المريح"
+        override val readingComfortHint = "سطور أبعد ومسافة أريح لما تقرا كتير"
+        override val librarySearchTitle = "دوّر في المكتبة"
+        override val librarySearchHint = "اكتب كلمة: نوم، غضب، ضغط، قلق"
+        override val searchNoResults = "مفيش نتيجة بالكلمة دي. جرب كلمة أقصر أو مختلفة."
+        override val searchResultsLabel = "النتايج"
+        override val openExercise = "افتح التمرين"
+        override val summaryLabel = "باختصار"
         override val guidedSubtitle = "صوت بشري بيوجهك خطوة خطوة، مش نغمات. كلهم بنفس الجودة ومفيش طقطقة."
         override val soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض."
         override val stopAll = "وقّف الكل"
@@ -974,6 +998,18 @@ object Localization {
         override val guidedTitle = "Guided voice sessions"
         override val guidedComingSoon = "These will be in my own voice. They are still being recorded and will appear here when they arrive."
         override val guidedSoonChip = "Soon"
+        override val readingTitle = "Reading"
+        override val readingFontNormal = "Normal text"
+        override val readingFontLarge = "Larger text"
+        override val readingFontHuge = "Much larger text"
+        override val readingComfortLabel = "Comfortable reading mode"
+        override val readingComfortHint = "Wider lines and more space for long reads"
+        override val librarySearchTitle = "Search the library"
+        override val librarySearchHint = "Try a word: sleep, anger, stress, anxiety"
+        override val searchNoResults = "Nothing matched that word. Try a shorter or different word."
+        override val searchResultsLabel = "Results"
+        override val openExercise = "Open the exercise"
+        override val summaryLabel = "In short"
         override val guidedSubtitle = "A real voice walking you through it, not tones. Same quality across all of them."
         override val soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease."
         override val stopAll = "Stop All"

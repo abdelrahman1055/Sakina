@@ -71,6 +71,8 @@ fun SettingsScreen(
     settings: UserSettings,
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (SakinaThemeMode) -> Unit,
+    onSelectReadingScale: (Float) -> Unit = {},
+    onToggleComfortableReading: (Boolean) -> Unit = {},
     onSaveReminders: (ReminderSettings) -> Unit,
     onSetPin: (String?) -> Unit,
     onSetBiometric: (Boolean) -> Unit,
@@ -212,6 +214,38 @@ fun SettingsScreen(
                             modifier = Modifier.testTag("settings_theme_${mode.name}")
                         )
                     }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(strings.readingTitle, style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(
+                        1f to strings.readingFontNormal,
+                        1.15f to strings.readingFontLarge,
+                        1.3f to strings.readingFontHuge
+                    ).forEach { (scale, label) ->
+                        FilterChip(
+                            selected = kotlin.math.abs(settings.readingScale - scale) < 0.01f,
+                            onClick = { onSelectReadingScale(scale) },
+                            label = { Text(label) },
+                            modifier = Modifier.testTag("settings_reading_scale_${scale}")
+                        )
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(strings.readingComfortLabel, style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            strings.readingComfortHint,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = settings.comfortableReading,
+                        onCheckedChange = onToggleComfortableReading,
+                        modifier = Modifier.testTag("settings_reading_comfort")
+                    )
                 }
             }
         }

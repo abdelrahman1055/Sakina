@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import com.example.domain.GuideExerciseMap
 import com.example.domain.GuideRead
 import com.example.domain.GuideSection
 import com.example.i18n.AppLanguage
@@ -27,6 +29,7 @@ import com.example.i18n.SakinaStrings
 import com.example.ui.components.SakinaEmptyState
 import com.example.ui.theme.SakinaRadius
 import com.example.ui.theme.SakinaSpacing
+import com.example.ui.theme.readerBodyStyle
 
 /**
  * A long guide: sub-topics first, each with its own reads, then the exercises that belong to it.
@@ -166,7 +169,10 @@ fun GuideSectionScreen(
 fun GuideReaderScreen(
     strings: SakinaStrings,
     lang: AppLanguage,
-    read: GuideRead?
+    read: GuideRead?,
+    readingScale: Float = 1f,
+    comfortableReading: Boolean = false,
+    onOpenExercise: (String) -> Unit = {}
 ) {
     if (read == null) {
         Column(modifier = Modifier.padding(SakinaSpacing.l)) {
@@ -180,6 +186,8 @@ fun GuideReaderScreen(
     }
     val isAr = lang == AppLanguage.AR
     val paragraphs = if (isAr) read.bodyAr else read.bodyEn
+    val bodyStyle = readerBodyStyle(readingScale, comfortableReading)
+    val exerciseKey = GuideExerciseMap.forRead(read.id)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -197,7 +205,7 @@ fun GuideReaderScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         paragraphs.forEach { paragraph ->
-            Text(paragraph, style = MaterialTheme.typography.bodyLarge)
+            Text(paragraph, style = bodyStyle)
         }
         Card(
             shape = SakinaRadius.innerCard,
@@ -224,5 +232,13 @@ fun GuideReaderScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.secondary
         )
+        if (exerciseKey != null) {
+            Button(
+                onClick = { onOpenExercise(exerciseKey) },
+                modifier = Modifier.fillMaxWidth().testTag("read_exercise_${read.id}")
+            ) {
+                Text(strings.openExercise)
+            }
+        }
     }
 }

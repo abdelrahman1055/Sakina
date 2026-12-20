@@ -51,6 +51,10 @@ class SakinaRepository(
 
     suspend fun saveTimeoutPlan(plan: TimeoutPlan) = prefs.saveTimeoutPlan(plan)
 
+    suspend fun setReadingScale(scale: Float) = prefs.setReadingScale(scale)
+
+    suspend fun setComfortableReading(enabled: Boolean) = prefs.setComfortableReading(enabled)
+
     /** Adds one anger log entry at the top of the stored list. */
     suspend fun addAngerLogEntry(entry: AngerLogEntry) {
         val current = AngerLogCodec.decode(prefs.settingsFlow.first().angerLogRaw)
