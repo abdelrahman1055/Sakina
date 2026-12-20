@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.view.WindowManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -56,6 +57,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audio.SakinaAudioController
 import com.example.data.DatabaseSecurityState
@@ -96,6 +98,7 @@ import com.example.ui.screens.SplashDisclaimerScreen
 import com.example.ui.screens.ToolsHubScreen
 import com.example.ui.screens.WeeklyReportScreen
 import com.example.ui.screens.WorryTimeScreen
+import com.example.ui.theme.SakinaRadius
 import com.example.ui.theme.SakinaTheme
 import com.example.ui.viewmodel.SakinaDestination
 import com.example.ui.viewmodel.SakinaViewModel
@@ -191,6 +194,28 @@ fun SakinaApp(
     }
 
     val dbSecurity by SakinaDatabase.securityState.collectAsStateWithLifecycle()
+
+    // Backing out of the home screen closes the app by accident, so the first press only warns.
+    val hostActivity = context.findActivity()
+    var backExitArmed by remember { mutableStateOf(false) }
+    LaunchedEffect(backExitArmed) {
+        if (backExitArmed) {
+            delay(2000)
+            backExitArmed = false
+        }
+    }
+    BackHandler(
+        enabled = uiState.isReady &&
+            uiState.settings.disclaimerAccepted &&
+            !uiState.isLocked &&
+            currentDestination == SakinaDestination.HOME
+    ) {
+        if (backExitArmed) {
+            hostActivity?.finish()
+        } else {
+            backExitArmed = true
+        }
+    }
 
     CompositionLocalProvider(LocalLayoutDirection provides uiState.settings.language.layoutDirection) {
         SakinaTheme(
@@ -673,6 +698,26 @@ fun SakinaApp(
                                         )
                                     }
                                 }
+                            }
+                        }
+
+                        if (backExitArmed) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(bottom = 96.dp)
+                                    .background(
+                                        color = MaterialTheme.colorScheme.surfaceVariant,
+                                        shape = SakinaRadius.chip
+                                    )
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                                    .testTag("back_exit_hint")
+                            ) {
+                                Text(
+                                    strings.pressBackAgain,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                         }
 
