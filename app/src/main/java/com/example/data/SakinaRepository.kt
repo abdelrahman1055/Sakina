@@ -51,6 +51,8 @@ class SakinaRepository(
 
     suspend fun saveTimeoutPlan(plan: TimeoutPlan) = prefs.saveTimeoutPlan(plan)
 
+    suspend fun exerciseSessionsOnce(): List<ExerciseSession> = dao.getAllExerciseSessionsOnce()
+
     suspend fun setReadingScale(scale: Float) = prefs.setReadingScale(scale)
 
     suspend fun setComfortableReading(enabled: Boolean) = prefs.setComfortableReading(enabled)

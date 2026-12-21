@@ -18,6 +18,8 @@ import com.example.data.SakinaDatabase
 import com.example.data.AngerLogCodec
 import com.example.data.AngerLogEntry
 import com.example.data.SakinaRepository
+import com.example.domain.DoctorReportBuilder
+import com.example.domain.ReportExporter
 import com.example.data.TimeoutPlan
 import com.example.data.SettingsPreferences
 import com.example.data.SleepEntry
@@ -299,6 +301,25 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
 
     fun logDose(dateIso: String, timeLabel: String, taken: Boolean) {
         viewModelScope.launch { repo.logDose(dateIso, timeLabel, taken) }
+    }
+
+    /** Builds the doctor summary from his own records and hands it to the share sheet as a PDF. */
+    fun exportDoctorReport(context: Context, lang: AppLanguage) {
+        viewModelScope.launch {
+            val state = uiState.value
+            val doses = runCatching { repo.medicationDosesFlow.first() }.getOrDefault(emptyList())
+            val sessions = runCatching { repo.exerciseSessionsOnce() }.getOrDefault(emptyList())
+            val report = DoctorReportBuilder.build(
+                moods = state.moods,
+                sleep = state.sleepEntries,
+                assessments = state.assessments,
+                doses = doses,
+                sessions = sessions,
+                strings = state.strings,
+                lang = lang
+            )
+            ReportExporter.generateAndShareDoctorPdf(context, report, state.strings, lang)
+        }
     }
 
     fun setReadingScale(scale: Float) {

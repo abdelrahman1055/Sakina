@@ -79,6 +79,7 @@ fun SettingsScreen(
     onSetBlockScreenshots: (Boolean) -> Unit,
     onSetPrivacyNotification: (Boolean) -> Unit,
     onExportBackup: suspend (password: String?) -> String,
+    onExportDoctorReport: () -> Unit = {},
     onImportBackup: (rawContent: String, password: String?, replaceExisting: Boolean, (Boolean) -> Unit) -> Unit,
     onWipeAll: () -> Unit,
     onBack: () -> Unit
@@ -465,6 +466,18 @@ fun SettingsScreen(
                         modifier = Modifier.testTag("settings_privacy_notif_switch")
                     )
                 }
+
+                OutlinedButton(
+                    onClick = onExportDoctorReport,
+                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("settings_doctor_report_btn")
+                ) {
+                    Text(strings.doctorReportButton)
+                }
+                Text(
+                    strings.doctorReportHint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
                 Button(
                     onClick = {

@@ -266,6 +266,8 @@ interface SakinaStrings {
     val openExercise: String
     val summaryLabel: String
     val pressBackAgain: String
+    val doctorReportButton: String
+    val doctorReportHint: String
     val remindersTitle: String
     val remindersSub: String
     val remBedtime: String
@@ -577,6 +579,8 @@ object Localization {
         override val openExercise = "افتح التمرين"
         override val summaryLabel = "باختصار"
         override val pressBackAgain = "اضغط رجوع تاني عشان تقفل التطبيق"
+        override val doctorReportButton = "تقرير للدكتور (PDF)"
+        override val doctorReportHint = "ملخص من بياناتك تشاركه مع دكتورك."
         override val guidedSubtitle = "صوت بشري بيوجهك خطوة خطوة، مش نغمات. كلهم بنفس الجودة ومفيش طقطقة."
         override val soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض."
         override val stopAll = "وقّف الكل"
@@ -1013,6 +1017,8 @@ object Localization {
         override val openExercise = "Open the exercise"
         override val summaryLabel = "In short"
         override val pressBackAgain = "Press back again to close the app"
+        override val doctorReportButton = "Doctor report (PDF)"
+        override val doctorReportHint = "A summary of your own data to share with your doctor."
         override val guidedSubtitle = "A real voice walking you through it, not tones. Same quality across all of them."
         override val soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease."
         override val stopAll = "Stop All"

@@ -150,6 +150,91 @@ object ReportExporter {
         }.getOrDefault(false)
     }
 
+    /** The doctor report: plain sections of his own numbers, shared as a PDF. */
+    fun generateAndShareDoctorPdf(
+        context: Context,
+        report: DoctorReport,
+        strings: SakinaStrings,
+        lang: AppLanguage = AppLanguage.AR
+    ): Boolean {
+        return runCatching {
+            val dir = File(context.cacheDir, "reports").apply { mkdirs() }
+            val file = File(dir, "sakina-doctor-${SakinaRepository.todayIso()}.pdf")
+            val doc = PdfDocument()
+            val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+            val page = doc.startPage(pageInfo)
+            drawDoctorCanvas(context, page.canvas, 595f, 842f, report, strings, lang)
+            doc.finishPage(page)
+            FileOutputStream(file).use { doc.writeTo(it) }
+            doc.close()
+            shareFile(context, file, "application/pdf", report.title)
+            true
+        }.getOrDefault(false)
+    }
+
+    private fun drawDoctorCanvas(
+        context: Context,
+        canvas: Canvas,
+        width: Float,
+        height: Float,
+        report: DoctorReport,
+        strings: SakinaStrings,
+        lang: AppLanguage
+    ) {
+        val isAr = lang == AppLanguage.AR
+        val margin = 40f
+        val typeface = loadTypeface(context, lang)
+        canvas.drawColor(Color.WHITE)
+
+        val titlePaint = TextPaint().apply {
+            isAntiAlias = true
+            typeface = Typeface.create(typeface, Typeface.BOLD)
+            textSize = 20f
+            color = Color.rgb(24, 28, 50)
+            textAlign = if (isAr) Paint.Align.RIGHT else Paint.Align.LEFT
+        }
+        val bodyPaint = TextPaint().apply {
+            isAntiAlias = true
+            typeface = typeface
+            textSize = 12f
+            color = Color.rgb(40, 44, 60)
+            textAlign = if (isAr) Paint.Align.RIGHT else Paint.Align.LEFT
+        }
+        val headingPaint = TextPaint().apply {
+            isAntiAlias = true
+            typeface = Typeface.create(typeface, Typeface.BOLD)
+            textSize = 14f
+            color = Color.rgb(70, 60, 140)
+            textAlign = if (isAr) Paint.Align.RIGHT else Paint.Align.LEFT
+        }
+
+        val textX = if (isAr) width - margin else margin
+        var y = margin + 20f
+        val textWidth = (width - margin * 2).toInt()
+
+        y = drawWrappedText(canvas, report.title, textX, y, textWidth, titlePaint) + 8f
+        y = drawWrappedText(canvas, report.periodLabel, textX, y, textWidth, bodyPaint) + 16f
+
+        fun section(heading: String, lines: List<String>) {
+            if (lines.isEmpty()) return
+            y = drawWrappedText(canvas, heading, textX, y, textWidth, headingPaint) + 6f
+            lines.forEach { line ->
+                y = drawWrappedText(canvas, "\u2022 " + line, textX, y, textWidth, bodyPaint) + 4f
+            }
+            y += 12f
+        }
+
+        section(if (isAr) "\u0627\u0644\u0645\u0632\u0627\u062c" else "Mood", report.moodLines)
+        section(if (isAr) "\u0627\u0644\u0646\u0648\u0645" else "Sleep", report.sleepLines)
+        section(if (isAr) "\u0627\u0644\u0627\u0633\u062a\u0628\u064a\u0627\u0646\u0627\u062a" else "Questionnaires", report.assessmentLines)
+        section(if (isAr) "\u0627\u0644\u062f\u0648\u0627" else "Medication", report.medicationLines)
+        section(if (isAr) "\u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646" else "Exercises", report.exerciseLines)
+        section(if (isAr) "\u0645\u0644\u0627\u062d\u0638\u0627\u062a" else "Notes", report.insightLines)
+
+        y += 8f
+        drawWrappedText(canvas, report.disclaimer, textX, y, textWidth, bodyPaint)
+    }
+
     fun generateAndSharePng(
         context: Context,
         summary: WeeklyReportSummary,

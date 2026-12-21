@@ -807,6 +807,16 @@ object StressGuide {
                             "What helps is naming what is happening instead of saying I am stressed and stopping there. The name gives you a map: work, money, relationship, health. Each has a different route.",
                             "If stress is constant enough to block sleep, work or being around people, this is not a moment for more patience. It is a moment to speak to a doctor or a professional."
                         ),
+                        summaryAr = listOf(
+                            "الضغط رد فعل طبيعي على موقف صعب، مش ضعف فيك.",
+                            "شوية منه بيفيد وبيخلّيك منجز، والكتر منه بيستنزف.",
+                            "شكله بيختلف من واحد للتاني، فاعرف شكله عندك إنت."
+                        ),
+                        summaryEn = listOf(
+                            "Stress is a natural response to a hard situation, not weakness.",
+                            "A little helps you perform; too much drains you.",
+                            "It looks different in each person, so learn its shape in you."
+                        ),
                         sourceAr = "المصدر: صفحة Stress على موقع منظمة الصحة العالمية (WHO)، وصفحة Get help with stress على موقع NHS.",
                         sourceEn = "Sources: World Health Organization, Stress; NHS, Get help with stress."
                     ),
@@ -838,6 +848,16 @@ object StressGuide {
                             "Raised cortisol over a long period raises blood sugar and blood pressure, encourages fat storage around the waist and weakens immune function, so you get sick more often.",
                             "Which is why managing stress is not a luxury. It is part of general health, like food, sleep and movement, not something for when you have spare time.",
                             "Which is why it matters to separate things: chest pain, shortness of breath or severe dizziness deserve a doctor first, to rule out a medical cause. Only then treat it as stress."
+                        ),
+                        summaryAr = listOf(
+                            "الجسم بيطلع أدرينالين وكورتيزول فبيبقى في حالة استنفار.",
+                            "العلامات: صداع، شد عضلي، مشاكل هضم، نوم متلخبط، وتركيز ضعيف.",
+                            "الضغط المزمن بيأثر على المناعة والقلب والمزاج، مش إحساس بس."
+                        ),
+                        summaryEn = listOf(
+                            "The body releases adrenaline and cortisol and stays on alert.",
+                            "Signs: headaches, muscle tension, digestion trouble, broken sleep, poor focus.",
+                            "Chronic stress affects immunity, the heart and mood; it is not just a feeling."
                         ),
                         sourceAr = "المصدر: صفحة I'm So Stressed Out على موقع NIMH، وصفحة Stress symptoms على موقع Mayo Clinic، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: NIMH, I am So Stressed Out; Mayo Clinic, Stress symptoms; World Health Organization, Stress."
@@ -871,6 +891,16 @@ object StressGuide {
                             "If anxiety wakes with you at the start of the day, blocks sleep, or comes with a racing heart and constant muscle tension, that deserves an assessment. Do not wait for it to get worse.",
                             "If the feeling is there most days for weeks, or it stops you going out, working or sleeping, speak to a doctor or a professional. An assessment takes little time and saves months of guessing."
                         ),
+                        summaryAr = listOf(
+                            "الضغط بيرجع لسبب برّه وبيخف لما الموقف يتحل.",
+                            "القلق من جوه وبيقعد حتى لو مفيش خطر حالي.",
+                            "لو الإحساس مستمر من غير سبب واضح، ده أقرب للقلق ومحتاج تقييم."
+                        ),
+                        summaryEn = listOf(
+                            "Stress points to an outside cause and eases when it resolves.",
+                            "Anxiety is internal and stays even with no current threat.",
+                            "If it persists with no clear cause, it looks more like anxiety and deserves assessment."
+                        ),
                         sourceAr = "المصدر: صفحة I'm So Stressed Out على موقع NIMH، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: NIMH, I am So Stressed Out; World Health Organization, Stress."
                     ),
@@ -896,6 +926,16 @@ object StressGuide {
                             "There is a third kind, traumatic stress: one large event such as a loss or an accident. It can stay in the body for years as memories and alertness, and it needs specialised treatment.",
                             "So the important question is not whether you have stress, it is whether this stress ends or stays. If it has been there for months, handling it is different from managing one hard day.",
                             "If chronic stress comes with ongoing physical symptoms, low mood or insomnia, see a doctor. That is not weakness, your body is telling you the load is beyond its capacity."
+                        ),
+                        summaryAr = listOf(
+                            "فيه ضغط بيخلص مع الموقف، وضغط بيفضل شهور.",
+                            "المزمن هو اللي بيرتبط بضغط الدم والقلب والمناعة والنوم.",
+                            "السؤال المهم: الضغط ده بيخلص ولا بيفضل؟"
+                        ),
+                        summaryEn = listOf(
+                            "Some stress ends with the situation; some stays for months.",
+                            "The chronic kind is linked to blood pressure, the heart, immunity and sleep.",
+                            "The key question: does this stress end or stay?"
                         ),
                         sourceAr = "المصدر: صفحة Stress على موقع منظمة الصحة العالمية، وصفحة I'm So Stressed Out على موقع NIMH.",
                         sourceEn = "Sources: World Health Organization, Stress; NIMH, I am So Stressed Out."
@@ -936,6 +976,16 @@ object StressGuide {
                             "A practical method: take a page and make columns for the source, whether it is in your hands, the smallest step today, and who could help. The third column is what matters, because what is not in your hands has no step, and that releases energy that was burning in thinking.",
                             "If stress has been continuous for months and affects your days, speak to a professional. Analysing it with someone trained is faster than doing it alone."
                         ),
+                        summaryAr = listOf(
+                            "الضغط نادرًا مصدر واحد، غالبًا كذا حاجة شغالة في نفس الوقت.",
+                            "اكتب المصادر واسأل عن كل واحد: في إيدي أغيرها ولا لأ؟",
+                            "اللي مش في إيدك محتاج تغيّر تعاملك معاه، مش تحاول تغيره."
+                        ),
+                        summaryEn = listOf(
+                            "Stress is rarely one source; usually several are running at once.",
+                            "Write them down and ask of each: can I change this or not?",
+                            "What you cannot change needs a different way of carrying it."
+                        ),
                         sourceAr = "المصدر: صفحة Managing stress and building resilience على موقع Mind، وصفحة Get help with stress على موقع NHS.",
                         sourceEn = "Sources: Mind, Managing stress and building resilience; NHS, Get help with stress."
                     ),
@@ -968,6 +1018,16 @@ object StressGuide {
                             "Try a simple exercise: at the end of the day, write two things you did and two things that are not yours to carry. The second part is what releases you, because it restores boundaries you lost without noticing.",
                             "If you blame yourself for everything and the feeling of not being good enough never leaves, that can be part of anxiety or low mood. Speak to a professional instead of carrying it for years."
                         ),
+                        summaryAr = listOf(
+                            "جزء من الضغط بيتولد من معاييرك ومن قولك أيوه لكل حاجة.",
+                            "المقارنة بالناس على الشاشة بتخليك متأخر دايمًا.",
+                            "حدد أهم ٣ حاجات في اليوم، والباقي كماليات."
+                        ),
+                        summaryEn = listOf(
+                            "Part of stress comes from your own standards and saying yes to everything.",
+                            "Comparing yourself to people on a screen keeps you permanently behind.",
+                            "Name the three things that matter today; the rest is optional."
+                        ),
                         sourceAr = "المصدر: صفحة Managing stress and building resilience على موقع Mind، وصفحة Stress symptoms على موقع Mayo Clinic.",
                         sourceEn = "Sources: Mind, Managing stress and building resilience; Mayo Clinic, Stress symptoms."
                     ),
@@ -993,6 +1053,16 @@ object StressGuide {
                             "There is also a closing ritual: five minutes writing what got done, what is left, and the first thing tomorrow. That closes the loop and cuts the night-time thinking.",
                             "If work consistently demands more than your capacity, that is not a time-management problem, it is a workload problem. Ask for a change, talk to whoever is responsible, or consider an alternative. Your health has no replacement.",
                             "If you notice you work to avoid another feeling, or you cannot stop even on holiday, that is a pattern that needs a pause. Speak to a professional or to someone close who will listen."
+                        ),
+                        summaryAr = listOf(
+                            "لما الشغل مبيخلصش، الجسم بيفضل مستنفر والنوم بيتلخبط.",
+                            "حدود واضحة أحسن من نوايا: وقت معين بعد كده مفيش شغل.",
+                            "لو الحمل أكبر من طاقتك بشكل مستمر، دي مشكلة شغل مش تنظيم وقت."
+                        ),
+                        summaryEn = listOf(
+                            "When work never ends, the body stays on alert and sleep breaks.",
+                            "Clear boundaries beat intentions: a time after which work stops.",
+                            "If the load consistently exceeds your capacity, that is a work problem, not time management."
                         ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind.",
                         sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience."
@@ -1033,6 +1103,16 @@ object StressGuide {
                             "Movement does not have to be sport. Anything that keeps your body working for ten minutes improves the state: tidying, walking, stairs, or even standing up instead of a long sit.",
                             "If your body stays braced and unable to settle even after calming, and it is ongoing, see a doctor. There may be a medical cause or an anxiety condition that needs treatment."
                         ),
+                        summaryAr = listOf(
+                            "أسرع تهدئة بتيجي من الجسم: نفس بطيء وحركة.",
+                            "زفير أطول من الشهيق، وماية باردة، ومشي ١٠ دقايق.",
+                            "ابعد عن اللي بيقعّدك ساعات، لأنه بيرفع الضغط على المدى الطويل."
+                        ),
+                        summaryEn = listOf(
+                            "The fastest calm comes from the body: slow breathing and movement.",
+                            "A longer exhale, cold water, a ten-minute walk.",
+                            "Avoid what keeps you sitting for hours; it raises stress over time."
+                        ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Stress symptoms على موقع Mayo Clinic.",
                         sourceEn = "Sources: NHS, Get help with stress; Mayo Clinic, Stress symptoms."
                     ),
@@ -1064,6 +1144,16 @@ object StressGuide {
                             "A common mistake: planning the whole day, then the first interruption collapses the plan and the day feels ruined. Better: three priorities, the rest if possible. Finish the second and the day was a success.",
                             "If a task is big and frightening, break it until it sounds silly. Open the file. Write the title. A very small first step is what breaks the freeze.",
                             "If even the small step feels impossible, and it lasts while you feel there is no point, that can be low mood or anxiety that needs help. Speak to a professional instead of blaming yourself for not finishing."
+                        ),
+                        summaryAr = listOf(
+                            "إحساس إن كل حاجة كتير غالبًا معناه إنك شايفها كلها مرة واحدة.",
+                            "اكتبها، اختار حاجة واحدة، فكّكها، وحدد لها ٢٠ دقيقة.",
+                            "المهمة الصغيرة بتبدأ، والكبيرة بتوقف."
+                        ),
+                        summaryEn = listOf(
+                            "Feeling that everything is too much often means seeing it all at once.",
+                            "Write it down, pick one thing, break it down, give it twenty minutes.",
+                            "Small tasks start; big tasks stall."
                         ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind.",
                         sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience."
@@ -1104,6 +1194,16 @@ object StressGuide {
                             "Caffeine stays in the body for many hours. If you drink coffee after the afternoon and wake at night, try stopping by midday for a week and see the difference.",
                             "If your sleep has been irregular for months, or you wake up tired every day, see a doctor. Insomnia has treatment and it is not necessarily medication."
                         ),
+                        summaryAr = listOf(
+                            "الأساس اللي بيتنسي: نوم منتظم، حركة، وأكل في وقته.",
+                            "قلة النوم بترفع الكورتيزول وبتقلل التحكم في الانفعال.",
+                            "نص ساعة مشي في اليوم بتفرق أكتر من أي حاجة سحرية."
+                        ),
+                        summaryEn = listOf(
+                            "The basics people skip: steady sleep, movement, regular food.",
+                            "Poor sleep raises cortisol and lowers emotional control.",
+                            "A half-hour walk daily does more than any magic fix."
+                        ),
                         sourceAr = "المصدر: صفحة Stress symptoms على موقع Mayo Clinic، وتوصيات النشاط البدني على موقع منظمة الصحة العالمية، وصفحة Get help with stress على موقع NHS.",
                         sourceEn = "Sources: Mayo Clinic, Stress symptoms; World Health Organization physical activity recommendations; NHS, Get help with stress."
                     ),
@@ -1135,6 +1235,16 @@ object StressGuide {
                             "If you are a man in a culture that says men do not complain, know that talking is not complaining. It is organising what is inside you, and asking for help is not a deficiency. The evidence is consistent that social support lowers stress.",
                             "If you are afraid to tell someone close, start with a professional. There is no judgement, nothing leaves the room, and they have heard harder situations than the one you think is too much.",
                             "If you feel there is no hope at all or you are thinking of harming yourself, that is an emergency. Call someone close or your local emergency number now, and do not stay alone."
+                        ),
+                        summaryAr = listOf(
+                            "الكلام مع حد بيسمع بينزّل الضغط وبيغيّر الزاوية.",
+                            "مش لازم مشكلة كبيرة عشان تقول: أنا مشدود ومحتاج أتكلم.",
+                            "لو الضغط مستمر أسابيع أو بيمنع النوم والشغل، اكلم مختص."
+                        ),
+                        summaryEn = listOf(
+                            "Talking to someone who listens lowers stress and changes the angle.",
+                            "You do not need a big problem to say: I am wound up and need to talk.",
+                            "If it lasts weeks or blocks sleep and work, speak to a professional."
                         ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience; World Health Organization, Stress."
@@ -1169,6 +1279,16 @@ object StressGuide {
                             "Fourth: get outside help if you need it: someone to help at home, daytime care, or a professional for the relationship. Asking for help is not failure, it is redistributing the load.",
                             "And if there is fear, violence or threats at home, that is not stress, it is danger. Get specialised help, and if there is immediate danger call emergency services."
                         ),
+                        summaryAr = listOf(
+                            "البيت ساعات بيبقى مصدر الشد مش مكان الراحة.",
+                            "الحمل غير المتساوي والخلافات المتكررة بيسحبوا طاقة كل يوم.",
+                            "المساحة الشخصية والحدود بيقللوا التراكم، والمساعدة الخارجية مش فشل."
+                        ),
+                        summaryEn = listOf(
+                            "Home can be the source of pressure rather than the place of rest.",
+                            "An uneven load and repeated arguments drain energy daily.",
+                            "Personal space and boundaries reduce the buildup, and outside help is not failure."
+                        ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Managing stress and building resilience على موقع Mind.",
                         sourceEn = "Sources: NHS, Get help with stress; Mind, Managing stress and building resilience."
                     ),
@@ -1194,6 +1314,16 @@ object StressGuide {
                             "Fourth: watch yourself. If you become the only container for someone else's problems, you will wear down. Set limits: I am here, but I cannot talk about this every day.",
                             "Fifth: if you sense danger, such as talk of self-harm, deep hopelessness or threats, do not let it pass. Ask directly, call emergency services or a professional, and if there is immediate risk stay with them.",
                             "And if you start feeling stress symptoms from supporting someone else, that is normal and not shameful. Get support for yourself; it is not abandoning them."
+                        ),
+                        summaryAr = listOf(
+                            "ضغط حد قريب منك بيسحب منك إنت كمان، وده ضغط حقيقي.",
+                            "اسمع بدل ما تحل، واسأل: محتاج مساحة ولا كلام ولا حاجة عملية؟",
+                            "حدد حدودك، ولو في خطر متسيبش الموضوع."
+                        ),
+                        summaryEn = listOf(
+                            "A close person's stress drains you too, and that is real stress.",
+                            "Listen instead of solving, and ask: space, talk, or something practical?",
+                            "Set your limits, and if there is danger do not let it pass."
                         ),
                         sourceAr = "المصدر: صفحة Managing stress and building resilience على موقع Mind، وصفحة Get help with stress على موقع NHS.",
                         sourceEn = "Sources: Mind, Managing stress and building resilience; NHS, Get help with stress."
@@ -1228,6 +1358,16 @@ object StressGuide {
                             "Fourth: do not take painkillers repeatedly without follow-up. Frequent use can cause a different kind of headache, and you end up in a loop.",
                             "If the pain comes with low mood, constant anxiety or broken sleep, speak to a professional. Treating stress and anxiety measurably reduces physical symptoms for many people."
                         ),
+                        summaryAr = listOf(
+                            "وجع حقيقي من غير سبب ظاهر في الفحوصات مش معناه إنه في دماغك.",
+                            "الضغط بيغيّر حساسية الجسم للألم وبيشد العضلات وبيأثر على الهضم.",
+                            "اكشف الأول، وبعدها اشتغل على الحركة والنوم والتنفس."
+                        ),
+                        summaryEn = listOf(
+                            "Real pain with normal tests does not mean it is in your head.",
+                            "Stress changes pain sensitivity, tightens muscles and affects digestion.",
+                            "Get examined first, then work on movement, sleep and breathing."
+                        ),
                         sourceAr = "المصدر: صفحة Stress symptoms على موقع Mayo Clinic، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: Mayo Clinic, Stress symptoms; World Health Organization, Stress."
                     ),
@@ -1253,6 +1393,16 @@ object StressGuide {
                             "What helps is a small experiment: one week with less caffeine after midday, then look at sleep and anxiety. An experiment settles more than an argument.",
                             "If you use something regularly to calm down, or feel you cannot cut down, that deserves professional help and is not a matter of willpower.",
                             "If stress comes with a racing heart, insomnia or constant tension, see a doctor. There are practical options, and you do not have to live in that state."
+                        ),
+                        summaryAr = listOf(
+                            "القهوة والسجاير بيدّوا هدوء دقايق وبعدها بيزوّدوا التوتر.",
+                            "الكافيين بعد العصر بيسرق النوم، والنوم أهم أداة عندك.",
+                            "جرب أسبوع تقليل وشوف الفرق، ولو مش قادر اطلب مساعدة."
+                        ),
+                        summaryEn = listOf(
+                            "Coffee and cigarettes buy minutes of calm, then raise tension.",
+                            "Caffeine after the afternoon steals sleep, and sleep is your best tool.",
+                            "Try a week of cutting down and see; if you cannot, ask for help."
                         ),
                         sourceAr = "المصدر: صفحة Get help with stress على موقع NHS، وصفحة Stress على موقع منظمة الصحة العالمية.",
                         sourceEn = "Sources: NHS, Get help with stress; World Health Organization, Stress."

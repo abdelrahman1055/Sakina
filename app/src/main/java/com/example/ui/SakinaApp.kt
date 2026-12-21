@@ -690,6 +690,9 @@ fun SakinaApp(
                                             onSetBlockScreenshots = viewModel::setBlockScreenshots,
                                             onSetPrivacyNotification = viewModel::setPrivacyNotificationMode,
                                             onExportBackup = viewModel::exportBackupJson,
+                                            onExportDoctorReport = {
+                                                viewModel.exportDoctorReport(context, uiState.settings.language)
+                                            },
                                             onImportBackup = viewModel::importBackupJson,
                                             onWipeAll = {
                                                 viewModel.wipeAllData()
