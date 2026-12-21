@@ -37,7 +37,9 @@ class DoctorReportTests {
         wakeTime = "07:00",
         durationHours = hours,
         awakenings = awakenings,
-        quality = quality
+        quality = quality,
+        hadCaffeine = false,
+        usedPhone = false
     )
 
     @Test
