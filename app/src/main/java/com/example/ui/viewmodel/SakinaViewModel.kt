@@ -19,7 +19,6 @@ import com.example.data.AngerLogCodec
 import com.example.data.AngerLogEntry
 import com.example.data.SakinaRepository
 import com.example.domain.DoctorReportBuilder
-import com.example.domain.ReportExporter
 import com.example.data.TimeoutPlan
 import com.example.data.SettingsPreferences
 import com.example.data.SleepEntry

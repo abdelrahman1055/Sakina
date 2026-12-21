@@ -183,26 +183,26 @@ object ReportExporter {
     ) {
         val isAr = lang == AppLanguage.AR
         val margin = 40f
-        val typeface = loadTypeface(context, lang)
+        val baseTypeface = loadTypeface(context, lang)
         canvas.drawColor(Color.WHITE)
 
         val titlePaint = TextPaint().apply {
             isAntiAlias = true
-            typeface = Typeface.create(typeface, Typeface.BOLD)
+            typeface = Typeface.create(baseTypeface, Typeface.BOLD)
             textSize = 20f
             color = Color.rgb(24, 28, 50)
             textAlign = if (isAr) Paint.Align.RIGHT else Paint.Align.LEFT
         }
         val bodyPaint = TextPaint().apply {
             isAntiAlias = true
-            typeface = typeface
+            typeface = baseTypeface
             textSize = 12f
             color = Color.rgb(40, 44, 60)
             textAlign = if (isAr) Paint.Align.RIGHT else Paint.Align.LEFT
         }
         val headingPaint = TextPaint().apply {
             isAntiAlias = true
-            typeface = Typeface.create(typeface, Typeface.BOLD)
+            typeface = Typeface.create(baseTypeface, Typeface.BOLD)
             textSize = 14f
             color = Color.rgb(70, 60, 140)
             textAlign = if (isAr) Paint.Align.RIGHT else Paint.Align.LEFT
