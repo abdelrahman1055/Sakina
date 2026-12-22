@@ -420,7 +420,7 @@ object AngerGuide {
                         id = "anger_cant_leave",
                         titleAr = "لما مفيش خروج: الغضب في مكان مقفول",
                         titleEn = "When you cannot leave: anger in a closed room",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "أصعب مواقف الغضب هي اللي مش تقدر تخرج منها: اجتماع، عربية في زحمة، مطعم، أو مكان شغل قدام ناس.",
                             "في الحالات دي الوقت المستقطع مش متاح بشكل كامل، فتحتاج نسخة مصغّرة منه: تهدي جسمك وإنت في مكانك، وتأجل الرد بدل ما تمنعه.",
@@ -434,6 +434,9 @@ object AngerGuide {
                             "مثال: اجتماع عمل وفيه حد بيقاطعك كل مرة. إنت مش قادر تخرج، والغضب بيزيد. النسخة المصغّرة: زفير طويل، شد رجليك على الأرض، وجملة واحدة: خليني أكمل الفكرة وبعدين خد وقتك. الجملة دي بتحط حد من غير ما تعلّي الصوت، وبتخفف الإحساس بأنك مسلوب.",
                             "مثال تاني: عربية في زحمة وحد بيكسر عليك. مفيش حد ترد عليه، بس الجسم في حالة استنفار كاملة. هنا التصريف بيكون فيزيائي: افتح الشباك شوية، شد وإرخا إيدك على العجلة، وسمّي اللي حاصل: أنا محتقن من الزحمة مش من حد. بعد دقيقة الجسم بينزل لوحده.",
                             "وبعد الموقف، متسيبش اللي حصل من غير مراجعة: إيه اللي خلاني أحس إني محبوس؟ الوقت؟ إن مفيش حد سمعني؟ الإجابة دي بتوريك إيه اللي تعدّله المرة الجاية: تقعد قريب من الباب، تطلب استراحة، أو تتكلم قبل الاجتماع بدل جوّاه.",
+                            "وفيه مواقف تانية مشابهة: عيادة، أو طابور حكومي، أو مواصلات مزدحمة. المفتاح إنك تجهز نفسك قبل: ماية، سماعات، ووقت متوقع للانتظار. المعرفة المسبقة بتقلل الإحساس بأنك مسلوب، والانفعال بيرتفع أكتر لما تحس إنك محبوس من غير مخرج.",
+                            "ولو لقيت نفسك في موقف مش قادر تخرج منه، امسك حاجة بإيدك وشد عليها شوية وبعدين ارخي. الإحساس بالشد والإرخا بيدي الجسم إشارة إنه قادر يتحكم، وده بيقلل الاستنفار. تمرين صغير، بس بيشتغل في اللحظة.",
+                            "وبعد كل موقف صعب، سجل المدة والنتيجة: كام دقيقة استمر، وإيه اللي ساعد. بعد شوية هتعرف إن أغلب المواقف أقصر مما حسيت، والمعرفة دي لوحدها بتقلل الخوف قبل المرة الجاية.",
                             "ولو بقيت بتتجنب اجتماعات أو مواقف خوفًا من انفجارك، ده مش حل. الحل إنك تتعلم تتعامل، وده بيحتاج تدريب أو مختص."
                         ),
                         bodyEn = listOf(
@@ -449,6 +452,9 @@ object AngerGuide {
                             "An example: a work meeting where one person interrupts you every time. You cannot leave and the anger climbs. The compact version: a long exhale, press your feet into the floor, and one sentence: let me finish the thought and then take your time. It sets a boundary without raising your voice and eases the sense of being overridden.",
                             "Another example: traffic and someone cuts you off. There is nobody to answer, but the body is fully alert. Here the discharge is physical: open the window a little, tense and release your grip on the wheel, and name it: I am wound up by the traffic, not by a person. A minute later the body settles on its own.",
                             "Afterwards, do not leave the incident unreviewed: what made me feel trapped? The timing? That nobody heard me? The answer shows what to adjust next time: sit near the door, ask for a break, or raise it before the meeting instead of inside it.",
+                            "Similar situations: a clinic, a government queue, crowded transport. The key is preparing beforehand: water, headphones, and an expected waiting time. Knowing in advance lowers the sense of being overridden, and reactivity rises most when you feel trapped with no exit.",
+                            "If you are in a situation you cannot leave, hold something and squeeze, then release. The squeeze-and-release gives the body a signal that it can control something, which lowers the alert state. A small exercise, but it works in the moment.",
+                            "After each hard situation, log the duration and outcome: how many minutes it lasted, and what helped. After a while you will learn that most situations are shorter than they felt, and that knowledge alone lowers the fear beforehand.",
                             "If you have started avoiding meetings or situations for fear of your own reaction, that is not a solution. The solution is learning to handle it, and that takes practice or a professional."
                         ),
                         summaryAr = listOf(
@@ -475,7 +481,7 @@ object AngerGuide {
                         id = "anger_after",
                         titleAr = "بعد ما تهدى: السجل والإصلاح",
                         titleEn = "Afterwards: the log and the repair",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "أهم جزء في إدارة الغضب مش بيحصل وقت الغضب، بيحصل بعد ما يخلص. لأن اللي بيفرق في المرة الجاية هو اللي بتتعلمه بعدين.",
                             "ابدأ بسجل بسيط: الموقف، شدة الغضب من ١ لـ ١٠، الأفكار اللي عدّت في دماغك، إحساس جسمك، اللي عملته، واللي كان ينفع تعمله. سطرين لكل حاجة كفاية.",
@@ -490,6 +496,9 @@ object AngerGuide {
                             "مثال لمكالمة إصلاح بعد خناقة مع حد قريب: النهاردة الصبح زعقت عليك، وده مش أول مرة. اللي عملته مش مقبول، وأنا آسف. أنا كنت متضايق من حاجة تانية، وده مش عذر. عايز أعرف إيه اللي محتاجه مني دلوقتي، وإيه اللي يخليك تحس إن ده مش هيتكرر. أربع جمل، من غير شرح طويل، وبتفتح باب حقيقي.",
                             "وفيه حاجة بعد الاعتذار: التغيير المحدد. مش هبقى أهدى، لكن هخرج من الأوضة لما أحس إن صوتي بيطلع، وهقولك. الوعد المحدد بيتبني عليه ثقة، والوعد العام بيتنسى بعد أسبوع.",
                             "ولو الطرف التاني بيخاف منك، الاعتذار لوحده مش كفاية. الخوف مش بيتصلح بكلام، بيتصلح بسلوك متكرر وآمن. ولو في خوف، اطلب مساعدة مختص، ومتطلبش من اللي خايف إنه يثق بسرعة.",
+                            "ولو كتبت السجل لمدة شهر، هتلاقي حاجة مفيدة: أغلب المواقف مش جديدة، هي نفس النوع متكرر. النوع ده هو اللي محتاج خطة، مش كل موقف لوحده. الناس بتحاول تصلّح كل مرة، والنتيجة إنهم بيتعبوا من غير ما يحلوا السبب.",
+                            "وفيه حاجة تستاهل تسجيلها كمان: إيه اللي كان ناقصك قبل الموقف؟ نوم، أكل، وقت لوحدك، أو حد يساعدك في حاجة. لو نفس الحاجة ناقصة كل مرة، دي مش صدفة، دي سبب قابل للتعديل.",
+                            "وبعد شهر، راجع مع نفسك سؤال واحد: أنا بقيت أهدى أسرع، ولا المواقف بقت أقل؟ الأول مهارة، والتاني تغيير في الظروف. الاتنين مكسب، ومش لازم يحصلوا مع بعض.",
                             "ولو نفس الموقف بيرجع كل أسبوع، ده مش سوء حظ وده مش طبع. ده نمط محتاج شغل، وشغل مع مختص أسرع وأأمن من المحاولة لوحدك."
                         ),
                         bodyEn = listOf(
@@ -506,6 +515,9 @@ object AngerGuide {
                             "An example of a repair conversation after a fight with someone close: this morning I shouted at you, and it is not the first time. What I did was not acceptable, and I am sorry. I was upset about something else, and that is not an excuse. I want to know what you need from me now, and what would help you feel this will not repeat. Four sentences, no long explanation, and they open a real door.",
                             "After the apology comes the specific change. Not I will be calmer, but I will leave the room when I feel my voice rising, and I will tell you. Trust is built on specific promises, and general promises are forgotten within a week.",
                             "If the other person is afraid of you, an apology alone is not enough. Fear is not repaired with words, it is repaired with repeated, safe behaviour. Where there is fear, get professional help, and do not ask the frightened person to trust quickly.",
+                            "If you keep the log for a month, you will find something useful: most incidents are not new, they are the same type repeating. That type is what needs a plan, not each incident on its own. People try to fix each time, and end up tired without touching the cause.",
+                            "One more thing is worth logging: what were you short of before the incident? Sleep, food, time alone, or help with something. If the same thing is missing every time, that is not coincidence, it is an adjustable cause.",
+                            "After a month, review one question: am I settling faster, or are the situations fewer? The first is a skill, the second is a change in circumstances. Both are wins, and they do not have to arrive together.",
                             "If the same situation returns every week, that is not bad luck and it is not your nature. It is a pattern that needs work, and work with a professional is faster and safer than trying alone."
                         ),
                         summaryAr = listOf(
@@ -525,7 +537,7 @@ object AngerGuide {
                         id = "anger_with_kids",
                         titleAr = "لما تغضب قدام ولادك",
                         titleEn = "When you get angry in front of your kids",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الأطفال بيتعلموا من اللي بيشوفوه مش من اللي بنقوله. لما يشوفوك بتغضب وتزعق، بيتعلموا إن ده شكل التعامل مع الضغط، حتى لو عمرهم سنين قليلة.",
                             "ده مش حكم عليك. كل أب وأم بيغضب. اللي بيفرق هو اللي بيحصل بعد الغضب، وهل الطفل بيفهم إنه مش السبب.",
@@ -537,6 +549,9 @@ object AngerGuide {
                             "مثال واقعي: ابنك كب اللبن على اللابتوب وإنت في مكالمة شغل، وصوتك طلع قبل ما تفكر. المهم مش إن الصوت طلع، المهم اللي حصل بعده. لو كمّلت زعيق وتهديد، هو بيتعلم إن الغلط بيجيب صوت عالي، ومش بيتعلم إيه اللي يعمله تاني مرة. لو وقفت، خدت نفس، وقلت أنا متضايق جدًا وهاخد دقيقة وأرجع، هو بيتعلم إن الغضب ممكن يتأجل من غير ما يتحول لصوت عالي. الدرس بيوصل بالفعل، مش بالكلام.",
                             "وطريقة عملية لليلة صعبة: أول ما تحس إن صوتك بيطلع، عد تلاتة في سرك واخرج من الأوضة لو ينفع. لما ترجع، اقعد على مستوى عينه وقول تلات حاجات بس: اللي حصل، وإحساسك، والاتفاق الجديد. مثال: اللبن وقع على اللابتوب، وأنا اتضايقت جدًا. المرة الجاية الكوباية تتشرب بعيد عن الترابيزة. جمل قصيرة من غير محاضرة بتوصل أسرع من ساعة كلام.",
                             "وحاجة صغيرة بتفرق كتير: متوعدش بحاجة مش هتعملها. لو قلت هاخد دقيقة، خدها فعلًا وارجع. الطفل بيكشف الكلام الفاضي أسرع مما نتخيل، والثبات هو اللي بيعلمه إن البيت مكان آمن، مش الاعتذار لوحده.",
+                            "ولو عندك أكتر من طفل، خد بالك من حاجة: الطفل اللي بيشوف الزعيق بيتعلم إن الصوت العالي هو اللي بياخد حقه. بعد كده بيبدأ يستخدمه، وإنت بتتعصب إنه بقى بيعلي صوته. الحل إنه يشوف نموذج تاني: الكلام الهادي اللي بيوصل، والاعتذار اللي بيصلّح.",
+                            "وفيه مرحلة بتحتاج كلام مختلف: المراهقة. الطفل الصغير بيخاف من الصوت العالي، والمراهق بيرد عليه. لو الصوت بقى أسلوب البيت، المراهق بيتعلم إنه يرد بنفس الطريقة أو يسكت ويبعد. الاتنين مش علاقة.",
+                            "وافتكر إن الطفل مش محتاج أب مثالي، محتاج أب بيعتذر وبيصلّح. اللحظة اللي بتشوف فيها إن الغضب حصل والاعتذار جه بعده، هي اللي بتعلمه إن العلاقة بتتحمل الأخطاء. ده الدرس اللي بيفضل معاه أكتر من أي كلام.",
                             "ولو الغضب في البيت بيتكرر بشكل مرعب للولاد، ده نمط مش موقف. اطلب مساعدة، ومتسيبش الموضوع يتكرر."
                         ),
                         bodyEn = listOf(
@@ -550,6 +565,9 @@ object AngerGuide {
                             "A real example: your child knocks over a glass on the laptop while you are on a work call, and your voice rises before you think. What matters is not that the voice rose, it is what came next. If you carry on shouting and threatening, the child learns that mistakes bring noise, and does not learn what to do next time. If you stop, breathe, and say I am very upset and I need a minute and then I am back, the child learns that anger can be delayed without becoming noise. The lesson arrives through what you do, not what you say.",
                             "A practical way through a hard evening: the moment you feel your voice rising, count to three silently and leave the room if you can. When you come back, sit at eye level and say three things only: what happened, how you feel, and the new agreement. For example: the glass fell on the laptop and I was very upset. Next time we drink away from the table. Short sentences with no lecture land faster than an hour of talking.",
                             "One small thing matters a lot: do not promise what you will not do. If you said you need a minute, take it and come back. Children spot empty words faster than we think, and consistency is what teaches them the home is safe, not the apology alone.",
+                            "With more than one child, note this: a child who watches shouting learns that a loud voice is what gets you your rights. Then they start using it, and you are irritated that they raise their voice. The fix is seeing a different model: calm words that land, and an apology that repairs.",
+                            "One stage needs different words: adolescence. A small child fears a loud voice, a teenager answers it. If volume is the house style, the teenager learns either to answer the same way or to go quiet and distant. Neither is a relationship.",
+                            "Remember that a child does not need a perfect parent, they need a parent who apologises and repairs. The moment they see that anger happened and an apology followed is what teaches them a relationship can carry mistakes. That lesson stays longer than any speech.",
                             "And if the anger at home is repeated in a way that frightens the children, that is a pattern, not an incident. Get help and do not let it keep repeating."
                         ),
                         summaryAr = listOf(
@@ -576,7 +594,7 @@ object AngerGuide {
                         id = "anger_closest",
                         titleAr = "الغضب مع أقرب الناس",
                         titleEn = "Anger with the people closest to you",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "أكتر حد بنغضب عليه هو اللي بنحبه أكتر: الأم، الأب، الشريك، الأخ. وده مش تناقض غريب، وله تفسير.",
                             "البيت هو المكان اللي بنقل فيه التعب. لو اليوم كله كنت متحامل على نفسك في الشغل، أول مكان بتسيبه فيه هو البيت، وأول حد بيشوفك متعب هو أقرب الناس.",
@@ -587,6 +605,9 @@ object AngerGuide {
                             "مثال بيتكرر في بيوت كتير: حد قريب منك سأل سؤال بسيط عن الأكل، وإنت رديت بضيق. السؤال مكانش المشكلة، إنت كنت لسه جاي من يوم طويل. المشكلة إن اللي قدامك شاف الوش المتعصب، مش اليوم الطويل. وبعدها بيبدأ رد على الرد، والاتنين بيتكلموا عن الخناقة مش عن السبب.",
                             "وحل بسيط بيشتغل: أول ربع ساعة بعد ما تدخل البيت، متفتحش أي موضوع تقيل. اغسل إيدك، اشرب ماية، اقعد شوية لوحدك، وبعدها ادخل. وقبل ما تدخل قول جملة واحدة: أنا جاي تعبان، محتاج ربع ساعة وبعدها أنا معاك. الجملة دي بتمنع نص الخناقات لأنها بتشرح الحالة قبل ما حد يفسرها غلط.",
                             "وفيه حاجة اسمها الخناقة اللي بتتكرر: نفس الموضوع، نفس الجمل، نفس النهاية. لو لقيت نفسك بتعيد خناقة عمرها سنين، المشكلة مش في الموضوع، المشكلة في حاجة متحلتش. اسأل نفسك: إيه اللي محتاج أسمعه عشان أحس إن الموضوع خلص؟ ولو مش عارف الإجابة، ده سؤال يستحق جلسة مع مختص، مش خناقة رقم عشرين.",
+                            "وفيه حاجة بتتسلل للعلاقات القريبة: سجل الأخطاء. كل واحد بيفتكر آخر مرة، وبيقارن. السجل ده بيخلي أي خلاف صغير يفتح كل الملفات. الحل مش إنك تنسى، الحل إنك تتعامل مع الحاجة مرة واحدة وتقفلها، بدل ما تفضل مفتوحة للاستخدام في الخناقة الجاية.",
+                            "ولو زعقت على شريكك، الاعتذار لازم يكون عن الفعل مش عن ظروفك. جملة أنا زعقت عليك، وده مش مقبول، أقوى من جملة أنا كنت متضايق من الشغل. الأولى بتعترف، والتانية بتبرر، والتبرير بيخلي الطرف التاني يحس إنه مش مهم.",
+                            "وفيه سؤال بيسأله ناس كتير: إحنا بنختلف كتير، ده طبيعي؟ الخلاف طبيعي. اللي مش طبيعي إن نفس الخلاف يتكرر بنفس الألم من غير أي تغيير. التكرار ده إشارة إن في حاجة محتاجة مساعدة من برّه، مش صبر أكتر.",
                             "ولو لقيت نفسك بتستخدم الغضب عشان تسيطر أو تخلي الطرف التاني يخاف يقول رأيه، ده مش خلاف، ده نمط مؤذي. اطلب مساعدة مختص، وده مش وقت تجميل الصورة."
                         ),
                         bodyEn = listOf(
@@ -599,6 +620,9 @@ object AngerGuide {
                             "An example that repeats in many homes: someone close asks a simple question about dinner and you answer sharply. The question was not the problem, you had just come back from a long day. The problem is that the person in front of you saw the tense face, not the long day. Then reply meets reply, and both of you argue about the argument instead of the cause.",
                             "A simple fix works: for the first fifteen minutes after you get home, do not open anything heavy. Wash your hands, drink water, sit alone for a bit, then arrive. Before you walk in, say one sentence: I am tired, I need fifteen minutes and then I am with you. That sentence prevents half the fights because it explains the state before anyone misreads it.",
                             "There is also the fight that repeats: same topic, same lines, same ending. If you are replaying an argument that is years old, the topic is not the problem, something unresolved is. Ask yourself what you would need to hear to feel it is finished. If you do not know, that is a question for a session with a professional, not for fight number twenty.",
+                            "Something creeps into close relationships: the scoreboard of wrongs. Each person remembers the last time and compares. That scoreboard makes any small disagreement reopen every file. The fix is not forgetting, it is dealing with a thing once and closing it, rather than keeping it available for the next fight.",
+                            "If you shouted at your partner, the apology has to be about the act, not your circumstances. I shouted at you and that is not acceptable is stronger than I was upset about work. The first admits, the second explains away, and explaining away makes the other person feel unimportant.",
+                            "A common question: we disagree a lot, is that normal? Disagreement is normal. What is not normal is the same disagreement repeating with the same pain and no change. Repetition like that signals something needs outside help, not more patience.",
                             "And if you find you use anger to control, to make the other person afraid to say what they think, that is not a disagreement, that is a harmful pattern. Get professional help, and this is not the moment to protect your image."
                         ),
                         summaryAr = listOf(
@@ -673,7 +697,7 @@ object AngerGuide {
                         id = "anger_at_work",
                         titleAr = "الغضب في الشغل",
                         titleEn = "Anger at work",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الشغل مكان خطر للغضب: ضغط، تعامل مع ناس، وقواعد مش من عندك. والفرق إن الغضب في الشغل بيكلّفك حاجة ملموسة: سمعتك، وعلاقاتك، وممكن شغلك نفسه.",
                             "أول حاجة: مفيش رد في اللحظة. أي رسالة أو إيميل بتكتبه وإنت غضبان، اكتبه وسيبه Draft. راجع بعد ساعة. أغلب اللي هتحذفه كان هيكلفك كتير.",
@@ -684,6 +708,9 @@ object AngerGuide {
                             "مثال: مديرك كتب في شات الفريق إن الشغل اللي عملته متأخر، وإنت عارف إن التأخير سببه بيانات جت متأخر. أول رد بييجي في دماغك حاد. لو كتبته وبعتّه، خسرت المعركة قبل ما تبدأ، لأن اللي هيوصل هو أسلوبك مش حقيقتك. لو كتبته في المسودة وسبته ساعة، هتلاقي نفسك بتكتب نسخة أقصر وأقوى: الشغل كان جاهز يوم كذا، والبيانات وصلت يوم كذا، وأقدر أظبط المواعيد لو التوريد اتحسن.",
                             "وخد قاعدة عملية: في الشغل الغضب بيتقيّم بنتيجته مش بشدته. قبل أي رد اسأل نفسك سؤال واحد: إيه اللي عايز أوصله بعد ما أتكلم؟ لو الجواب واضح، اكتب الجملة اللي توصله. ولو مش واضح، اسكت وارجع بعد شوية. الصمت المؤقت أرخص بكتير من كلمة بتفضل في ملفك.",
                             "ولو لقيت نفسك بتغضب من نفس النوع من المواقف كل أسبوع، ده مش غضب، ده نمط محتاج حل هيكلي: وضوح في المهام، أو حدود في المواعيد، أو كلام مع المسؤول. الغضب المتكرر بيبقى إشارة إن في حاجة في النظام محتاجة تتغير، مش إنك محتاج تتحمل أكتر.",
+                            "وفيه نوع زميل بيستفز بشكل غير مباشر: تعليق ساخر في اجتماع، أو ملاحظة عن شغلك قدام حد تاني. الرد الفوري بيبقى صعب لأن اللي بيحصل مش واضح. اللي بينفع إنك تسميه في وقت هادي: في اجتماع كذا، التعليق ده خلاني أحس إن شغلي مش محترم، وعايز أفهم لو في مشكلة حقيقية.",
+                            "ولو الغضب بقى مرتبط بمواقف معينة، جهز ردودك مقدمًا. مش سكريبت كامل، جملتين أو تلاتة تستخدمها لما يحصل الموقف. التحضير بيقلل الإحساس بالمفاجأة، والمفاجأة هي اللي بتخلي الغضب يطلع قبل التفكير.",
+                            "ولو المشكلة مع المدير نفسه ومفيش تحسن بعد الكلام، فيه خطوة تانية: الكلام مع اللي فوقه أو مع الموارد البشرية، أو طلب نقل. مش كل مشكلة بتتحل من نفس المستوى اللي حصلت فيه.",
                             "وسادس حاجة: لو الشغل نفسه بقى مؤذي — تنمّر، إهانة، ساعات مستحيلة، تهديد مستمر — ده مش موضوع غضب، ده موضوع شغل محتاج قرار. اطلب مساعدة، ومتخليش الغضب يبقى العَرَض اللي بتتعامل معاه بدل السبب."
                         ),
                         bodyEn = listOf(
@@ -696,6 +723,9 @@ object AngerGuide {
                             "An example: your manager writes in the team chat that your work was late, and you know the delay came from data that arrived late. The first reply in your head is sharp. If you send it, you lose before you start, because what arrives is your tone, not your facts. If you write it and leave it an hour, you will write a shorter, stronger version: the work was ready on this date, the data arrived on that date, and I can protect the dates if the supply improves.",
                             "Take a practical rule: at work, anger is judged by its result, not its intensity. Before any reply ask one question: what do I want to land after I speak? If the answer is clear, write the sentence that lands it. If it is not clear, wait. A short silence costs far less than a line that stays in your file.",
                             "If the same kind of situation sets you off every week, that is not anger, it is a pattern that needs a structural fix: clear tasks, protected hours, or a conversation with the person in charge. Repeated anger is a signal that something in the setup needs to change, not that you need to endure more.",
+                            "One kind of colleague provokes indirectly: a sarcastic remark in a meeting, or a comment about your work in front of someone else. Reacting on the spot is hard because what happened is not clear. What works is naming it later, calmly: in that meeting, the comment made me feel my work was not respected, and I want to understand if there is a real problem.",
+                            "If anger has become tied to specific situations, prepare your replies in advance. Not a full script, two or three lines to use when it happens. Preparation lowers the surprise, and surprise is what makes anger rise before thinking.",
+                            "If the problem is with the manager and nothing improves after talking, there is another step: speaking to their manager or to HR, or asking for a transfer. Not every problem can be solved at the level where it started.",
                             "Sixth: if the job itself has become harmful, with bullying, humiliation, impossible hours or constant threats, that is not an anger problem, that is a job decision. Get help, and do not let anger become the symptom you treat instead of the cause."
                         ),
                         summaryAr = listOf(
@@ -715,7 +745,7 @@ object AngerGuide {
                         id = "anger_boss",
                         titleAr = "لما مديرك هو اللي بيولّعك",
                         titleEn = "When your manager is the trigger",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "فيه نوع غضب خاص بالشغل: الغضب من اللي فوقك. لأنه مش متاح لك ترد، ومش متاح لك تخرج، ومش متاح لك تتكلم بحرية.",
                             "الغضب في الحالة دي بياخد شكل تاني: جسمك بيتوتر قبل الاجتماعات، وبتصحى بتفكر في الشغل، وبتلاقي نفسك بتتكلم عنه مع نفسك في العربية.",
@@ -727,6 +757,9 @@ object AngerGuide {
                             "مثال: مديرك بيصحح شغلك قدام الفريق بأسلوب ساخر. إنت مش قادر ترد، ومش قادر تسكت من غير ما تحس بالذل. الرد في اللحظة غالبًا مش في صالحك، لكن الصمت الكامل برضه بيكلّفك. اللي بينفع إنك تجهز جملة واحدة هادية تستخدمها في اللحظة، زي: أقدر أراجع ده وأرد عليك بعد الاجتماع. الجملة دي بتوقف الموقف من غير خناقة، وبتديك وقت.",
                             "وبعدين فيه شغل بعد الموقف: اكتب في ملف عندك التاريخ واللي اتقال بالحرف، من غير تعليق. مش للشكوى، للوضوح. لما يبقى عندك عشر ملاحظات مكتوبة، الكلام مع الموارد البشرية أو مع اللي فوقه بيبقى مختلف تمامًا، لأنك بتتكلم بحقائق مش بإحساس. وبعدها اطلب حاجة محددة: تغيير طريقة التقييم، أو اجتماع أسبوعي واضح، أو نقل فريق.",
                             "وحاجة لازم تتقال: لو المدير بيهينك أو بيخوفك أو بيستخدم سلطته عشان يذلك، ده مش أسلوب إدارة وحش، ده تنمّر، ومش مسؤوليتك تصلّحه لوحدك. ولو جسمك بقى بيعمل أعراض قبل الشغل، زي صداع أو مغص أو أرق، ده مش خوف عادي، ده إشارة إن التكلفة بقت صحية مش مهنية.",
+                            "وفيه خطوة بيخاف منها ناس كتير: الكلام مع اللي فوق مديرك. مش لازم يبقى شكوى، ممكن يبقى سؤال عن المسار: عايز أفهم إزاي التقييم بيتم في الفريق ده، وإيه اللي متوقع مني. السؤال ده بيفتح عين الإدارة من غير ما تبان مشتكي.",
+                            "وخد بالك من أثر الشغل على جسمك كدليل مش كضعف. لو بقيت بتاخد إجازات مرضية أكتر، أو بتصحى بصداع قبل أيام الشغل، ده بيانات حقيقية تقدر تحكيها لو قررت تتحرك أو تسيب.",
+                            "ولو قررت تمشي، اطلع وإنت مرتب. متسيبش الشغل في يوم غضب من غير خطة. الخطة دي بتحميك ماديًا ونفسيًا، وبتخليك تختار بدل ما تهرب.",
                             "ولو بقيت بتخاف تروح الشغل، أو بتفكر في الشغل طول الوقت، أو حسيت إنك مش قادر تكمل، اكلم مختص. ده مش ضعف، ده إدارة ضرر."
                         ),
                         bodyEn = listOf(
@@ -740,6 +773,9 @@ object AngerGuide {
                             "An example: your manager corrects your work in front of the team with a sarcastic edge. You cannot answer back, and you cannot stay quiet without feeling humiliated. Replying in the moment usually costs you, but total silence costs you too. What helps is preparing one calm sentence to use in the moment, such as: I can review that and come back to you after the meeting. It stops the moment without a fight and buys you time.",
                             "Then there is the work after the moment: keep a private note with the date and the exact words, no commentary. Not for a complaint, for clarity. Once you have ten written notes, the conversation with HR or with your manager's manager is completely different, because you are speaking in facts rather than feelings. Then ask for something specific: a change in how reviews are done, a clear weekly meeting, or a team move.",
                             "One thing has to be said: if a manager humiliates you, frightens you, or uses authority to degrade you, that is not poor management style, it is bullying, and fixing it is not your job alone. And if your body has started producing symptoms before work, such as headaches, stomach pain or insomnia, that is not ordinary nerves, it is a signal that the cost has become health, not career.",
+                            "One step many people fear: talking to your manager's manager. It does not have to be a complaint, it can be a question about the path: I want to understand how reviews work in this team and what is expected of me. That question opens management's eyes without making you look like a complainer.",
+                            "Treat the effect on your body as evidence, not weakness. If you take more sick days, or wake with a headache on work days, that is real data you can describe if you decide to move or leave.",
+                            "If you decide to leave, leave organised. Do not quit on a day of anger with no plan. A plan protects you financially and emotionally, and lets you choose rather than escape.",
                             "If you have started dreading going to work, thinking about it constantly, or feeling you cannot continue, speak to a professional. That is not weakness, that is harm reduction."
                         ),
                         summaryAr = listOf(
@@ -931,7 +967,7 @@ object StressGuide {
                         id = "stress_body",
                         titleAr = "إيه اللي بيحصل في جسمك تحت الضغط",
                         titleEn = "What stress does inside your body",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "لما دماغك يحس بتحدي، بيطلع هرمونات زي الأدرينالين والكورتيزول. النتيجة إن القلب يدق أسرع، والعضلات تتشد، والنفس يسرع، والدماغ يبقى في حالة تأهب.",
                             "ده مفيد لوقت قصير. المشكلة إن الجسم مش بيفرق كتير بين ضغط حقيقي لمدة ساعة، وضغط شغل وفلوس مستمر لشهور. فبيفضل في نفس الحالة.",
@@ -942,6 +978,10 @@ object StressGuide {
                             "فيه أعضاء بتشتكي بصوت واطي: المعدة، الأمعاء، الجلد، ودورة النوم. ناس كتير بتروح لدكتور بطن أو جلد وبيطلع السبب ضغط مستمر، وده مش معناه إن الوجع مش حقيقي. الوجع حقيقي، والسبب مختلف.",
                             "والكورتيزول المرتفع لفترة طويلة بيرفع سكر الدم وضغط الدم، وبيخلي الجسم يخزن دهون في البطن، وبيقلل كفاءة جهاز المناعة، فبتتعب أكتر.",
                             "عشان كده التعامل مع الضغط مش رفاهية. هو جزء من الصحة العامة زي الأكل والنوم والحركة، مش حاجة تعملها لما تبقى فاضي.",
+                            "مثال من يوم شغل: حد قالك في الصبح إن في اجتماع مفاجئ، وجسمك دخل حالة استعداد قبل ما تنطق كلمة. القلب بسرعة، والكتفين اتشدوا، والمعدة قفلت. الاجتماع خلص، بس الجسم فضل في نفس الحالة لساعة بعدها. ده مش خيال، ده جهاز عصبي شغال على وضع الإنقاذ، ومحتاج إشارة إن الموقف خلص.",
+                            "وأول إشارة تقدر تدّيها لجسمك هي الزفير الطويل. الشهيق بيفعّل، والزفير بيهدي. جرب تلات مرات: شهيق ٤ ثواني، زفير ٦ أو ٨. لو عملتها بعد كل موقف مشدود، الجسم بيتعلم يرجع أسرع بدل ما يفضل مشدود لآخر اليوم.",
+                            "والحركة بتصرف الهرمونات اللي اتطلعت. مش محتاج جيم: عشر دقايق مشي بعد الأكل، أو طلوع سلم مرة، أو وقوف وشد وإرخا للكتفين. الجسم اللي اتحرك بيرجع أهدى أسرع من الجسم اللي قعد يفكر.",
+                            "وفيه سؤال بيسأله ناس كتير: إزاي أعرف إن ده ضغط مش مرض؟ القاعدة العملية: الأعراض اللي بتزيد في أوقات الضغط وبتخف في الأجازات والإجازات الأسبوعية، غالبًا ضغط. الأعراض المستمرة اللي مش بتتغير مع الوقت محتاجة فحص، ومش محتاجة تخمين.",
                             "عشان كده مهم تفرّق: لو عندك ألم صدر أو ضيق نفس أو دوخة شديدة، اكشف الأول عند دكتور عشان تستبعد سبب طبي. وبعدها بس تتعامل معاه كضغط."
                         ),
                         bodyEn = listOf(
@@ -954,6 +994,10 @@ object StressGuide {
                             "Some organs complain quietly: the stomach, the gut, the skin, and sleep. Many people see a doctor for stomach or skin problems and find the cause is ongoing stress, which does not make the pain unreal. The pain is real, the cause is different.",
                             "Raised cortisol over a long period raises blood sugar and blood pressure, encourages fat storage around the waist and weakens immune function, so you get sick more often.",
                             "Which is why managing stress is not a luxury. It is part of general health, like food, sleep and movement, not something for when you have spare time.",
+                            "A workday example: someone tells you first thing that a meeting was moved up, and your body goes into readiness before you say a word. Heart faster, shoulders tight, stomach closed. The meeting ends, but the body stays in that state for an hour after. That is not imagination, it is a nervous system on rescue mode, waiting for a signal that it is over.",
+                            "The first signal you can give it is a long exhale. Inhaling activates, exhaling settles. Try three rounds: in for four seconds, out for six or eight. Done after each tense moment, the body learns to come down faster instead of staying braced until evening.",
+                            "Movement discharges the hormones that were released. No gym needed: a ten-minute walk after eating, one flight of stairs, or standing to tense and release your shoulders. A body that has moved settles faster than a body sitting and thinking.",
+                            "A common question: how do I know this is stress and not illness? The practical rule: symptoms that rise in stressful periods and ease on weekends and holidays are usually stress. Symptoms that stay constant regardless of circumstances need assessment, not guesswork.",
                             "Which is why it matters to separate things: chest pain, shortness of breath or severe dizziness deserve a doctor first, to rule out a medical cause. Only then treat it as stress."
                         ),
                         summaryAr = listOf(
@@ -973,7 +1017,7 @@ object StressGuide {
                         id = "stress_vs_anxiety",
                         titleAr = "الضغط ولا القلق؟ الفرق اللي بيفرق",
                         titleEn = "Stress or anxiety: the difference that matters",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الناس بتستخدم الكلمتين بالتبادل، لكن الفرق بينهم بيساعدك تعرف إنت محتاج إيه.",
                             "الضغط عادة بيرجع لسبب برّه: شغل كتير، امتحان، مشكلة فلوس، خناقة، مرض. وبيخف أو يروح لما الموقف يتحل أو تتعلم تتعامل معاه.",
@@ -984,6 +1028,13 @@ object StressGuide {
                             "فيه علامة تانية بيفرقوا بيها: الضغط بيتحسن لما تاخد إجازة أو لما المشكلة تخلص. القلق بيستمر حتى وإنت في أجازة، وده اللي بيخلي الإجازة نفسها مش مريحة.",
                             "وممكن الاتنين يكونوا موجودين مع بعض: ضغط شغل مستمر يولّد قلق، والقلق يخليك تشيل همّ شغل أكتر. الدايرة دي بتتكسر لما تتعامل مع الاتنين، مش واحد بس.",
                             "ولو الإحساس بالقلق بقى بيصحى معاك من أول اليوم، أو بيمنعك تنام، أو بقى معاه خفقان وشد عضلي مستمر، ده يستحق تقييم من مختص. مش لازم تنتظر لحد ما يبقى أسوأ.",
+                            "مثال للفرق: واحد عنده تسليم كبير الأسبوع الجاي، حاسس بضغط، ولما التسليم خلص رجع طبيعي. وواحد تاني عنده إحساس مستمر إن حاجة وحشة هتحصل، من غير سبب واضح، وبيصحى بيه. الأول ضغط، والتاني أقرب للقلق، والاتنين محتاجين تعامل، بس مش بنفس الطريقة.",
+                            "لو السبب واضح برّه، ابدأ بتخفيف السبب: تنظيم الوقت، طلب مساعدة، أو تغيير الوضع. ولو الإحساس مستمر من غير سبب ظاهر، الشغل بيبقى على العادة والتفكير: وقت محدد للقلق في اليوم، تقليل الطمأنة المتكررة، ورجوع تدريجي للحاجات اللي بتتجنبها.",
+                            "وفيه أداة بسيطة اسمها وقت القلق: تحدد ربع ساعة في اليوم، تكتب فيها كل اللي مقلقك. باقي اليوم، لو الفكرة جت، تقول لنفسك: دي في وقت القلق الساعة كذا. مش بتمنع الفكرة، لكن بتمنعها من إنها تاخد اليوم كله.",
+                            "ولو الإحساس مستمر معظم الأيام لأسابيع، أو بيمنعك تنام أو تخرج أو تشتغل، ده وقت مختص. القلق له علاج معروف وفعّال، ومش محتاج توصل لآخر حد قبل ما تطلب مساعدة.",
+                            "وفيه حلقة مشهورة اسمها إيه لو: إيه لو حصل كذا، وإيه لو نسيت، وإيه لو زعقت. الدماغ بيحس إنه بيستعد، لكنه في الحقيقة بيعيد نفس السؤال. الحل مش إنك تمنع السؤال، الحل إنك تسأل سؤال تاني: إيه اللي في إيدي أعمله دلوقتي؟ لو في حاجة، اعملها. لو مفيش، ده وقت القلق مش وقت الحل.",
+                            "والطمأنة المتكررة بتشتغل في الأول وبعدين بتوقف عن الشغل. لو بتسأل حد نفس السؤال كل يوم عشان تحس بالأمان، جرّب تأجيل السؤال عشر دقايق، وبعدين نص ساعة. التأجيل التدريجي بيبني قدرة على تحمل عدم اليقين.",
+                            "ولو الإحساس بالقلق مرتبط بموقف معين، زي اجتماعات أو مواصلات، فيه علاج فعّال اسمه التعرض التدريجي. بيبدأ بخطوات صغيرة جدًا، وبيتدرج. مش لازم تعمله لوحدك، ومختص بيعرف يظبط السرعة الصح.",
                             "لو الإحساس مستمر معظم الأيام لمدة أسابيع، أو بيمنعك تخرج أو تشتغل أو تنام، اكلم دكتور أو مختص. التقييم مش هياخد وقت، وهيوفر عليك شهور من التخمين."
                         ),
                         bodyEn = listOf(
@@ -996,6 +1047,13 @@ object StressGuide {
                             "Another sign separates them: stress eases when you take leave or the problem resolves. Anxiety persists even on holiday, which is why the holiday itself stops feeling restful.",
                             "Both can be present at once: ongoing work stress creates anxiety, and anxiety makes you carry more of the work. The loop breaks when you deal with both, not one.",
                             "If anxiety wakes with you at the start of the day, blocks sleep, or comes with a racing heart and constant muscle tension, that deserves an assessment. Do not wait for it to get worse.",
+                            "An example of the difference: a man has a big deadline next week, feels pressure, and returns to normal when it is delivered. Another has a constant sense that something bad will happen, without a clear cause, and wakes up with it. The first is stress, the second is closer to anxiety, and both need attention, but not the same kind.",
+                            "If the cause is clearly external, start by reducing the cause: organising time, asking for help, or changing the situation. If the feeling persists without an obvious cause, the work is on habit and thinking: a set worry time each day, less repeated reassurance, and gradual return to what you avoid.",
+                            "A simple tool is a worry window: pick fifteen minutes a day and write everything that worries you. The rest of the day, when the thought arrives, tell yourself it belongs to the worry window at such a time. It does not block the thought, it stops it from taking the whole day.",
+                            "If the feeling is present most days for weeks, or stops you sleeping, going out or working, that is the time for a professional. Anxiety has well-known effective treatment, and you do not need to reach breaking point before asking.",
+                            "A well-known loop is the what-if: what if this happens, what if I forgot, what if I shouted. The brain feels like it is preparing, but it is replaying the same question. The fix is not blocking the question, it is asking another: what can I do about it right now? If there is something, do it. If not, this is worry time, not solving time.",
+                            "Repeated reassurance works at first and then stops working. If you ask someone the same question daily to feel safe, try delaying it ten minutes, then half an hour. Gradual delay builds tolerance for uncertainty.",
+                            "If the anxiety is tied to a specific situation, such as meetings or transport, there is an effective treatment called gradual exposure. It starts with very small steps and builds. You do not have to do it alone, and a professional knows how to set the pace.",
                             "If the feeling is there most days for weeks, or it stops you going out, working or sleeping, speak to a doctor or a professional. An assessment takes little time and saves months of guessing."
                         ),
                         summaryAr = listOf(
@@ -1015,7 +1073,7 @@ object StressGuide {
                         id = "stress_acute_chronic",
                         titleAr = "الضغط الحاد والضغط المزمن",
                         titleEn = "Acute stress and chronic stress",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الضغط مش نوع واحد. فيه ضغط قصير بيخلص، وضغط طويل بيفضل، والفرق بينهم هو اللي بيحدد تأثيره على صحتك.",
                             "الضغط الحاد هو اللي بييجي في موقف: مقابلة، امتحان، خناقة، حادثة. الجسم بيستنفر، وبعد ما الموقف يخلص بيرجع لطبيعته. ده مفيد في موضعه، وبينتهي.",
@@ -1023,6 +1081,13 @@ object StressGuide {
                             "الضغط المزمن هو اللي بيرتبط بالأمراض: ضغط الدم، مشاكل القلب، السكر، ضعف المناعة، واضطرابات النوم والمزاج. منظمة الصحة العالمية بتقول إنه ممكن يزوّد استخدام التدخين والكحول، ويسوّء حالات صحية موجودة.",
                             "وفيه نوع تالت بيسموه الضغط الصدمي: حدث كبير مرة واحدة، زي فقد أو حادثة. ده ممكن يفضل في الجسم سنين على شكل ذكريات واستنفار، ومحتاج علاج متخصص.",
                             "عشان كده السؤال المهم مش هل عندي ضغط، السؤال: الضغط ده بيخلص ولا بيفضل؟ لو بيفضل من شهور، فالتعامل معاه بيبقى مختلف عن إدارة يوم صعب.",
+                            "مثال يوضح الفرق: واحد عنده مقابلة شغل بكرة، قلبه بيدق بسرعة، وبعد المقابلة بينام كويس ويرجع طبيعي. ده ضغط حاد. واحد تاني في شغل مرهق من سنة، بقى بيتنفس من صدره، ونومه خفيف، وبيصحى بتعب. ده مزمن، والجسم هنا مش بيستعيد بين المواقف لأنه مفيش بينهم مسافة.",
+                            "الضغط المزمن بيحتاج تدخل مختلف: مش تمارين تهدئة بس، لكن تغيير في السبب. اسأل نفسك: إيه الحاجة اللي لو اتغيرت هيرتاح جسمي؟ ساعات الإجابة واضحة: مواعيد، أو حد يساعد، أو وظيفة تانية. وساعات الإجابة صعبة ومحتاجة وقت، وساعتها الشغل بيبقى على التخفيف لحد ما التغيير يحصل.",
+                            "وفيه حاجة اسمها التعافي بعد الضغط: لما فترة صعبة تخلص، الجسم مش بيرجع طبيعي في يوم. محتاج نوم أكتر، وحركة، وأكل منتظم، وأيام أخف. ناس كتير بتفترض إنها خلاص خلصت وترجع بنفس السرعة، وبتتفاجئ إنها لسه تعبانة بعد أسبوعين.",
+                            "وفيه اختبار بسيط بيفرق بين الحالتين: لو خدت أسبوع إجازة حقيقية، جسمك رجع طبيعي ولا لأ؟ لو رجع، الضغط حاد ومتراكم. لو لسه تعبان بعد أسبوع بعيد عن المصدر، ده مزمن ومحتاج خطة أكبر من إجازة.",
+                            "والضغط المزمن محتاج تعافٍ صغير كل يوم، مش راحة كبيرة كل شهور. عشر دقايق مشي، نص ساعة من غير شاشة، أو قعدة هادية قبل النوم. الحاجات الصغيرة المتكررة بتعمل أكتر من الإجازة اللي بتحصل مرة في السنة.",
+                            "وخطة المزمن بتلات خطوات: قلل الحمل اللي تقدر تقلله النهاردة، اطلب مساعدة في حاجة واحدة محددة، وحدد موعد لمراجعة الوضع بعد شهر. الخطوات الصغيرة المكتوبة بتفرق أكتر من قرارات كبيرة بتتأجل.",
+                            "ولو الضغط المزمن معاه أعراض جسمية مستمرة، أو مزاج واطي، أو فقدان اهتمام بحاجات كنت بتحبها، اكلم مختص. ده مش ضعف، ده جسم ودماغ اشتغلوا فوق طاقتهم لمدة طويلة.",
                             "ولو الضغط المزمن معاه أعراض جسمية مستمرة أو مزاج واطي أو أرق، اكلم دكتور. ده مش ضعف، ده جسمك بيقولك إن الحِمل زاد عن طاقته."
                         ),
                         bodyEn = listOf(
@@ -1032,6 +1097,13 @@ object StressGuide {
                             "Chronic stress is the one linked to disease: blood pressure, heart problems, diabetes, weaker immunity, sleep and mood disorders. The World Health Organization notes it can increase smoking and alcohol use and worsen existing conditions.",
                             "There is a third kind, traumatic stress: one large event such as a loss or an accident. It can stay in the body for years as memories and alertness, and it needs specialised treatment.",
                             "So the important question is not whether you have stress, it is whether this stress ends or stays. If it has been there for months, handling it is different from managing one hard day.",
+                            "An example of the difference: a man has a job interview tomorrow, his heart races, and the day after he sleeps well and returns to normal. That is acute stress. Another has been in an exhausting job for a year, now breathes from his chest, sleeps lightly, and wakes up tired. That is chronic, and the body is not recovering between events because there is no gap between them.",
+                            "Chronic stress needs a different intervention: not calming exercises alone, but change in the cause. Ask what would let your body rest if it changed. Sometimes the answer is clear: hours, help, or another job. Sometimes it is hard and takes time, and then the work is to reduce the load until the change happens.",
+                            "There is also recovery after stress: when a hard period ends, the body does not reset in a day. It needs more sleep, movement, regular food, and lighter days. Many people assume they are done and restart at full speed, then are surprised to still feel tired two weeks later.",
+                            "A simple test separates the two: if you take a real week off, does your body return to normal? If yes, the stress is acute and accumulated. If you are still drained after a week away from the source, it is chronic and needs a bigger plan than a holiday.",
+                            "Chronic stress needs a small recovery every day, not a big rest every few months. Ten minutes of walking, half an hour without a screen, or a quiet sit before bed. Small repeated things do more than a holiday once a year.",
+                            "The chronic plan has three steps: reduce the load you can reduce today, ask for help with one specific thing, and set a date to review in a month. Written small steps beat big decisions that keep getting postponed.",
+                            "If chronic stress comes with persistent physical symptoms, low mood, or losing interest in things you used to enjoy, see a professional. That is not weakness, it is a body and brain that ran above capacity for too long.",
                             "If chronic stress comes with ongoing physical symptoms, low mood or insomnia, see a doctor. That is not weakness, your body is telling you the load is beyond its capacity."
                         ),
                         summaryAr = listOf(
@@ -1058,7 +1130,7 @@ object StressGuide {
                         id = "stress_sources",
                         titleAr = "مصادر الضغط في يومك",
                         titleEn = "Where your stress comes from",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الضغط مش دايمًا واضح. ساعات بتحس إنك مشدود من غير ما تعرف من إيه، والسبب إن في أكتر من مصدر شغال في نفس الوقت.",
                             "اقعد خمس دقايق واكتب. حاجات بتتكرر كل أسبوع وبتقلقك: فاتورة، موعد، زحمة، شغل. حاجات لمرة واحدة بس شغالة في دماغك: انتقال بيت، امتحان، قرار. وحاجات مستمرة: رعاية حد، مشكلة في الشغل، علاقة متعبة.",
@@ -1069,6 +1141,10 @@ object StressGuide {
                             "فيه مصدر بيغيب عن الحساب: الأخبار. متابعة أخبار صعبة طول اليوم بتخلي جهاز الإنذار شغال، حتى لو مفيش حاجة جديدة في حياتك إنت.",
                             "وفيه مصدر تاني: الانتظار. انتظار رد، انتظار موافقة، انتظار نتيجة تحليل. الانتظار نفسه بيكلّف طاقة أكتر من كثير من المشاكل الواضحة.",
                             "طريقة عملية: خد ورقة وقسّمها كذا عمود — المصدر، هل في إيدي؟، أصغر خطوة النهاردة، ومين ممكن يساعد. العمود التالت هو اللي بيفرق، لأن اللي مش في إيدك مفيش له خطوة، وده بيفرّغ طاقة كان بيتحرق في التفكير.",
+                            "مثال: واحد بيقول أنا مضغوط ومش عارف من إيه، ولما كتب، لقى إن أكبر حاجة مش الشغل، لكن فاتورة جاية آخر الشهر هو مش عارف هيسددها إزاي. الضغط كان بيدور في دماغه بالليل من غير ما يسميه. الاسم لوحده بيقلل الإحساس بالغرقان.",
+                            "وبعد ما تكتب، قسّم كل مصدر لتلات أنواع: في إيدي أغيرها، في إيدي أأثر فيها، ومش في إيدي. النوع الأول بياخد خطة، والتاني بياخد كلام ومحاولة، والتالت بياخد تقبّل وتخفيف. الخلط بينهم هو اللي بيعمل إحساس إن كل حاجة مستحيلة.",
+                            "وفيه مصادر بتزيد الحساسية من غير ما تكون هي السبب: أخبار صعبة طول اليوم، سوشيال ميديا قبل النوم، وانتظار رد أو نتيجة. مش لازم تقطعها كلها، محتاج بس تحدد لها وقت ومكان، عشان تبقى حاجة بتحصل، مش خلفية دايمة.",
+                            "واعمل مراجعة أسبوعية قصيرة: عشرة دقايق كل جمعة، تشوف فيها إيه اللي اتغير، وإيه اللي لسه في إيدك، وإيه اللي محتاج حد يساعدك فيه. المراجعة دي بتمنع الضغط من إنه يتراكم من غير ما تلاحظ.",
                             "ولو الضغط مستمر من شهور وبيأثر على يومك، اكلم مختص. التحليل مع حد مدرّب أسرع من التحليل لوحدك."
                         ),
                         bodyEn = listOf(
@@ -1081,6 +1157,10 @@ object StressGuide {
                             "One source goes uncounted: the news. Following hard news all day keeps the alarm on, even when nothing in your own life changed.",
                             "Another is waiting: waiting for a reply, an approval, a test result. Waiting itself costs more energy than many obvious problems.",
                             "A practical method: take a page and make columns for the source, whether it is in your hands, the smallest step today, and who could help. The third column is what matters, because what is not in your hands has no step, and that releases energy that was burning in thinking.",
+                            "An example: a man says he is stressed and cannot tell from what. When he wrote it down, the biggest item was not work, it was a bill due at the end of the month he did not know how to cover. The worry had been circling at night without being named. The name alone reduces the sense of drowning.",
+                            "After writing, sort each source into three kinds: in my hands to change, in my hands to influence, and not in my hands. The first needs a plan, the second needs a conversation and an attempt, the third needs acceptance and easing. Mixing them is what makes everything feel impossible.",
+                            "Some sources raise sensitivity without being the cause: hard news all day, social media before sleep, waiting for a reply or a result. You do not have to cut them out, you need to give them a time and a place, so they are something that happens rather than a permanent background.",
+                            "Do a short weekly review: ten minutes each Friday on what changed, what is still in your hands, and what needs someone's help. That review stops stress accumulating unnoticed.",
                             "If stress has been continuous for months and affects your days, speak to a professional. Analysing it with someone trained is faster than doing it alone."
                         ),
                         summaryAr = listOf(
@@ -1100,7 +1180,7 @@ object StressGuide {
                         id = "stress_self",
                         titleAr = "الضغط اللي بتعمله لنفسك",
                         titleEn = "The stress you create for yourself",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "فيه جزء من الضغط بييجي من بره، وجزء بيتولد من طريقة شغلك مع نفسك. الجزء التاني ده هو اللي تقدر تغيره أسرع.",
                             "أشهر مصدر: إنك تحط معايير مستحيلة. لازم كل حاجة تطلع كاملة، ولازم ترضي كل الناس، ولو حصل خطأ صغير يبقى اليوم اتخرب. المعايير دي بتخلي أي إنجاز يبقى مش كفاية.",
@@ -1111,6 +1191,10 @@ object StressGuide {
                             "فيه صوت داخلي بيلاحق ناس كتير: لازم تبقى أحسن. ده مش طموح، ده ضغط، والفرق إن الطموح بيبني واللازم دي بتفضل تقول إنك مش كفاية.",
                             "ومصدر خفي: إنك تشيل مسؤولية إحساس كل اللي حواليك. لو حد زعلان يبقى أنت السبب، ولو حد متضايق لازم تصلّحه. ده شغل ٢٤ ساعة ومفيش حد يقدر عليه.",
                             "جرب تمرين بسيط: في آخر اليوم، اكتب حاجتين عملتهم وحاجتين مش شغلك. الجزء التاني هو اللي بيفرّغ، لأنه بيرجّعلك الحدود اللي اتلغت من غير ما تلاحظ.",
+                            "مثال: خلصت شغل كويس، وقعدت تفكر في الجزء اللي مكانش كامل. مدحك حد، وقلت لنفسك إنه بيجاملك. ده مش تواضع، ده صوت داخلي بيشتغل على معيار مستحيل. الصوت ده مش بيدفعك للأحسن، بيدفعك للإرهاق، لأن مفيش نتيجة بتكفي.",
+                            "وفيه تمرين بسيط بيكسر المعيار ده: بدل ما تسأل هل ده أحسن حاجة ممكنة، اسأل هل ده كفاية للموقف ده؟ كفاية مش تقليل من الطموح، كفاية معناها إنك بتوزّع طاقتك على الحاجات اللي تستاهل. الكمال في كل حاجة معناه نقص في كل حاجة.",
+                            "وطلب المساعدة جزء من الشغل مش ضعف. لو كل حاجة لازم تعملها لوحدك، هتتعب وهتتأخر. جرب مرة: اطلب من حد حاجة صغيرة، وشوف إن الدنيا مكملتش. التجربة دي بتعلّم الجسم إن الاعتماد على الناس مش خطر.",
+                            "ولو الإحساس بعدم الكفاية مستمر، أو اللوم الداخلي بيشتغل على كل حاجة، ده موضوع بيستفيد من مختص. جلسات قصيرة بتبني مهارة اسمها التعامل مع الصوت الداخلي، وبتفرق أكتر من سنين محاولة إقناع النفس بالقوة.",
                             "ولو لقيت إنك بتلوم نفسك على كل حاجة، وإن الإحساس بعدم الكفاية مستمر، ده ممكن يكون جزء من قلق أو مزاج واطي. اكلم مختص، متسيبها سنين."
                         ),
                         bodyEn = listOf(
@@ -1123,6 +1207,10 @@ object StressGuide {
                             "An inner voice chases many people: you must be better. That is not ambition, it is pressure. Ambition builds; must keeps telling you that you are not enough.",
                             "A hidden source: carrying responsibility for how everyone around you feels. If someone is upset, you must be the cause; if someone is low, you must fix it. That is a 24-hour job nobody can do.",
                             "Try a simple exercise: at the end of the day, write two things you did and two things that are not yours to carry. The second part is what releases you, because it restores boundaries you lost without noticing.",
+                            "An example: you finish work well and then sit thinking about the part that was not perfect. Someone praises you and you tell yourself they are being polite. That is not modesty, it is an inner voice running on an impossible standard. That voice does not push you higher, it pushes you to exhaustion, because no result is ever enough.",
+                            "A simple exercise breaks that standard: instead of asking whether this is the best possible, ask whether it is enough for this situation. Enough is not lowering ambition, it is spending your energy where it counts. Perfection everywhere means shortage everywhere.",
+                            "Asking for help is part of the work, not weakness. If everything has to be done alone, you will be tired and late. Try once: ask someone for something small and watch the world continue. That experience teaches the body that relying on people is not danger.",
+                            "If the sense of inadequacy is constant, or the inner blame runs on everything, that is a place where a professional helps. Short sessions build a skill for working with the inner voice, and that moves more than years of forcing yourself to think positive.",
                             "If you blame yourself for everything and the feeling of not being good enough never leaves, that can be part of anxiety or low mood. Speak to a professional instead of carrying it for years."
                         ),
                         summaryAr = listOf(
@@ -1142,7 +1230,7 @@ object StressGuide {
                         id = "stress_work",
                         titleAr = "لما الشغل يبقى دايم",
                         titleEn = "When work never stops",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "فيه نوع شغل مش بينتهي: الموبايل فيه رسايل، والإيميلات بتوصل بالليل، ومفيش حد بيقفل. المشكلة إن الجسم مش بيعرف يفرّق بين شغل وشغل، فبيفضل مستنفر.",
                             "أول أثر بيبان في النوم: بتنام متأخر لأن دماغك لسه شغال، وبتصحى بدري لأن أول حاجة في دماغك حاجة متأخرة في الشغل.",
@@ -1150,6 +1238,12 @@ object StressGuide {
                             "اللي بيساعد: حدود واضحة، مش نوايا. وقت معين بعد كده مفيش شغل، ولو مش ممكن كل يوم، خليه ٣ أيام في الأسبوع. وحدد إشعارات الشغل في الموبايل بدل ما تسيبها مفتوحة.",
                             "وفيه حاجة اسمها إغلاق اليوم: ٥ دقايق تكتب فيها اللي خلص، واللي باقي، وأول حاجة هتعملها بكرة. الكتابة دي بتقفل الدايرة، وبتقلل التفكير الليلي.",
                             "ولو الشغل بيطلب منك أكتر من طاقتك بشكل مستمر، ده مش مشكلة تنظيم وقت، ده مشكلة حمل عمل. اطلب تغيير، أو اتكلم مع المسؤول، أو فكر في بديل. صحتك مش قابلة للتعويض.",
+                            "مثال: الموبايل جنبك على السرير، وكل إشعار بيخلي جسمك يستعد. حتى لو مردتش، الجسم بيتفاعل. النتيجة إنك بتنام متأخر، وبتصحى مش مستريح، وبتبدأ يومك وإنت متأخر أصلًا. الحل مش إنك تبقى شخص تاني، الحل إنك تفصل الجهاز عن الغرفة نص ساعة قبل النوم.",
+                            "وفيه عادة صغيرة بتفرق: إغلاق اليوم. خمس دقايق قبل ما تقفل اللابتوب، اكتب تلات حاجات: اللي خلص النهاردة، اللي باقي بكرة، وأول حاجة هتعملها الصبح. الكتابة دي بتقول لدماغك إن الشغل محفوظ، فمش محتاج يفضل شغال وانت نايم.",
+                            "ولو الشغل بيطلب منك أكتر من طاقتك بشكل مستمر، ده مش مشكلة تنظيم وقت. ده مشكلة في التوقعات. اسأل نفسك: مين اللي حدد إن كل ده لازم يخلص النهاردة؟ ولو الإجابة حد تاني، يبقى محتاج كلام واضح عن الأولويات، مش ساعات أطول.",
+                            "وفيه فكرة بتتغلغل في ناس كتير: إن اللي مش متاح طول الوقت مش مجتهد. الحقيقة إن الإتاحة الدائمة بتنزل الإنتاجية، لأن الدماغ مش بياخد وقت استرجاع. الشغل الجيد محتاج فترات تركيز وفترات راحة، مش استجابة سريعة لكل إشعار.",
+                            "ولو مديرك متوقع رد فوري، محتاج كلام واضح مش صمت. جملة زي أنا براجع الرسايل في أوقات محددة، ولو في حاجة عاجلة اتصل، بتحط توقع جديد من غير مواجهة. معظم المشكلة إن محدش قال الحدود بصوت مسموع.",
+                            "وقيّم شغلك بالنتيجة مش بالساعات. اكتب في آخر الأسبوع اللي خلص فعلًا. لو لاقيت إن ساعات كتير من غير نتيجة واضحة، المشكلة مش في مجهودك، المشكلة في ترتيب الأولويات، وده كلام للمسؤول مش ساعات إضافية.",
                             "ولو لقيت نفسك بتشتغل عشان تتجنب إحساس تاني، أو مش قادر تبطّل حتى في الأجازة، ده نمط محتاج وقفة. اكلم مختص أو حد قريب يسمعك."
                         ),
                         bodyEn = listOf(
@@ -1159,6 +1253,12 @@ object StressGuide {
                             "What helps is boundaries, not intentions. A time after which there is no work, and if not every day, then three days a week. Turn work notifications off rather than leaving them open.",
                             "There is also a closing ritual: five minutes writing what got done, what is left, and the first thing tomorrow. That closes the loop and cuts the night-time thinking.",
                             "If work consistently demands more than your capacity, that is not a time-management problem, it is a workload problem. Ask for a change, talk to whoever is responsible, or consider an alternative. Your health has no replacement.",
+                            "An example: the phone sits by the bed and every notification primes your body. Even when you do not answer, the body reacts. The result is late sleep, waking unrested, and starting the day already behind. The fix is not becoming a different person, it is putting the device out of the room half an hour before sleep.",
+                            "A small habit helps: closing the day. Five minutes before you shut the laptop, write three things: what finished today, what is left for tomorrow, and the first thing you will do in the morning. Writing tells your brain the work is stored, so it does not have to keep running while you sleep.",
+                            "If work consistently asks more than your capacity, that is not a time-management problem, it is a problem with expectations. Ask who decided all of it has to finish today. If the answer is someone else, that needs a clear conversation about priorities, not longer hours.",
+                            "An idea spreads among many people: that anyone not available all the time is not committed. In fact constant availability lowers output, because the brain gets no recovery. Good work needs periods of focus and periods of rest, not instant response to every notification.",
+                            "If your manager expects immediate replies, that needs a clear conversation rather than silence. A line like I check messages at set times, and call me if something is urgent, sets a new expectation without confrontation. Most of the problem is that nobody said the boundary out loud.",
+                            "Judge your work by output, not hours. At the end of the week, write what actually finished. If many hours produced no clear result, the problem is not your effort, it is priority order, and that is a conversation with the person in charge rather than more hours.",
                             "If you notice you work to avoid another feeling, or you cannot stop even on holiday, that is a pattern that needs a pause. Speak to a professional or to someone close who will listen."
                         ),
                         summaryAr = listOf(
@@ -1292,7 +1392,7 @@ object StressGuide {
                         id = "stress_basics",
                         titleAr = "النوم والحركة والأكل: الأساس اللي بيتنسي",
                         titleEn = "Sleep, movement and food: the basics people skip",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "لما نتكلم عن الضغط، الناس بتدور على تمرين سحري. الحقيقة إن الأساسيات بتعمل أكتر من أي حاجة: نوم، حركة، أكل.",
                             "النوم: وقت ثابت للنوم والصحو، أوضة مظلمة وهادية، وموبايل بره السرير. قلة النوم بتزوّد الكورتيزول وبتقلل التحكم في الانفعال، فبتدخل اليوم أصلاً مشدود.",
@@ -1303,6 +1403,12 @@ object StressGuide {
                             "فيه حاجة مهمة عن النوم: السرير للنوم بس. لو بقت تشتغل عليه أو تتفرج على الموبايل ساعات، دماغك بيبطّل يربطه بالنوم، وده بيخلي النوم أصعب.",
                             "ولو بتصحى في نص الليل وتفضل في السرير تحاول، أقوم ١٥ دقيقة واقعد في مكان هادي بضو واطي، وبعدها ارجع. المحاولة المستمرة في السرير بتعلّم جسمك إن السرير مكان للقلق.",
                             "والكافيين بيقعد في الجسم ساعات طويلة. لو بتشرب قهوة بعد العصر وبتصحى في الليل، جرب توقفها بعد الظهر أسبوع وشوف الفرق.",
+                            "مثال: واحد بيشتكي من ضغط مستمر، وبيجرب مكملات وتمارين، ونايم خمس ساعات وبيشرب أربع فناجين قهوة. المشكلة مش إنه مش مجتهد في الحل، المشكلة إنه بيحل في المكان الغلط. الأساسيات مش رفاهية، الأساسيات هي الأرضية اللي أي حاجة تانية بتقف عليها.",
+                            "النوم أولوية مش كمالية. جرّب: وقت صحو ثابت حتى في الويك إند، ضوء شمس في أول ساعة من الصبح، وموبايل برّه السرير. لو نومك متلخبط من شهور، ابدأ بتثبيت وقت الصحوة الأول، لأن الجسم بيتظبط من الصبح أكتر من الليل.",
+                            "والحركة مش لازم تكون تمرين. المشي عشر دقايق بعد الأكل، أو تلات مرات في الأسبوع نص ساعة، بيعمل فرق في المزاج والنوم والضغط. ابدأ بأقل من طاقتك عشان تكمل، مش بأكتر عشان تثبت إنك قادر.",
+                            "والأكل المنتظم جزء من التعامل مع الضغط: وجبات في أوقات شبه ثابتة، بروتين في الفطار، وماية على مدار اليوم. الجوع الخفيف المزمن بيدّي إحساس قلق مش له سبب واضح، وناس كتير بتفسره غلط.",
+                            "ولو عملت الأساسيات تلات أسابيع ومحستش بفرق، ده مش فشل، ده معلومة. معناها إن الضغط مش من النوع اللي بيتحل بالنوم والحركة لوحدهم، ومحتاج شغل على السبب أو مساعدة مختصة. الأساسيات بتبني الأرضية، مش بتحل كل حاجة.",
+                            "وخد بالك من حاجة بتتنسي في الأساسيات: العلاقات. وقت مع ناس بتحبهم، من غير شغل ولا موبايل، بيعمل فرق في الضغط أكتر من كتير من التمارين. نص ساعة قعدة حقيقية مع حد قريب مش رفاهية.",
                             "ولو نومك مش منتظم من شهور، أو بتصحى تعبان كل يوم، اكلم دكتور. الأرق ليه علاج، وعلاجه مش بالضرورة دوا."
                         ),
                         bodyEn = listOf(
@@ -1315,6 +1421,12 @@ object StressGuide {
                             "One important sleep rule: the bed is for sleep. If you work or scroll there for hours, your brain stops linking it to sleep and sleep gets harder.",
                             "If you wake at night and stay in bed trying, get up for fifteen minutes and sit somewhere calm in low light, then return. Straining in bed teaches your body that the bed is where worry happens.",
                             "Caffeine stays in the body for many hours. If you drink coffee after the afternoon and wake at night, try stopping by midday for a week and see the difference.",
+                            "An example: a man complains of constant stress, tries supplements and breathing exercises, sleeps five hours and drinks four coffees. The problem is not effort, it is that he is fixing the wrong layer. Basics are not a luxury, they are the floor everything else stands on.",
+                            "Sleep is a priority, not an extra. Try a fixed wake time even at weekends, daylight in the first hour of the morning, and the phone out of the bedroom. If your sleep has been scrambled for months, fix the wake time first, because the body sets itself in the morning more than at night.",
+                            "Movement does not have to be a workout. A ten-minute walk after eating, or thirty minutes three times a week, changes mood, sleep and blood pressure. Start below your capacity so you continue, not above it to prove you can.",
+                            "Regular food is part of managing stress: meals at roughly fixed times, protein at breakfast, and water through the day. Chronic mild hunger produces a sense of anxiety with no obvious cause, and many people read it as something else.",
+                            "If you have done the basics for three weeks and feel no difference, that is not failure, it is information. It means the stress is not the kind that sleep and movement alone will settle, and it needs work on the cause or professional help. Basics build the floor, they do not solve everything.",
+                            "One basic gets forgotten: relationships. Time with people you love, without work or a phone, changes stress more than many exercises. Half an hour of real time with someone close is not a luxury.",
                             "If your sleep has been irregular for months, or you wake up tired every day, see a doctor. Insomnia has treatment and it is not necessarily medication."
                         ),
                         summaryAr = listOf(
@@ -1334,7 +1446,7 @@ object StressGuide {
                         id = "stress_talk_help",
                         titleAr = "الكلام مع حد وطلب المساعدة",
                         titleEn = "Talking to someone and asking for help",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الكلام مش رفاهية. لما تحكي اللي جواك لحد بيسمع، الضغط بينزل، وبتشوف الموضوع من زاوية تانية. NHS بتحط الكلام مع صاحب أو حد من العيلة أو دكتور في أول الحاجات اللي بتساعد.",
                             "مش لازم تكون عندك مشكلة كبيرة عشان تتكلم. ممكن تقول: أنا مشدود الفترة دي ومحتاج أتكلم شوية. جملة بسيطة زي دي بتفتح الباب.",
@@ -1345,6 +1457,10 @@ object StressGuide {
                             "وفيه سؤال بيتكرر: أقول لمين؟ لو المشكلة في البيت، متحكيهاش لحد في نفس البيت. اختار حد برّه الموقف، أو مختص. الكلام مع حد برّه بيحفظ العلاقة بدل ما يوسّخها.",
                             "ولو إنت راجل في مجتمع بيقول إن الرجالة مبتشتكيش، اعرف إن الكلام مش شكوى. الكلام تنظيم للي جواك، وطلب مساعدة مش نقص. الأبحاث كلها بتقول إن الدعم الاجتماعي بيقلل الضغط، وده مش كلام تحفيزي.",
                             "ولو خايف تحكي لحد قريب، ابدأ بمختص. مفيش حكم، ومفيش كلام بيطلع بره الغرفة، والمختص سامع مواقف أصعب من اللي إنت فاكره.",
+                            "مثال لأول جملة: مش لازم تبدأ بقصة كاملة. جملة زي أنا مشدود من فترة ومش عارف أرتاح، كفاية إنها تفتح الكلام. اللي قدامك مش محتاج يحل، محتاج يفهم إنك بتتكلم بجد. ولو سأل أسئلة، جاوب على اللي تقدر عليه، والباقي قول مش عارف.",
+                            "واختار مين تحكي له بعناية. مش كل حد بيسمع كويس، ومش كل حد بيعرف يحفظ الكلام. اسأل نفسك: هل ده شخص قال كلامي لحد تاني قبل كده؟ لو مش متأكد، ابدأ بحاجة خفيفة، وشوف رد فعله قبل ما تدخل في التفاصيل.",
+                            "ولو قررت تروح لمختص، أول جلسة مش امتحان. بيسأل عن اللي جابك، وإيه اللي بيتعبك، وإيه اللي جربته. مفيش إجابة صح وإجابة غلط، ومفيش حكم على شكل حياتك. لو حسيت إنك مش مرتاح، تقدر تغير المختص، وده حقك.",
+                            "ولو إنت اللي بيتحكى له، خد بالك من حاجة: السامع الجيد بيسأل أكتر ما بينصح. جملة زي إيه اللي محتاجه مني دلوقتي؟ بتحول الجلسة من شكوى لمساعدة حقيقية.",
                             "ولو حسيت إن مفيش أمل خالص أو إنك بتفكر تأذي نفسك، ده طوارئ. اتصل بحد قريب منك أو برقم الطوارئ في بلدك على طول، ومتسيبش نفسك لوحدك."
                         ),
                         bodyEn = listOf(
@@ -1357,6 +1473,10 @@ object StressGuide {
                             "A question repeats: who do I tell? If the problem is at home, do not tell someone in the same house. Choose someone outside the situation, or a professional. Talking outside protects the relationship instead of staining it.",
                             "If you are a man in a culture that says men do not complain, know that talking is not complaining. It is organising what is inside you, and asking for help is not a deficiency. The evidence is consistent that social support lowers stress.",
                             "If you are afraid to tell someone close, start with a professional. There is no judgement, nothing leaves the room, and they have heard harder situations than the one you think is too much.",
+                            "An example of a first sentence: you do not need the whole story. A line like I have been tense for a while and cannot settle is enough to open the conversation. The person in front of you does not need to solve it, they need to know you mean it. If they ask questions, answer what you can and say I do not know to the rest.",
+                            "Choose who you tell with care. Not everyone listens well, and not everyone keeps things to themselves. Ask yourself whether this person has repeated something you said before. If unsure, start light and watch their reaction before going into detail.",
+                            "If you decide to see a professional, the first session is not an exam. They ask what brought you, what is weighing on you, and what you have tried. There are no right answers, and no judgement of how you live. If you are not comfortable, you can change who you see, and that is your right.",
+                            "And if you are the one being told: a good listener asks more than they advise. A line like what do you need from me right now? turns the conversation from complaint into real help.",
                             "If you feel there is no hope at all or you are thinking of harming yourself, that is an emergency. Call someone close or your local emergency number now, and do not stay alone."
                         ),
                         summaryAr = listOf(
@@ -1383,7 +1503,7 @@ object StressGuide {
                         id = "stress_home",
                         titleAr = "لما البيت يبقى مصدر شد",
                         titleEn = "When home is the pressure",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "فيه ضغط بنشيله معانا للبيت، وفيه ضغط بيستقبلنا في البيت. النوع التاني أصعب، لأن البيت هو المكان اللي المفروض ترتاح فيه.",
                             "مصادر ضغط البيت: خلافات متكررة، مسؤوليات مش متقسمة، فلوس، أطفال، أو حد كبير محتاج رعاية. وأحيانًا سبب واحد صغير بيتكرر كل يوم وبيبقى أثقل من مشكلة كبيرة بتحصل مرة.",
@@ -1391,6 +1511,13 @@ object StressGuide {
                             "تاني حاجة: الخلافات المتكررة. لو نفس الخناقة بتتكرر، غالبًا مش على الموضوع، على حاجة تحته: إحساس بعدم التقدير، أو خوف، أو تعب. الكلام عن الحاجة اللي تحت بيحل أكتر من الكلام عن الموضوع.",
                             "تالت حاجة: مساحة شخصية. حتى لو نص متر، محتاج مكان ووقت محدش يكلمك فيه. من غير المساحة دي، الضغط بيتراكم.",
                             "رابع حاجة: اطلبوا مساعدة خارجية لو محتاجين: حد يساعد في البيت، أو رعاية نهارية، أو مختص للعلاقة. طلب المساعدة مش فشل، هو توزيع للحمل.",
+                            "مثال بيتكرر: طرف بيشتغل طول اليوم وبيرجع يعمل أكل ويظبط الولاد، والطرف التاني بيشتغل برضه بس شايل جزء أقل من التنظيم. المشكلة مش في الشغل نفسه، المشكلة إن الحمل الذهني كله على واحد. ده اللي بيخلي الخلافات تولّع على حاجات صغيرة زي كوباية في الحوض.",
+                            "وفيه حل عملي: اجتماع بيت عشرين دقيقة في الأسبوع. مش خناقة، مش محاضرة. تكتبوا فيه المهام كلها، وتقسموها من جديد، وتشوفوا إيه اللي ينفع يتشال من برّه (توصيل، تنظيف، حد يساعد). الحاجة المكتوبة بتقلل الاتهام، لأنها بتحط الحقائق قدام الاتنين.",
+                            "وخد بالك من حاجة تانية: المساحة الشخصية مش رفاهية. حتى لو البيت صغير، محتاج وقت ومكان محدش يكلمك فيهم، ولو نص ساعة. من غير المساحة دي، الضغط بيتحول لتهيج سريع، وأي كلمة بتبقى شرارة.",
+                            "وفيه ضغط بيزيد في أوقات معينة من اليوم: من ستة لتمانية بالليل، لما الولاد بيرجعوا، والأكل لسه مش جاهز، وحد بيسأل أسئلة، وإنت لسه طالع من شغل. الساعة دي مش مشكلة شخصية، دي ساعة ذروة. لو عرفتها، تقدر تجهز لها: أكل متحضّر، اتفاق إن الأسئلة بعد الأكل، وربع ساعة هدوء قبل.",
+                            "ولو عندك حد كبير محتاج رعاية، الحمل بيتضاعف لأنه مستمر من غير أجازات. اطلب مساعدة خارجية لو ينفع، وقسّم المهام بين الإخوة أو أفراد البيت بشكل مكتوب، وحدد أيام راحة. الرعاية من غير راحة بتنهي القدرة على الرعاية.",
+                            "وخد بالك من الخلافات اللي بتتكرر في نفس الوقت: غالبًا السبب مش الموضوع، السبب الإرهاق. لو لاحظت إن الخناقة بتبدأ بعد التاسعة، جرّب تأجيل أي موضوع تقيل للصبح. الاختيار ده لوحده بيمنع خناقات كتير.",
+                            "ولو في البيت حد بيخوّف أو بيهدد، أو في عنف، ده مش ضغط عائلي، ده خطر. الأولوية للأمان: مكان آمن، حد يعرف، وجهة مختصة. الباقي بيتحل بعد كده.",
                             "ولو في البيت خوف أو عنف أو تهديد، ده مش ضغط، ده خطر. اطلب مساعدة مختصة، ولو في خطر فوري اتصل بالطوارئ."
                         ),
                         bodyEn = listOf(
@@ -1400,6 +1527,13 @@ object StressGuide {
                             "Second: repeated arguments. If the same fight returns, it is usually not about the topic but something underneath: feeling unappreciated, fear, or exhaustion. Talking about what is underneath solves more than talking about the topic.",
                             "Third: personal space. Even half a metre, you need a place and a time when nobody talks to you. Without it, pressure accumulates.",
                             "Fourth: get outside help if you need it: someone to help at home, daytime care, or a professional for the relationship. Asking for help is not failure, it is redistributing the load.",
+                            "A repeating example: one partner works all day, comes home, cooks and sorts the children, while the other also works but carries less of the organising. The problem is not the work itself, it is that the mental load sits with one person. That is what makes arguments ignite over small things like a glass in the sink.",
+                            "A practical fix: a twenty-minute house meeting each week. Not a fight, not a lecture. You write down all the tasks, divide them again, and see what can be moved outside (deliveries, cleaning, someone to help). Written down, it lowers blame because the facts are in front of both of you.",
+                            "Watch for one more thing: personal space is not a luxury. Even in a small home, you need time and a spot where nobody talks to you, even half an hour. Without it, stress turns into quick irritation and any word becomes a spark.",
+                            "Stress rises at certain hours: six to eight in the evening, when the children are back, dinner is not ready, someone is asking questions, and you have just walked in from work. That hour is not a personal failing, it is a peak hour. Once you know it, you can prepare: food ready in advance, an agreement that questions wait until after dinner, and a quarter hour of quiet before.",
+                            "If you care for an older relative, the load doubles because it never takes a holiday. Get outside help where possible, divide tasks among siblings or household members in writing, and set rest days. Care without rest ends the capacity to care.",
+                            "Watch the arguments that repeat at the same time: usually the cause is not the topic, it is exhaustion. If fights start after nine, try postponing anything heavy until morning. That single choice prevents many arguments.",
+                            "If someone in the home frightens or threatens, or there is violence, that is not family stress, it is danger. Safety first: a safe place, someone who knows, and a specialist service. Everything else comes after.",
                             "And if there is fear, violence or threats at home, that is not stress, it is danger. Get specialised help, and if there is immediate danger call emergency services."
                         ),
                         summaryAr = listOf(
@@ -1419,7 +1553,7 @@ object StressGuide {
                         id = "stress_helping_someone",
                         titleAr = "لما حد قريب متضايق ومش عارف تساعده",
                         titleEn = "When someone close is struggling",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الضغط مش بيتولد من اللي بيحصلك بس. اللي بيحصل لحد قريب منك بيسحب منك كمان، وده ضغط حقيقي حتى لو مفيش مشكلة في حياتك إنت.",
                             "أول حاجة: اسمع بدل ما تحل. أغلب الناس وقت الضغط مش عايزين حلول، عايزين حد يسمع من غير ما يحكم. جملة زي: قولي إيه اللي حصل، وأنا سامع، بتعمل أكتر من عشرة حلول.",
@@ -1427,6 +1561,12 @@ object StressGuide {
                             "تالت حاجة: اسأل عن الحاجة العملية. محتاج حد يقف معاك في حاجة؟ محتاج مساحة؟ محتاج حد يسمع بس؟ السؤال ده بيدي الطرف التاني تحكم، وده بيهدي.",
                             "رابع حاجة: خد بالك من نفسك. لو بقيت الحاوية الوحيدة لمشاكل حد تاني، هتتعب. حدد حدود: أنا موجود، بس مش قادر أتكلم كل يوم في الموضوع ده.",
                             "خامس حاجة: لو حسيت إن في خطر — كلام عن إيذاء النفس، أو يأس شديد، أو تهديد — متسيبش الموضوع. اسأل مباشرة، واتصل بالطوارئ أو بمختص، ولو في خطر فوري خلي حد معاه.",
+                            "مثال: صاحبك بيتكلم عن مشكلة في شغله، وإنت بتحب تساعد فبتبدأ تقول له أعمل كذا وكذا. هو بيسكت، وإنت بتفتكر إنه مش مقتنع، فبتزيد نصائح. اللي حصل إنه حس إنه مش مسموع. جرب المرة الجاية جملة واحدة بس: ده يبان مرهق فعلًا. وشوف إيه اللي هيحصل.",
+                            "وفيه جمل بتساعد وجمل بتقفل. بتساعد: أنا معاك، إيه أصعب حاجة في الموضوع؟ تحب نتكلم ولا تحب نقعد ساكتين؟ وبتقفل: كله بيحصل وبيعدي، إنت محتاج تبقى أقوى، أنا عارف إحساسك بالظبط. الفرق مش في النية، الفرق في إن الأولى بتسيب مساحة والتانية بتقفلها.",
+                            "وحدودك مهمة: لو بقيت الحاوية الوحيدة لحد تاني، إنت كمان هتتعب. حدد وقت وطاقة، وقول بصراحة: أنا معاك، ومحتاج أنام دلوقتي، نتكلم بكرة. ده مش تخلي، ده استمرار. واللي بيقدر يساعد سنين هو اللي بيعرف يرتاح.",
+                            "ولو اللي بتساعده حد من أهلك، الحدود بتبقى أصعب. الحب بيخليك عايز تحل كل حاجة، والحل الدايم بيمنع الطرف التاني من إنه يبني قدرته. اسأل: إيه اللي هو يقدر يعمله بنفسه؟ وابدأ من هناك، وساعد في اللي فعلاً محتاج مساعدة فيه.",
+                            "وخد بالك من علامات إنك إنت اللي بتتعب: نوم متلخبط، إحساس بالاستنزاف بعد كل مكالمة، أو زهق من نفس الشكوى. دي مش قسوة، دي إشارة إنك محتاج مساحة. اللي بيستنزف نفسه مش بيقدر يساعد حد على المدى الطويل.",
+                            "وفيه حاجة مهمة: لو الشخص في خطر، الكلام الحلو مش كفاية. اسأل مباشرة: هل بتفكر تأذي نفسك؟ السؤال ده مش بيزرع الفكرة، ده بيفتح باب. ولو الإجابة أيوه، خليه مع حد، وشيل الحاجات الخطرة، واتصل بجهة مختصة أو طوارئ.",
                             "ولو إنت نفسك بدأت تحس بأعراض الضغط بسبب مساعدة حد تاني، ده طبيعي ومش عيب. اطلب دعم لنفسك، وده مش تخلي عن حد."
                         ),
                         bodyEn = listOf(
@@ -1436,6 +1576,12 @@ object StressGuide {
                             "Third: ask about the practical thing. Do you need someone to stand with you on something? Do you need space? Do you just need someone to listen? That question gives the other person control, and that calms.",
                             "Fourth: watch yourself. If you become the only container for someone else's problems, you will wear down. Set limits: I am here, but I cannot talk about this every day.",
                             "Fifth: if you sense danger, such as talk of self-harm, deep hopelessness or threats, do not let it pass. Ask directly, call emergency services or a professional, and if there is immediate risk stay with them.",
+                            "An example: a friend talks about a problem at work and, because you like helping, you start listing what he should do. He goes quiet, you think he is unconvinced, so you add more advice. What happened is that he felt unheard. Next time try one sentence only: that sounds genuinely exhausting. See what happens.",
+                            "Some lines help and some close the door. Helping: I am here, what is the hardest part? do you want to talk or sit quietly? Closing: everything passes, you need to be stronger, I know exactly how you feel. The difference is not intention, it is that the first leaves room and the second fills it.",
+                            "Your limits matter: if you become the only container for someone else, you will wear down too. Set time and energy, and say it plainly: I am with you, and I need to sleep now, let us talk tomorrow. That is not abandonment, it is what makes helping last.",
+                            "When the person you are helping is family, boundaries get harder. Love makes you want to fix everything, and constant fixing stops the other person building their own capacity. Ask what they can do themselves, start there, and help with what genuinely needs help.",
+                            "Watch for signs that you are the one wearing down: scrambled sleep, a drained feeling after every call, or irritation at the same complaint. That is not cruelty, it is a signal you need space. Someone who empties themselves cannot help anyone for long.",
+                            "One thing matters: if the person is at risk, kind words are not enough. Ask directly whether they are thinking of harming themselves. That question does not plant the idea, it opens a door. If the answer is yes, stay with them, remove dangerous items, and contact a specialist service or emergency number.",
                             "And if you start feeling stress symptoms from supporting someone else, that is normal and not shameful. Get support for yourself; it is not abandoning them."
                         ),
                         summaryAr = listOf(
@@ -1462,7 +1608,7 @@ object StressGuide {
                         id = "stress_pain",
                         titleAr = "الضغط والألم اللي ملوش سبب واضح",
                         titleEn = "Stress and pain with no clear cause",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "ناس كتير بتوصل لدكتور بوجع في المعدة أو صداع أو شد في الرقبة، والفحوصات بتطلع سليمة. ده مش معناه إن الوجع في دماغك، معناه إن الجسم بيعبّر عن الضغط بطريقته.",
                             "الضغط بيغيّر حساسية الجسم للألم، وبيشد العضلات، وبيأثر على الهضم، وبيقلل جودة النوم. النتيجة وجع حقيقي من غير سبب ظاهر في الأشعة.",
@@ -1470,6 +1616,13 @@ object StressGuide {
                             "تاني خطوة: لاحظ التوقيت. الوجع بيزيد إمتى؟ قبل الشغل؟ بعد خناقة؟ في الويك إند؟ النمط ده معلومة مهمة بتوفر وقت.",
                             "تالت خطوة: اشتغل على الجسم والضغط مع بعض. حركة يومية، نوم منتظم، وتنفس بطيء وقت الشد. دي مش بتشيل الوجع فورًا، لكنها بتقلل شدته على مدى أسابيع.",
                             "رابع خطوة: متستخدمش مسكنات بكثرة من غير متابعة. المسكن المتكرر ممكن يعمل صداع من نوع تاني، والموضوع بيبقى دايرة.",
+                            "مثال: واحدة بتصحى بصداع كل صبح، والفحوصات سليمة. لما بدأت تكتب، لاحظت إن الصداع بييجي في الليالي اللي بتنام فيها متأخر، وبيزيد في الأيام اللي فيها اجتماع مع مدير معين. مفيش سبب طبي، لكن في نمط. النمط ده هو اللي بيحدد الخطة: تنظيم النوم الأول، وبعدين ترتيب التعامل مع الاجتماع ده.",
+                            "وفيه حاجة عملية جدًا بتتنسي: الفك والكتفين. ناس كتير بتشد فكها وإحنا مش واخدين بالنا، وبتلاقي وجع في الصدغين والرقبة. جرب مرة في اليوم: افصل الفك، سيب لسانك يرتاح، نزّل الكتفين شوية، وخد نفس بطيء. عشر ثواني، بس بتعمل فرق لو اتكررت كل يوم.",
+                            "وخد بالك من علامات محتاجة دكتور على طول، مش تأجيل: وجع صدر، ضيق نفس مفاجئ، صداع مفاجئ شديد جدًا، تنميل في الذراع، أو وجع معاه حرارة. دي مش علامات ضغط، دي علامات محتاجة فحص فوري.",
+                            "وفيه تفصيلة بتفرق في الصداع: نوع الوجع. صداع الضغط غالبًا في الجبهة أو في آخر الرقبة، وبيكون ضاغط من ناحيتين، وبيزيد مع الإجهاد وبيخف مع الراحة. الصداع النصفي غالبًا في ناحية واحدة، وبيجي معه غثيان وحساسية للضوء. الفرق ده بيساعدك توصف للدكتور بدقة، ومش بديل عن الفحص.",
+                            "والنوم هو أقوى مسكن طبيعي عندك. لو بتصحى بوجع كل يوم، أول حاجة تشوفها هي وضعية النوم والوسادة، ووقت النوم نفسه. ناس كتير بتلاقي إن الوجع قل لما ناموا في وقت ثابت، من غير أي تغيير تاني.",
+                            "وجرب حاجة صغيرة قبل ما تلجأ لمسكن: عشر دقايق تمدد للرقبة والكتفين، وكمد دافي على المنطقة المشدودة. المسكن بيغطي الإشارة، والتمدد بيتعامل مع السبب. ولو محتاج مسكن أكتر من مرتين في الأسبوع، ده سؤال للدكتور مش حبة زيادة.",
+                            "ولو الوجع بيصحّيك من النوم، أو بيزيد مع الحركة، أو معاه تنميل أو ضعف في الذراع، اكشف على طول. الأعراض دي مش من قائمة الضغط، ومحتاجة تقييم طبي سريع.",
                             "ولو الوجع معاه مزاج واطي أو قلق مستمر أو نوم متلخبط، اكلم مختص. التعامل مع الضغط والقلق بيقلل الأعراض الجسمية بشكل ملموس عند ناس كتير."
                         ),
                         bodyEn = listOf(
@@ -1479,6 +1632,13 @@ object StressGuide {
                             "Second: notice the timing. When does the pain rise? Before work? After an argument? At the weekend? That pattern is useful information.",
                             "Third: work on the body and the stress together. Daily movement, steady sleep and slow breathing during tension. They do not remove the pain immediately, but they reduce its intensity over weeks.",
                             "Fourth: do not take painkillers repeatedly without follow-up. Frequent use can cause a different kind of headache, and you end up in a loop.",
+                            "An example: a woman wakes with a headache every morning and her tests are normal. When she started writing it down, she noticed the headache follows late nights and gets worse on days with a meeting with one particular manager. There is no medical cause, but there is a pattern. That pattern is what sets the plan: sleep first, then how to handle that meeting.",
+                            "One very practical thing gets forgotten: the jaw and the shoulders. Many people clench their jaw without noticing and end up with pain in the temples and neck. Once a day, separate your teeth, let your tongue rest, drop your shoulders slightly, and take a slow breath. Ten seconds, but it adds up when repeated daily.",
+                            "Watch for signs that need a doctor right away, not a delay: chest pain, sudden shortness of breath, a sudden very severe headache, numbness in the arm, or pain with a fever. Those are not stress signs, they need immediate assessment.",
+                            "One detail matters with headaches: the type of pain. Tension headache usually sits in the forehead or at the base of the neck, presses on both sides, and eases with rest. Migraine is often one-sided and comes with nausea and light sensitivity. That difference helps you describe it accurately to a doctor, and is no substitute for examination.",
+                            "Sleep is your strongest natural painkiller. If you wake with pain daily, look first at your sleeping position, your pillow, and your bedtime. Many people find the pain eased once they slept at a fixed time, with no other change.",
+                            "Try something small before reaching for a painkiller: ten minutes of neck and shoulder stretching, and a warm compress on the tight area. A painkiller covers the signal, stretching deals with the cause. Needing one more than twice a week is a question for a doctor, not an extra tablet.",
+                            "If the pain wakes you from sleep, worsens with movement, or comes with numbness or weakness in the arm, get examined promptly. Those are not on the stress list, they need quick medical assessment.",
                             "If the pain comes with low mood, constant anxiety or broken sleep, speak to a professional. Treating stress and anxiety measurably reduces physical symptoms for many people."
                         ),
                         summaryAr = listOf(
@@ -1498,7 +1658,7 @@ object StressGuide {
                         id = "stress_substances",
                         titleAr = "الضغط والكافيين والتدخين",
                         titleEn = "Stress, caffeine and smoking",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "لما الضغط يزيد، بنزيد الحاجات اللي بتهدّي بسرعة: قهوة، سجاير، وأحيانًا حاجات أكبر. المشكلة إنها بتقلل الضغط لدقايق وبتزوّده بعدها.",
                             "الكافيين بيزوّد اليقظة وسرعة القلب. لو بتشرب ٤ لـ ٥ فناجين في اليوم، ممكن تعيش في حالة شبه استنفار، وده بيتلخبط مع الضغط نفسه. ولو بتشرب بعد العصر، النوم بيتأثر، والنوم هو أهم أداة عندك.",
@@ -1506,6 +1666,12 @@ object StressGuide {
                             "الكحول: بيساعد على النوم في أول ساعة، لكنه بيقلل جودة النوم وبيصحّيك في نص الليل. منظمة الصحة العالمية وصفحات NHS بتذكر إنه بيزوّد التوتر وسوء النوم على المدى الطويل.",
                             "اللي بيساعد إنك تجرب تجربة صغيرة: أسبوع واحد تقلل فيه الكافيين بعد الظهر، وتشوف النوم والقلق اتحسنوا ولا لأ. التجربة بتحسم أكتر من الجدل.",
                             "ولو بتستخدم أي حاجة عشان تهدى بشكل منتظم، أو حاسس إنك مش قادر تقلل، ده موضوع يستحق مساعدة مختص، ومش موضوع إرادة.",
+                            "مثال لدورة بتتكرر: تصحى تعبان، فتشرب قهوة عشان تصحى، فالقهوة تخليك تصحى متأخر، فتصحى تعبان تاني. الدورة دي مش إرادة ضعيفة، دي حساب كافيين ونوم. لو عايز تكسرها، ابدأ من آخر اليوم: قلل القهوة بعد العصر، وحدد وقت نوم ثابت، وبدل الفنجان الرابع اشرب ماية.",
+                            "ولو بتقلل كافيين، اعملها بالتدريج. القطع المفاجئ بيعمل صداع وتعب وتركيز ضعيف لثلاث أربع أيام، وناس كتير بترجع تشرب تاني بسبب الأعراض دي. قلل فنجان كل تلات أيام، واشرب ماية أكتر، ونام بدري في الأيام الأولى.",
+                            "وفيه نقطة مهمة عن النيكوتين: السيجارة بتحس إنها مهدية، لكن النيكوتين بيزوّد سرعة القلب والضغط، والإحساس بالاسترخاء سببه إن الجسم كان في حالة نقص نيكوتين قبلها. يعني اللي بتحس بيه هو رجوع للحالة الطبيعية، مش هدوء حقيقي.",
+                            "وفيه حاجات بتتنسي وهي مش مخدرات ولا كحول: مشروبات الطاقة، والسكر، والسهر. مشروب طاقة واحد بعد العصر كفاية إنه يخرّب نومك لآخر الليل، وسكر الدم اللي بيطلع وينزل بسرعة بيدّي إحساس توتر وارتجاف وقلق مش له سبب واضح.",
+                            "وجرب تجربة أسبوعين: قلل الكافيين بعد الظهر، استبدل مشروب الطاقة بماية أو شاي خفيف، وشوف الفرق في النوم والضغط. مش مطلوب توقف كل حاجة، مطلوب تشوف الأثر. الناس بتتفاجئ لما تلاقي إن نص التوتر اليومي كان كافيين.",
+                            "ولو بتشرب عشان تنام، أو عشان تهدى بعد يوم صعب، ده بيستحق وقفة. الشرب المنتظم للتهدئة مش حل للضغط، هو تأجيل، وبيرجع أقوى في اليوم التالي. لو لقيت نفسك مش قادر تقلل لوحدك، ده وقت مساعدة مختصة، ومش عيب.",
                             "ولو الضغط معاه خفقان أو أرق أو توتر مستمر، اكلم دكتور. فيه بدائل وحلول عملية، ومش لازم تعيش في الحالة دي."
                         ),
                         bodyEn = listOf(
@@ -1515,6 +1681,12 @@ object StressGuide {
                             "Alcohol helps you fall asleep in the first hour, then reduces sleep quality and wakes you in the night. Both the World Health Organization and NHS note that it raises tension and worsens sleep over time.",
                             "What helps is a small experiment: one week with less caffeine after midday, then look at sleep and anxiety. An experiment settles more than an argument.",
                             "If you use something regularly to calm down, or feel you cannot cut down, that deserves professional help and is not a matter of willpower.",
+                            "An example of a loop that repeats: you wake tired, drink coffee to wake up, the coffee keeps you up late, so you wake tired again. That loop is not weak willpower, it is caffeine arithmetic and sleep. To break it, start at the end of the day: less coffee after mid-afternoon, a fixed bedtime, and water instead of the fourth cup.",
+                            "If you cut caffeine, do it gradually. Stopping suddenly brings headaches, fatigue and poor focus for three or four days, and many people go back because of those symptoms. Drop one cup every three days, drink more water, and sleep earlier in the first days.",
+                            "One point about nicotine: a cigarette feels calming, but nicotine raises heart rate and blood pressure, and the relaxed feeling comes from the body having been short of nicotine before it. What you feel is a return to normal, not real calm.",
+                            "Some things get overlooked because they are not drugs or alcohol: energy drinks, sugar, and late nights. One energy drink after mid-afternoon is enough to ruin your sleep, and blood sugar that spikes and drops quickly produces jitteriness and anxiety with no obvious cause.",
+                            "Try a two-week experiment: cut caffeine after midday, swap the energy drink for water or weak tea, and watch your sleep and stress. You do not have to stop everything, you need to see the effect. People are often surprised that half their daily tension was caffeine.",
+                            "If you drink to fall asleep, or to settle after a hard day, that deserves a pause. Regular drinking to calm down is not a stress solution, it is a postponement, and it returns stronger the next day. If you find you cannot cut down alone, that is a time for professional help, not shame.",
                             "If stress comes with a racing heart, insomnia or constant tension, see a doctor. There are practical options, and you do not have to live in that state."
                         ),
                         summaryAr = listOf(
