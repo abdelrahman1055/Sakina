@@ -262,7 +262,7 @@ object AngerGuide {
                         id = "anger_fuel",
                         titleAr = "النوم والجوع والكافيين: الوقود الخفي",
                         titleEn = "Sleep, hunger and caffeine: the hidden fuel",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "نفس الموقف ممكن يعدي عادي وإنت نايم كويس، ويبقى كارثة وإنت مش نايم. ده مش خيال، ده لأن قلة النوم بتقلل قدرتك على كبح أول رد فعل.",
                             "الجوع بيعمل نفس الحاجة. سكر الدم بينزل، والصبر بيقل، وأي كلمة صغيرة بتتحس كبيرة.",
@@ -276,6 +276,8 @@ object AngerGuide {
                             "فيه تفصيلة بتتنسي: الأدوية. بعض الأدوية بتأثر على المزاج والانفعال، ولو حسيت إن عصبيتك زادت بعد ما بدأت دوا جديد، ده سؤال يستحق تسأله للدكتور. ومتوقفش دوا من نفسك، لأن ده ممكن يعمل مشكلة أكبر من العصبية.",
                             "وفيه حاجة اسمها الألم المزمن. لو عندك وجع مستمر في الضهر أو المعدة أو صداع متكرر، صبرك بيقل من غير ما تلاحظ، وأي موقف بيبقى أثقل. ساعتها لازم تعالج الوجع، مش بس تتحكم في الغضب.",
                             "جرب تجربة أسبوع: نوم في وقت ثابت، أكل قبل ما تجوع، وقهوة واحدة قبل الظهر بس. اكتب في آخر كل يوم شدة غضبك من ١٠. مش مطلوب تبقى مثالي، مطلوب تشوف إذا كان الجسم بيفرق فعلًا في رد فعلك ولا لأ.",
+                            "مثال من يوم عادي: نمت خمس ساعات، فطرت قهوة بس، ودخلت اجتماع الساعة حداشر. حد قال جملة عادية زي ده مش وقته، وإنت رديت بحدّة. المشكلة مكانتش الجملة، المشكلة كانت الحساب اللي اتراكم من الصبح. لو نمت سبع ساعات وأكلت قبل الاجتماع، نفس الجملة كانت هتعدي. ده مش تبرير للرد، ده شرح للسبب، وده اللي بيخليك تعرف تتدخل فين.",
+                            "وعشان كده أي خطة للغضب بتبدأ من الأساسيات قبل أي تمرين ذهني: وقت نوم شبه ثابت، أكل قبل ما تجوع، وقهوة متتعداش فنجانين وقبل العصر. جرب أسبوع واحد بس، واكتب شدة غضبك كل يوم من عشرة. مش هتبقى مثالي، بس هتشوف فرق حقيقي في عدد المواقف اللي بتولّع.",
                             "ولو نومك وحش ٣ ليالي في الأسبوع أو أكتر لمدة شهور، أو بقى بيأثر على شغلك ومزاجك، اكلم دكتور. الأرق له علاج معروف ومش بالضرورة دوا."
                         ),
                         bodyEn = listOf(
@@ -290,6 +292,8 @@ object AngerGuide {
                             "There is also broken sleep: seven hours split across four wake-ups feels like none. Quality matters as much as hours, and that kind of insomnia has well-known treatment.",
                             "There is also chronic pain. With ongoing back, stomach or headache pain, your patience drops without you noticing and every situation gets heavier. Then treat the pain, not only the anger.",
                             "Try a one-week experiment: a fixed bedtime, eating before you are starving, and one coffee before midday only. Write your anger intensity out of ten at the end of each day. You do not have to be perfect, you need to see whether the body really changes your reaction.",
+                            "An ordinary example: you slept five hours, had only coffee, and walked into an eleven o'clock meeting. Someone said a normal sentence, something like this is not the time, and you answered sharply. The sentence was not the problem, the balance built up since morning was. With seven hours of sleep and food before the meeting, the same sentence would have passed. That is not an excuse for the reply, it explains the cause, which is what tells you where to intervene.",
+                            "Any anger plan therefore starts with the basics before any mental exercise: a roughly fixed bedtime, eating before you are starving, and no more than two coffees, none after mid-afternoon. Try it for one week and rate your anger out of ten each day. You will not be perfect, but you will see a real difference in how many situations ignite.",
                             "If your sleep is bad three nights a week or more for months, or it is affecting your work and mood, see a doctor. Insomnia has well-known treatment and it is not necessarily medication."
                         ),
                         summaryAr = listOf(
@@ -362,7 +366,7 @@ object AngerGuide {
                         id = "anger_calm_tools",
                         titleAr = "التنفس والكلام اللي بتقوله لنفسك",
                         titleEn = "Breathing and the words you use on yourself",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "لما الغضب يعلّي، أول حاجة تحتاجها إنك تنزّل سرعة الجسم. مش عشان تبقى هادي فجأة، لكن عشان ترجع تقدر تفكر.",
                             "جرب نفس بطيء: شهيق من الأنف ٤ ثواني، وزفير من الفم ٦ ثواني، كررها ٦ مرات. الزفير الأطول هو اللي بيهدي، مش الشهيق.",
@@ -376,6 +380,9 @@ object AngerGuide {
                             "فيه تمرين تاني بيساعد وإنت في نص الموقف: سمّي اللي حاسس بيه. جملة زي أنا دلوقتي غضبان ومحتقن، بتقلل الشدة لأن التسمية بترجّع الجزء اللي بيفكر في دماغك للشغل. ده مش كلام فلسفة، ده حاجة بتحصل في الدماغ فعلًا، وبتفرق أكتر لما تقولها بصوت واطي لنفسك.",
                             "ولو إنت في مكان عام، جرب تثبيت النظر على حاجة واحدة بعيدة لمدة ٢٠ ثانية. ده بيوسّع مجال النظر، ومجال النظر الضيق مرتبط بحالة الاستنفار. الحاجة البسيطة دي بتعمل فرق في ثواني.",
                             "وأهم من كل ده: اتعلم التمارين دي وإنت هادي، وجربها ٣ مرات في مواقف صغيرة قبل ما تعتمد عليها في موقف كبير. المهارة اللي بتتعلمها وإنت مشدود مش بتثبت.",
+                            "مثال: إنت في طابور طويل والموظف بيقولك لازم ترجع تاني بكرة. جسمك بيسخن، وصوتك هيطلع. النسخة اللي بتشتغل: زفير طويل مرة واحدة، وجملة في سرك أنا مش هحل ده بالصوت، وسؤال عملي واحد: إيه البديل المتاح دلوقتي؟ مش هتحس براحة فورية، بس هتكسب عشر ثواني، والعشرة دول هما الفرق بين كلمة هتندم عليها وكلمة هتوصلك لحل.",
+                            "وفيه خطأ شائع: ناس بتستخدم التهدئة عشان تمنع الإحساس، وبتتفاجئ إن الغضب رجع أقوى بعدها. التهدئة الصح إنك تعترف بالإحساس الأول: أنا غضبان جدًا دلوقتي، وبعدين تهدّي الجسم. الاعتراف مش بيزوّد الغضب، الاعتراف بيوقف المعركة الداخلية اللي بتاكل طاقتك.",
+                            "وقيّم نفسك بعد كل موقف بجملة واحدة: قدرت أهدّي ولا لأ، وإيه اللي ساعد. السجل ده أهم من أي نصيحة، لأنه بيوريك إيه اللي بيشتغل معاك إنت، مش مع حد تاني.",
                             "ولو الأفكار وإنت غضبان بتوصل إنك تأذي نفسك أو حد تاني، اكلم مختص على طول، ومتستناش. ده مش ضعف، ده حماية."
                         ),
                         bodyEn = listOf(
@@ -391,6 +398,9 @@ object AngerGuide {
                             "Another tool works mid-situation: name what you feel. A sentence like I am angry and heated right now lowers the intensity, because naming brings the thinking part of your brain back online. That is not philosophy, it happens in the brain, and it works better said quietly to yourself.",
                             "If you are in public, try fixing your gaze on one distant object for twenty seconds. That widens your visual field, and a narrow field is linked to the alert state. A small thing that changes in seconds.",
                             "Most of all: learn these tools while calm, and use them three times in small situations before relying on them in a big one. A skill learned while braced does not stick.",
+                            "An example: you are in a long queue and the clerk says you have to come back tomorrow. Your body heats up and your voice is about to rise. The version that works: one long exhale, a line to yourself that I am not solving this with volume, and one practical question: what is available right now? You will not feel instant relief, but you buy ten seconds, and those ten seconds separate a sentence you regret from a sentence that gets you somewhere.",
+                            "A common mistake: people use calming to block the feeling, then are surprised when the anger returns stronger. Proper calming starts with naming the feeling: I am very angry right now, and then settling the body. Naming does not increase anger, it stops the internal fight that drains you.",
+                            "Rate yourself after each incident in one line: did I manage to settle or not, and what helped. That log matters more than any advice, because it shows what works for you, not for someone else.",
                             "If, while angry, your thoughts turn to hurting yourself or someone else, speak to a professional immediately. That is not weakness, it is protection."
                         ),
                         summaryAr = listOf(
@@ -421,6 +431,9 @@ object AngerGuide {
                             "وبعد ما تخرج، اكتب الموقف في سجل الغضب. المرة الجاية هتعرف العلامات بدري أكتر، وتقدر تختار مكان وزمان أحسن للكلام.",
                             "فيه موقف صعب: حد بيستفزك وإنت في مكان مقفول وإنت مش قادر تخرج، ومش قادر ترد. الحل مش إنك تتحمل لحد ما تنفجر بعدين في البيت. الحل إنك تستخدم حاجة صغيرة في اللحظة: نفس بطيء، وتثبيت نظر، وجملة واحدة قصيرة توقف الكلام من غير خناقة، زي خلينا نكمل ده بعدين.",
                             "وفيه حاجة تانية بتفرق: إنك تحدد وقت للخروج. لو عارف إن الاجتماع هيخلص الساعة ٢، فإنت محتاج تقول لنفسك: هخرج الساعة ٢، وهاخد ١٠ دقايق لوحدي. المعرفة دي بتقلل الإحساس بأنك محبوس.",
+                            "مثال: اجتماع عمل وفيه حد بيقاطعك كل مرة. إنت مش قادر تخرج، والغضب بيزيد. النسخة المصغّرة: زفير طويل، شد رجليك على الأرض، وجملة واحدة: خليني أكمل الفكرة وبعدين خد وقتك. الجملة دي بتحط حد من غير ما تعلّي الصوت، وبتخفف الإحساس بأنك مسلوب.",
+                            "مثال تاني: عربية في زحمة وحد بيكسر عليك. مفيش حد ترد عليه، بس الجسم في حالة استنفار كاملة. هنا التصريف بيكون فيزيائي: افتح الشباك شوية، شد وإرخا إيدك على العجلة، وسمّي اللي حاصل: أنا محتقن من الزحمة مش من حد. بعد دقيقة الجسم بينزل لوحده.",
+                            "وبعد الموقف، متسيبش اللي حصل من غير مراجعة: إيه اللي خلاني أحس إني محبوس؟ الوقت؟ إن مفيش حد سمعني؟ الإجابة دي بتوريك إيه اللي تعدّله المرة الجاية: تقعد قريب من الباب، تطلب استراحة، أو تتكلم قبل الاجتماع بدل جوّاه.",
                             "ولو بقيت بتتجنب اجتماعات أو مواقف خوفًا من انفجارك، ده مش حل. الحل إنك تتعلم تتعامل، وده بيحتاج تدريب أو مختص."
                         ),
                         bodyEn = listOf(
@@ -433,6 +446,9 @@ object AngerGuide {
                             "Afterwards, write the situation in the log. Next time you will spot the signs earlier and can choose a better place and time for the conversation.",
                             "A hard situation: someone provokes you in a closed room, you cannot leave, and you cannot answer back. The answer is not to hold it until you explode at home later. The answer is something small in the moment: slow breathing, fixing your gaze, and one short sentence that stops the exchange without a fight, such as let us finish this later.",
                             "Another thing helps: knowing when you get out. If you know the meeting ends at two, tell yourself: I leave at two and take ten minutes alone. Knowing the exit lowers the feeling of being trapped.",
+                            "An example: a work meeting where one person interrupts you every time. You cannot leave and the anger climbs. The compact version: a long exhale, press your feet into the floor, and one sentence: let me finish the thought and then take your time. It sets a boundary without raising your voice and eases the sense of being overridden.",
+                            "Another example: traffic and someone cuts you off. There is nobody to answer, but the body is fully alert. Here the discharge is physical: open the window a little, tense and release your grip on the wheel, and name it: I am wound up by the traffic, not by a person. A minute later the body settles on its own.",
+                            "Afterwards, do not leave the incident unreviewed: what made me feel trapped? The timing? That nobody heard me? The answer shows what to adjust next time: sit near the door, ask for a break, or raise it before the meeting instead of inside it.",
                             "If you have started avoiding meetings or situations for fear of your own reaction, that is not a solution. The solution is learning to handle it, and that takes practice or a professional."
                         ),
                         summaryAr = listOf(
@@ -471,6 +487,9 @@ object AngerGuide {
                             "والاعتذار مش دليل ضعف. بالعكس، الناس بتثق أكتر في اللي بيعتذر بصدق ويعمل تغيير، وبتثق أقل في اللي بيكابر وينكر.",
                             "ولو اللي قدامك رافض يقبل اعتذارك دلوقتي، ده حقه. سيب له مساحة، وأثبت بالتغيير مش بالكلام. الثقة بترجع بالوقت والسلوك، مش بجملة حلوة.",
                             "ولو حسيت إنك بتعتذر على نفس الغلط كل شهر، ده مؤشر إن المشكلة مش في الموقف، دي في مهارة ناقصة محتاجة حد يساعدك تتعلمها.",
+                            "مثال لمكالمة إصلاح بعد خناقة مع حد قريب: النهاردة الصبح زعقت عليك، وده مش أول مرة. اللي عملته مش مقبول، وأنا آسف. أنا كنت متضايق من حاجة تانية، وده مش عذر. عايز أعرف إيه اللي محتاجه مني دلوقتي، وإيه اللي يخليك تحس إن ده مش هيتكرر. أربع جمل، من غير شرح طويل، وبتفتح باب حقيقي.",
+                            "وفيه حاجة بعد الاعتذار: التغيير المحدد. مش هبقى أهدى، لكن هخرج من الأوضة لما أحس إن صوتي بيطلع، وهقولك. الوعد المحدد بيتبني عليه ثقة، والوعد العام بيتنسى بعد أسبوع.",
+                            "ولو الطرف التاني بيخاف منك، الاعتذار لوحده مش كفاية. الخوف مش بيتصلح بكلام، بيتصلح بسلوك متكرر وآمن. ولو في خوف، اطلب مساعدة مختص، ومتطلبش من اللي خايف إنه يثق بسرعة.",
                             "ولو نفس الموقف بيرجع كل أسبوع، ده مش سوء حظ وده مش طبع. ده نمط محتاج شغل، وشغل مع مختص أسرع وأأمن من المحاولة لوحدك."
                         ),
                         bodyEn = listOf(
@@ -484,6 +503,9 @@ object AngerGuide {
                             "An apology is not weakness. People trust those who apologise honestly and change, and trust less those who dig in and deny.",
                             "If the other person is not ready to accept your apology today, that is their right. Give them space and prove it with change, not words. Trust returns through time and behaviour.",
                             "If you find yourself apologising for the same thing every month, that is a sign the problem is not the situation but a missing skill that needs help to learn.",
+                            "An example of a repair conversation after a fight with someone close: this morning I shouted at you, and it is not the first time. What I did was not acceptable, and I am sorry. I was upset about something else, and that is not an excuse. I want to know what you need from me now, and what would help you feel this will not repeat. Four sentences, no long explanation, and they open a real door.",
+                            "After the apology comes the specific change. Not I will be calmer, but I will leave the room when I feel my voice rising, and I will tell you. Trust is built on specific promises, and general promises are forgotten within a week.",
+                            "If the other person is afraid of you, an apology alone is not enough. Fear is not repaired with words, it is repaired with repeated, safe behaviour. Where there is fear, get professional help, and do not ask the frightened person to trust quickly.",
                             "If the same situation returns every week, that is not bad luck and it is not your nature. It is a pattern that needs work, and work with a professional is faster and safer than trying alone."
                         ),
                         summaryAr = listOf(
@@ -512,6 +534,9 @@ object AngerGuide {
                             "تالت حاجة: قول له إيه اللي هيحصل بعدين: هنقعد نتكلم لما أهدى. الطفل محتاج يعرف إن الدنيا هترجع طبيعية.",
                             "رابع حاجة: اشرحله الإحساس مش الفعل: أنا بغضب ساعات، وبحاول أهدى. لو شفتني باخد نفس عميق وبخرج شوية، ده أنا بحدّي الغضب، مش أنا زعلان منك.",
                             "خامس حاجة: لو حصل إنك خضّفت طفل أو آذيته، ده مش وقت لوم نفسك لوحدك. اطلب مساعدة مختص. حماية الطفل أهم من صورة الأب المثالي.",
+                            "مثال واقعي: ابنك كب اللبن على اللابتوب وإنت في مكالمة شغل، وصوتك طلع قبل ما تفكر. المهم مش إن الصوت طلع، المهم اللي حصل بعده. لو كمّلت زعيق وتهديد، هو بيتعلم إن الغلط بيجيب صوت عالي، ومش بيتعلم إيه اللي يعمله تاني مرة. لو وقفت، خدت نفس، وقلت أنا متضايق جدًا وهاخد دقيقة وأرجع، هو بيتعلم إن الغضب ممكن يتأجل من غير ما يتحول لصوت عالي. الدرس بيوصل بالفعل، مش بالكلام.",
+                            "وطريقة عملية لليلة صعبة: أول ما تحس إن صوتك بيطلع، عد تلاتة في سرك واخرج من الأوضة لو ينفع. لما ترجع، اقعد على مستوى عينه وقول تلات حاجات بس: اللي حصل، وإحساسك، والاتفاق الجديد. مثال: اللبن وقع على اللابتوب، وأنا اتضايقت جدًا. المرة الجاية الكوباية تتشرب بعيد عن الترابيزة. جمل قصيرة من غير محاضرة بتوصل أسرع من ساعة كلام.",
+                            "وحاجة صغيرة بتفرق كتير: متوعدش بحاجة مش هتعملها. لو قلت هاخد دقيقة، خدها فعلًا وارجع. الطفل بيكشف الكلام الفاضي أسرع مما نتخيل، والثبات هو اللي بيعلمه إن البيت مكان آمن، مش الاعتذار لوحده.",
                             "ولو الغضب في البيت بيتكرر بشكل مرعب للولاد، ده نمط مش موقف. اطلب مساعدة، ومتسيبش الموضوع يتكرر."
                         ),
                         bodyEn = listOf(
@@ -522,6 +547,9 @@ object AngerGuide {
                             "Third: tell them what happens next: we will talk when I am calm. A child needs to know the world returns to normal.",
                             "Fourth: explain the feeling, not the act: I get angry sometimes and I am trying to calm down. If you see me taking a deep breath and stepping out, that is me handling it, not me being upset with you.",
                             "Fifth: if you frightened or hurt a child, this is not the moment to sit alone with the guilt. Get professional help. Protecting the child matters more than the picture of a perfect parent.",
+                            "A real example: your child knocks over a glass on the laptop while you are on a work call, and your voice rises before you think. What matters is not that the voice rose, it is what came next. If you carry on shouting and threatening, the child learns that mistakes bring noise, and does not learn what to do next time. If you stop, breathe, and say I am very upset and I need a minute and then I am back, the child learns that anger can be delayed without becoming noise. The lesson arrives through what you do, not what you say.",
+                            "A practical way through a hard evening: the moment you feel your voice rising, count to three silently and leave the room if you can. When you come back, sit at eye level and say three things only: what happened, how you feel, and the new agreement. For example: the glass fell on the laptop and I was very upset. Next time we drink away from the table. Short sentences with no lecture land faster than an hour of talking.",
+                            "One small thing matters a lot: do not promise what you will not do. If you said you need a minute, take it and come back. Children spot empty words faster than we think, and consistency is what teaches them the home is safe, not the apology alone.",
                             "And if the anger at home is repeated in a way that frightens the children, that is a pattern, not an incident. Get help and do not let it keep repeating."
                         ),
                         summaryAr = listOf(
@@ -556,6 +584,9 @@ object AngerGuide {
                             "وفيه سبب تالت: الكلام القديم. خناقة صغيرة بتفتح ملف سنين، والرد بيبقى على الملف مش على الموقف. ده اللي بيخلي نفس الخناقة تتكرر بنفس الجمل.",
                             "اللي بيساعد: تتكلم عن نفسك مش عن الطرف التاني. جملة أنا بحس إني مش مسموع لما بشرح وأنا بتقاطع، غير جملة إنت عمرك ما بتسمعني. الأولى بتفتح باب، والتانية بتقفله.",
                             "وحاول تختار وقت مناسب. الكلام عن مشكلة كبيرة وإنت تعبان أو جعان أو داخل البيت لسه متعصب مش هيطلع منه حاجة. اتفقوا على وقت تهدوا فيه قبل ما تتكلموا.",
+                            "مثال بيتكرر في بيوت كتير: حد قريب منك سأل سؤال بسيط عن الأكل، وإنت رديت بضيق. السؤال مكانش المشكلة، إنت كنت لسه جاي من يوم طويل. المشكلة إن اللي قدامك شاف الوش المتعصب، مش اليوم الطويل. وبعدها بيبدأ رد على الرد، والاتنين بيتكلموا عن الخناقة مش عن السبب.",
+                            "وحل بسيط بيشتغل: أول ربع ساعة بعد ما تدخل البيت، متفتحش أي موضوع تقيل. اغسل إيدك، اشرب ماية، اقعد شوية لوحدك، وبعدها ادخل. وقبل ما تدخل قول جملة واحدة: أنا جاي تعبان، محتاج ربع ساعة وبعدها أنا معاك. الجملة دي بتمنع نص الخناقات لأنها بتشرح الحالة قبل ما حد يفسرها غلط.",
+                            "وفيه حاجة اسمها الخناقة اللي بتتكرر: نفس الموضوع، نفس الجمل، نفس النهاية. لو لقيت نفسك بتعيد خناقة عمرها سنين، المشكلة مش في الموضوع، المشكلة في حاجة متحلتش. اسأل نفسك: إيه اللي محتاج أسمعه عشان أحس إن الموضوع خلص؟ ولو مش عارف الإجابة، ده سؤال يستحق جلسة مع مختص، مش خناقة رقم عشرين.",
                             "ولو لقيت نفسك بتستخدم الغضب عشان تسيطر أو تخلي الطرف التاني يخاف يقول رأيه، ده مش خلاف، ده نمط مؤذي. اطلب مساعدة مختص، وده مش وقت تجميل الصورة."
                         ),
                         bodyEn = listOf(
@@ -565,6 +596,9 @@ object AngerGuide {
                             "A third cause: old words. A small argument opens a file of years, and the reply is aimed at the file, not the moment. That is why the same fight returns with the same sentences.",
                             "What helps is talking about yourself, not about them: I feel unheard when I am explaining and being cut off, is not the same as you never listen to me. The first opens a door, the second closes it.",
                             "Pick the time too. Discussing something big while you are tired, hungry or just home and wound up will not produce anything. Agree on a calmer time before you talk.",
+                            "An example that repeats in many homes: someone close asks a simple question about dinner and you answer sharply. The question was not the problem, you had just come back from a long day. The problem is that the person in front of you saw the tense face, not the long day. Then reply meets reply, and both of you argue about the argument instead of the cause.",
+                            "A simple fix works: for the first fifteen minutes after you get home, do not open anything heavy. Wash your hands, drink water, sit alone for a bit, then arrive. Before you walk in, say one sentence: I am tired, I need fifteen minutes and then I am with you. That sentence prevents half the fights because it explains the state before anyone misreads it.",
+                            "There is also the fight that repeats: same topic, same lines, same ending. If you are replaying an argument that is years old, the topic is not the problem, something unresolved is. Ask yourself what you would need to hear to feel it is finished. If you do not know, that is a question for a session with a professional, not for fight number twenty.",
                             "And if you find you use anger to control, to make the other person afraid to say what they think, that is not a disagreement, that is a harmful pattern. Get professional help, and this is not the moment to protect your image."
                         ),
                         summaryAr = listOf(
@@ -584,7 +618,7 @@ object AngerGuide {
                         id = "anger_abuse_line",
                         titleAr = "الخناق ولا الإساءة: الفرق اللي لازم تعرفه",
                         titleEn = "Conflict or abuse: the line you need to know",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "كل العلاقات فيها خلاف. لكن مش كل خلاف إساءة، والفرق بينهم مش في الصوت العالي بس، الفرق في التوازن والخوف.",
                             "خلاف عادي: الاتنين بيقولوا رأيهم، وممكن يزعقوا، وبعدين يهدوا ويتكلموا. كل واحد بيقدر يقول لأ. مفيش حد بيخاف من التاني.",
@@ -592,6 +626,12 @@ object AngerGuide {
                             "وفيه علامة مهمة: الخوف. لو بتعدّل كلامك عشان متولّعش رد فعل، أو بتخبي حاجات صغيرة، أو بتحس إنك ماشي على قشر بيض، ده مش حساسية، ده مؤشر.",
                             "ولو إنت اللي بتعمل الحاجات دي، الاعتراف بيها أول خطوة. الغضب اللي بيتحول لسيطرة مش بيخف بالوقت، وبيأذي اللي حواليك حتى لو كنت بتحبهم.",
                             "في الحالة دي المساعدة مش كلام تحفيزي. محتاج مختص، وممكن تحتاج خطة سلامة للطرف التاني، ومكان آمن لو في خطر.",
+                            "مثال يوضح الفرق: اتنين بيتخانقوا على الفلوس. صوتهم عالي، وبعدين واحد قال خلاص نتفق بكرة، والاتنين هديوا. ده خلاف. في حالة تانية واحد بيقول للتاني إنت مش هتخرج من البيت غير بإذني، وبيفتش موبايله كل يوم. ده مش خلاف على الفلوس، ده سيطرة، والفلوس مجرد الأداة.",
+                            "ولو مش متأكد إنت في أنهي حالة، اسأل نفسك تلات أسئلة: هل أقدر أقول لأ من غير خوف؟ هل أقدر أتكلم مع حد برّه العلاقة عن اللي بيحصل؟ هل بقيت بعدّل كلامي عشان أمنع رد فعل؟ لو واحد من التلاتة إجابته بتخوّفك، ده مؤشر محتاج وقفة جدية، مش استنكار.",
+                            "ولو إنت اللي بتعمل الحاجات دي، فيه خبر مهم: الغضب اللي بيتحول لسيطرة مش بيخف لوحده، وبيزيد كل مرة حد يسكت. الاعتراف مش نهاية الموضوع، ده بدايته، ومحتاج مختص مش نية طيبة بس. ولو في خطر دلوقتي، الأمان الأول: مكان آمن، وحد يعرف، ورقم طوارئ.",
+                            "ولو لقيت نفسك في علاقة فيها إساءة، أول حاجة مش قرار كبير، أول حاجة معلومة: اكتب في مكان آمن أرقام مهمة، وحد تثق فيه يعرف اللي بيحصل. الخطة الصغيرة دي بتفرق وقت الأزمة، لأن وقت الخطر الواحد مش بيفكر بوضوح.",
+                            "وتاني حاجة: متوعدش نفسك إنك هتسيبه بكرة وخلاص. القرارات الكبيرة في العلاقات المؤذية بتاخد وقت، واللي بيساعد إنك تحدد خطوة واحدة صغيرة النهاردة: مكالمة، أو زيارة، أو كلام مع جهة مختصة.",
+                            "وتالت حاجة، وده للطرف اللي بيسيطر: التوقف مش بيحصل بالإرادة لوحدها. محتاج برنامج مختص للتعامل مع الغضب والسيطرة. والاعتذار مش بديل عن التغيير، خصوصًا لو الطرف التاني خايف.",
                             "ولو إنت في علاقة فيها إساءة، متحاولش تصلّحها لوحدك. اتكلم مع حد برّه العلاقة أو مع جهة مختصة، ولو في خطر فوري اتصل بالطوارئ."
                         ),
                         bodyEn = listOf(
@@ -601,6 +641,12 @@ object AngerGuide {
                             "One sign matters most: fear. If you edit what you say to avoid a reaction, hide small things, or feel you are walking on eggshells, that is not sensitivity, it is a signal.",
                             "If you are the one doing these things, admitting it is the first step. Anger that turns into control does not fade with time, and it hurts the people around you even when you love them.",
                             "In that case help is not motivational talk. It needs a professional, and the other person may need a safety plan and a safe place if there is danger.",
+                            "An example shows the difference: two people argue about money. Voices rise, then one says let us agree tomorrow, and both calm down. That is conflict. In another home, one says you do not leave this house without my permission and searches the other's phone daily. That is not an argument about money, it is control, and money is only the tool.",
+                            "If you are unsure which one you are in, ask three questions: can I say no without fear? can I talk to someone outside the relationship about what happens? have I started editing my words to prevent a reaction? If any answer frightens you, that is a signal worth a serious pause, not dismissal.",
+                            "And if you are the one doing these things, here is the important part: anger that turns into control does not fade on its own, it grows each time someone goes quiet. Admitting it is not the end of the matter, it is the start, and it needs a professional rather than good intentions alone. If there is danger right now, safety first: a safe place, someone who knows, and an emergency number.",
+                            "If you find yourself in a relationship with abuse, the first thing is not a big decision, it is information: keep important numbers somewhere safe, and make sure one person you trust knows what is happening. That small plan matters in a crisis, because in danger nobody thinks clearly.",
+                            "Second: do not promise yourself you will leave tomorrow and be done. Big decisions in harmful relationships take time, and what helps is naming one small step today: a call, a visit, or a conversation with a specialist service.",
+                            "Third, for the person doing the controlling: stopping does not happen through willpower alone. It needs a professional programme for anger and control. An apology is not a substitute for change, especially when the other person is afraid.",
                             "If you are in a relationship with abuse, do not try to repair it alone. Talk to someone outside it or to a specialised service, and if there is immediate danger call emergency services."
                         ),
                         summaryAr = listOf(
@@ -635,6 +681,9 @@ object AngerGuide {
                             "تالت حاجة: اختار المعركة. مش كل تعليق يستحق رد. اسأل نفسك: هل ده هيأثر على شغلي بعد شهر؟ لو لأ، سيبه.",
                             "رابع حاجة: خد مساحة صغيرة. خمس دقايق مشي، أو طلعة سلم، أو ماية. الجسم لما يهدى، القرار بيتحسن.",
                             "خامس حاجة: لو المشكلة متكررة مع نفس الشخص أو نفس النوع من المواقف، اتعامل معاها كنمط: اتكلم مع المسؤول، أو اطلب تغيير في التوزيع، أو وثّق اللي بيحصل.",
+                            "مثال: مديرك كتب في شات الفريق إن الشغل اللي عملته متأخر، وإنت عارف إن التأخير سببه بيانات جت متأخر. أول رد بييجي في دماغك حاد. لو كتبته وبعتّه، خسرت المعركة قبل ما تبدأ، لأن اللي هيوصل هو أسلوبك مش حقيقتك. لو كتبته في المسودة وسبته ساعة، هتلاقي نفسك بتكتب نسخة أقصر وأقوى: الشغل كان جاهز يوم كذا، والبيانات وصلت يوم كذا، وأقدر أظبط المواعيد لو التوريد اتحسن.",
+                            "وخد قاعدة عملية: في الشغل الغضب بيتقيّم بنتيجته مش بشدته. قبل أي رد اسأل نفسك سؤال واحد: إيه اللي عايز أوصله بعد ما أتكلم؟ لو الجواب واضح، اكتب الجملة اللي توصله. ولو مش واضح، اسكت وارجع بعد شوية. الصمت المؤقت أرخص بكتير من كلمة بتفضل في ملفك.",
+                            "ولو لقيت نفسك بتغضب من نفس النوع من المواقف كل أسبوع، ده مش غضب، ده نمط محتاج حل هيكلي: وضوح في المهام، أو حدود في المواعيد، أو كلام مع المسؤول. الغضب المتكرر بيبقى إشارة إن في حاجة في النظام محتاجة تتغير، مش إنك محتاج تتحمل أكتر.",
                             "وسادس حاجة: لو الشغل نفسه بقى مؤذي — تنمّر، إهانة، ساعات مستحيلة، تهديد مستمر — ده مش موضوع غضب، ده موضوع شغل محتاج قرار. اطلب مساعدة، ومتخليش الغضب يبقى العَرَض اللي بتتعامل معاه بدل السبب."
                         ),
                         bodyEn = listOf(
@@ -644,6 +693,9 @@ object AngerGuide {
                             "Third: choose your battles. Not every comment deserves a reply. Ask whether it will matter to your work in a month. If not, let it go.",
                             "Fourth: take a small break. Five minutes walking, a flight of stairs, water. When the body settles, decisions improve.",
                             "Fifth: if the problem repeats with the same person or the same kind of situation, treat it as a pattern: talk to whoever is responsible, ask for a change in the setup, or document what is happening.",
+                            "An example: your manager writes in the team chat that your work was late, and you know the delay came from data that arrived late. The first reply in your head is sharp. If you send it, you lose before you start, because what arrives is your tone, not your facts. If you write it and leave it an hour, you will write a shorter, stronger version: the work was ready on this date, the data arrived on that date, and I can protect the dates if the supply improves.",
+                            "Take a practical rule: at work, anger is judged by its result, not its intensity. Before any reply ask one question: what do I want to land after I speak? If the answer is clear, write the sentence that lands it. If it is not clear, wait. A short silence costs far less than a line that stays in your file.",
+                            "If the same kind of situation sets you off every week, that is not anger, it is a pattern that needs a structural fix: clear tasks, protected hours, or a conversation with the person in charge. Repeated anger is a signal that something in the setup needs to change, not that you need to endure more.",
                             "Sixth: if the job itself has become harmful, with bullying, humiliation, impossible hours or constant threats, that is not an anger problem, that is a job decision. Get help, and do not let anger become the symptom you treat instead of the cause."
                         ),
                         summaryAr = listOf(
@@ -672,6 +724,9 @@ object AngerGuide {
                             "تالت خطوة: حدد طلبك. هل عايز تغيير أسلوب؟ تغيير توزيع؟ نقل؟ خروج؟ لما تكون عارف اللي عايزه، الكلام بيبقى أوضح وأهدى.",
                             "رابع خطوة: اختار الطريق الصح. الكلام المباشر مع المدير لو ده ممكن، أو مع قسم الموارد البشرية، أو مع اللي فوقه. ولو مفيش طريق جوّه الشركة، فده معلومة عن الشركة، مش عنك.",
                             "خامس خطوة: اهتم بصحتك. الغضب المزمن من الشغل بيأثر على النوم والضغط، وده مش رفاهية. ولو بقى بيأثر على صحتك، القرار بيبقى اسمه حماية نفسك.",
+                            "مثال: مديرك بيصحح شغلك قدام الفريق بأسلوب ساخر. إنت مش قادر ترد، ومش قادر تسكت من غير ما تحس بالذل. الرد في اللحظة غالبًا مش في صالحك، لكن الصمت الكامل برضه بيكلّفك. اللي بينفع إنك تجهز جملة واحدة هادية تستخدمها في اللحظة، زي: أقدر أراجع ده وأرد عليك بعد الاجتماع. الجملة دي بتوقف الموقف من غير خناقة، وبتديك وقت.",
+                            "وبعدين فيه شغل بعد الموقف: اكتب في ملف عندك التاريخ واللي اتقال بالحرف، من غير تعليق. مش للشكوى، للوضوح. لما يبقى عندك عشر ملاحظات مكتوبة، الكلام مع الموارد البشرية أو مع اللي فوقه بيبقى مختلف تمامًا، لأنك بتتكلم بحقائق مش بإحساس. وبعدها اطلب حاجة محددة: تغيير طريقة التقييم، أو اجتماع أسبوعي واضح، أو نقل فريق.",
+                            "وحاجة لازم تتقال: لو المدير بيهينك أو بيخوفك أو بيستخدم سلطته عشان يذلك، ده مش أسلوب إدارة وحش، ده تنمّر، ومش مسؤوليتك تصلّحه لوحدك. ولو جسمك بقى بيعمل أعراض قبل الشغل، زي صداع أو مغص أو أرق، ده مش خوف عادي، ده إشارة إن التكلفة بقت صحية مش مهنية.",
                             "ولو بقيت بتخاف تروح الشغل، أو بتفكر في الشغل طول الوقت، أو حسيت إنك مش قادر تكمل، اكلم مختص. ده مش ضعف، ده إدارة ضرر."
                         ),
                         bodyEn = listOf(
@@ -682,6 +737,9 @@ object AngerGuide {
                             "Third, define your request. Do you want a change of style, a change of allocation, a transfer, an exit? When you know what you want, the conversation is clearer and calmer.",
                             "Fourth, choose the right route: direct conversation if possible, human resources, or the person above them. And if there is no route inside the company, that is information about the company, not about you.",
                             "Fifth, look after your health. Chronic work anger affects sleep and blood pressure, and that is not a luxury. If it is affecting your health, the decision is called protecting yourself.",
+                            "An example: your manager corrects your work in front of the team with a sarcastic edge. You cannot answer back, and you cannot stay quiet without feeling humiliated. Replying in the moment usually costs you, but total silence costs you too. What helps is preparing one calm sentence to use in the moment, such as: I can review that and come back to you after the meeting. It stops the moment without a fight and buys you time.",
+                            "Then there is the work after the moment: keep a private note with the date and the exact words, no commentary. Not for a complaint, for clarity. Once you have ten written notes, the conversation with HR or with your manager's manager is completely different, because you are speaking in facts rather than feelings. Then ask for something specific: a change in how reviews are done, a clear weekly meeting, or a team move.",
+                            "One thing has to be said: if a manager humiliates you, frightens you, or uses authority to degrade you, that is not poor management style, it is bullying, and fixing it is not your job alone. And if your body has started producing symptoms before work, such as headaches, stomach pain or insomnia, that is not ordinary nerves, it is a signal that the cost has become health, not career.",
                             "If you have started dreading going to work, thinking about it constantly, or feeling you cannot continue, speak to a professional. That is not weakness, that is harm reduction."
                         ),
                         summaryAr = listOf(
@@ -708,7 +766,7 @@ object AngerGuide {
                         id = "anger_help",
                         titleAr = "الغضب اللي محتاج مساعدة مختص",
                         titleEn = "When anger needs professional help",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "فيه علامات واضحة بتقول إن الوقت جه تطلب مساعدة، ومش محتاج توصل لآخر الخط عشان تطلبها.",
                             "اطلب مساعدة لو الغضب بيأذي حد بالكلام أو بالفعل، أو بتكسر حاجات، أو بقى بيخوّف اللي حواليك، أو حسيت إنك قريب من إنك تأذي حد.",
@@ -720,6 +778,9 @@ object AngerGuide {
                             "واللي بيحصل في التقييم إن المختص بيسأل عن المدة، وشدة المواقف، وأثرها على الشغل والعلاقات، وهل في أعراض تانية زي أرق أو مزاج واطي أو ذكريات صدمة. ده اللي بيحدد الخطة.",
                             "ولو إنت مش متأكد إذا كان اللي عندك محتاج مساعدة، جرب تكلم دكتور الأسرة الأول. سؤال واحد في العيادة أرخص وأسرع من سنين من إنكار أو خوف من التصنيف.",
                             "وافتكر: طلب المساعدة في الغضب مش بيتغير بيه حاجة في صورتك قدام الناس. اللي بيتغير إن اللي حواليك يبقوا مرتاحين معاك أكتر، وإنت تبقى مرتاح مع نفسك.",
+                            "مثال لأول جلسة: مش لازم تجهز مقدمة. تقدر تبدأ بـ أنا بعصب بسرعة وده بيأثر على بيتي، وعايز أعرف أتعامل إزاي. المختص بيسأل بعدها عن المدة والمواقف والأثر، ومش بيحكم. الجلسة الأولى غالبًا تعريف وتقييم، مش علاج، ومش لازم تخرج منها بخطة كاملة.",
+                            "وفيه أسئلة عملية بتوقف ناس كتير عن الخطوة: التكلفة، والسرية، وهل الكلام هيطلع برّه. في مصر وعدد من الدول القانون بيمنع إفشاء سر المهنة إلا في حالات خطر محددة. اسأل عن السرية في أول دقيقة، السؤال ده حقك ومش عيب.",
+                            "ولو مش قادر على جلسة خاصة دلوقتي، فيه بدائل: دكتور الأسرة، أو خدمة استشارات في الجامعة لو إنت طالب، أو خط دعم نفسي. المهم إنك متسيبش الموضوع مستني لحد ما يحصل موقف كبير.",
                             "ولو خفت إنك هتأذي حد دلوقتي: ابعد عن الموقف، ابعد عن الحاجة اللي ممكن تستخدمها في الأذى، واتصل بحد تثق فيه أو برقم الطوارئ في بلدك. لو في طفل أو حد في خطر، متسيبهمش لوحدهم."
                         ),
                         bodyEn = listOf(
@@ -733,6 +794,9 @@ object AngerGuide {
                             "An assessment asks about duration, how intense the incidents are, their effect on work and relationships, and whether there are other symptoms such as insomnia, low mood or trauma memories. That is what shapes the plan.",
                             "If you are unsure whether you need help, start with your family doctor. One question in a clinic is cheaper and faster than years of denial or fear of a label.",
                             "Remember: getting help with anger does not change how people see you. It changes how comfortable they are around you, and how comfortable you are with yourself.",
+                            "An example of a first session: you do not need a prepared speech. You can start with I get angry fast and it affects my home, and I want to know how to handle it. The professional then asks about duration, incidents and impact, without judgement. The first session is usually an introduction and assessment, not treatment, and you do not have to leave with a full plan.",
+                            "Practical questions stop many people from taking the step: cost, confidentiality, and whether what you say leaves the room. In Egypt and many countries the law protects professional confidentiality except in defined cases of risk. Ask about confidentiality in the first minute, that question is your right.",
+                            "If private sessions are out of reach right now, there are alternatives: your family doctor, a university counselling service if you are a student, or a mental health helpline. The point is not to leave it waiting until a big incident happens.",
                             "If you fear you will hurt someone right now: leave the situation, put distance between you and anything that could cause harm, and call someone you trust or your local emergency number. If a child or anyone else is at risk, do not leave them alone."
                         ),
                         summaryAr = listOf(
@@ -815,7 +879,7 @@ object StressGuide {
                         id = "stress_what",
                         titleAr = "الضغط مش ضعف",
                         titleEn = "Stress is not weakness",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الضغط هو رد فعلك الجسمي والنفسي على موقف صعب. منظمة الصحة العالمية بتعرّفه كحالة قلق أو شد ذهني بسبب موقف صعب، وبتقول إنه رد فعل طبيعي بيدفعنا نواجه التحديات.",
                             "يعني الضغط مش عيب فيك، ومش دليل إنك مش قادر. كل الناس بتحس بيه، واللي بيفرق هو طريقة التعامل معاه.",
@@ -827,6 +891,10 @@ object StressGuide {
                             "وساعات الضغط بييجي من حاجات إيجابية كمان: جواز، مولود جديد، شغل جديد، انتقال بيت أحسن. حتى التغيير الحلو بيكلّف طاقة، وده مش تناقض.",
                             "وفيه ضغط اسمه الضغط اللي مفيش فيه حاجة: شغل قليل جدًا، أو فراغ طويل، أو إحساس إنك مش بتعمل حاجة مفيدة. ده ضغط حقيقي زي التاني، وناس كتير بتتفاجئ بيه.",
                             "واللي بيساعد إنك تسمي اللي بيحصل بدل ما تقول أنا مضغوط وخلاص. الاسم بيديك خريطة: ضغط شغل؟ فلوس؟ علاقة؟ صحة؟ كل واحد ليه طريق مختلف.",
+                            "مثال يوضح الفرق: واحد عنده تسليم شغل بكرة، جسمه مشدود، بينام متأخر، وبعد التسليم بيرجع طبيعي في يوم. ده ضغط حاد، وبينتهي. واحد تاني عنده نفس الشد من تمان شهور، بقى بيفكر في الشغل في كل وقت، ونومه بقى خفيف، ومزاجه بقى واطي. دي مش نفس الحاجة، والطريقة مختلفة: الأول محتاج ترتيب مؤقت، والتاني محتاج تغيير في الأساس.",
+                            "وأول أداة عملية: اكتب أسبوع. في آخر كل يوم حدد أعلى لحظة ضغط، وإيه اللي حصل قبلها بساعة، وإيه اللي عملته. مش مطلوب تحليل، مطلوب رصد. بعد أسبوع هتلاقي نمط: وقت معين، شخص معين، نوع مهمة معين. النمط ده هو أول حاجة تقدر تغيرها، وهو أصعب حاجة تلاحظها وإنت في النص.",
+                            "تخيل إن جسمك عنده إنذار. الإنذار بيدق لما في خطر، وده مفيد. المشكلة إن الإنذار عند كتير من الناس بيدق على حاجات مش خطر حقيقي: إيميل، رسالة، اجتماع. الجسم مش بيفرق كتير بين تهديد حقيقي وضغط يومي، فبيرد بنفس الطريقة: قلب أسرع، تنفس أسرع، وعضلات مشدودة. لما ده يتكرر كل يوم، الجسم بيبقى شغال على الإنذار طول الوقت، وده اللي بيتعب.",
+                            "والفرق بين الضغط والقلق إن الضغط ليه سبب خارجي واضح، والقلق ممكن ييجي من غير سبب ظاهر. الاتنين بيتداخلوا، ومش مطلوب منك تفرق بينهم لوحدك، المهم توصف اللي بيحصل بدقة لو احتجت مختص.",
                             "ولو الضغط بقى مستمر لدرجة إنه بيمنعك تنام أو تشتغل أو تتعامل مع الناس، ده مش وقت صبر زيادة، ده وقت كلام مع دكتور أو مختص."
                         ),
                         bodyEn = listOf(
@@ -840,6 +908,10 @@ object StressGuide {
                             "Stress also comes from good things: a marriage, a new baby, a new job, a better move. Even welcome change costs energy, and that is not a contradiction.",
                             "There is stress with nothing in it too: too little work, long empty stretches, a sense of not doing anything useful. That is real stress, and many people are surprised by it.",
                             "What helps is naming what is happening instead of saying I am stressed and stopping there. The name gives you a map: work, money, relationship, health. Each has a different route.",
+                            "An example shows the difference: one person has a deadline tomorrow, their body braces, they sleep late, and a day after the deadline they are back to normal. That is acute stress, and it ends. Another person has had the same tension for eight months, thinks about work constantly, sleeps lightly, and their mood has dropped. That is not the same thing, and the response differs: the first needs temporary order, the second needs a change at the base.",
+                            "The first practical tool is to write down one week. At the end of each day, mark the highest stress moment, what happened in the hour before it, and what you did. No analysis needed, just tracking. After a week you will find a pattern: a certain hour, a certain person, a certain kind of task. That pattern is the first thing you can change, and the hardest thing to notice while you are inside it.",
+                            "Think of your body as having an alarm. It sounds when there is danger, and that is useful. The problem is that for many people the alarm goes off at things that are not real danger: an email, a message, a meeting. The body does not tell the difference well between a real threat and daily pressure, so it responds the same way: faster heart, faster breathing, tense muscles. When that repeats daily, the body runs on the alarm all the time, and that is what wears you down.",
+                            "Stress has a clear external cause; anxiety can arrive without an obvious one. They overlap, and you are not required to sort them out alone. What matters is describing what happens accurately if you see a professional.",
                             "If stress is constant enough to block sleep, work or being around people, this is not a moment for more patience. It is a moment to speak to a doctor or a professional."
                         ),
                         summaryAr = listOf(
