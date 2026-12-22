@@ -1702,6 +1702,227 @@ object StressGuide {
                         sourceEn = "Sources: NHS, Get help with stress; World Health Organization, Stress."
                     )
                 )
+            ),
+            GuideTopic(
+                id = "stress_calm",
+                titleAr = "هدوء وسلام نفس",
+                titleEn = "Calm and peace of mind",
+                reads = listOf(
+                    GuideRead(
+                        id = "calm_midday",
+                        titleAr = "الهدوء اللي مش محتاج تروح مكان",
+                        titleEn = "Calm that does not need you to go anywhere",
+                        minutes = 3,
+                        bodyAr = listOf(
+                            "فيه نوع هدوء بنحس إنه محتاج رحلة أو أجازة أو يوم كامل لوحدنا. الحقيقة إن الجسم بيعرف يهدى في نص يوم عادي، على مكتبك أو في المطبخ، لو عرف إيه الإشارة اللي تنزّله. المشكلة إن أغلب اليوم بنبعت له إشارات العكس: إشعارات، كلام سريع، وقعدة واحدة طويلة.",
+                            "الجسم بيدخل حالة استنفار لما يحس بتحدي، وبيفضل فيها لحد ما يجيله دليل إن الموقف خلص. لو المواقف ورا بعضها من الصبح للمغرب، الجسم بيقعد في الاستنفار ده ساعات، وده اللي بيخليك تعبان آخر اليوم من غير مجهود بدني واضح.",
+                            "مثال: واحدة بتشتغل من البيت، وبين اجتماع ورا اجتماع بتلاقي كتافها عند ودانيها وصداع في نص راسها. جربت تنام بدري ومنفعش. اللي عملت فرق معاها إنها حطت فاصل دقيقتين بين كل اجتماع والتاني: تقوم، تشرب ماية، تبص من الشباك، وتتنفس زفير طويل. مش هدوء كامل، بس الجسم بقى بيرجع لخط الأساس عشر مرات في اليوم بدل مرة واحدة بالليل.",
+                            "أول أداة: الزفير. الشهيق بيفعّل، والزفير بيهدي. جرب تلات مرات: شهيق من الأنف على أربعة، وزفير من البق على ستة أو تمانية. متحاولش تاخد نفس عميق قوي، لأن ده بيزوتر القلق عند ناس كتير. البطيء أهم من العميق.",
+                            "تاني أداة: الفك والكتفين. حط لسانك ورا أسنانك العلوي من غير ما تعض، ونزّل كتفيك سنتيمتر. أغلب الناس مش واخدين بالهم إنهم مشدودين، والشد المستمر بيتبعت للدماغ كإشارة خطر، فالدماغ بيبعت أوامر استنفار تانية.",
+                            "تالت أداة: تغيير المشهد دقيقتين. مش خروجة، بس تغيير مكان أو وقفة على الشباك. الدماغ بيهدي شوية لما يتغير اللي قدامه، وده أسهل من إنك تحاول تقنع نفسك إنك هادي وإنت قاعد في نفس المكان.",
+                            "اللي مش بيساعد: إنك تأجل الهدوء لآخر اليوم. لو استنيت لحد ما الشغل يخلص عشان ترتاح، الجسم بيكون استنزف طاقته، وساعتها الراحة بتحتاج وقت أطول. الفواصل الصغيرة بتكسب أكتر من الراحة الكبيرة المتأخرة.",
+                            "وممكن تعمل ده وإنت في نص يوم مزدحم: قبل ما تدخل اجتماع، خد نفسين بطيئين وإنت على الباب، ونزّل كتفيك. الحاجة الصغيرة دي بتغيّر الطريقة اللي بتتكلم بيها في أول دقيقة، وأول دقيقة هي اللي بتحدد باقي الاجتماع.",
+                            "ولو يومك كله مشترك مع ناس، ابدأ بفاصل واحد بس. مش لازم تطبق كل حاجة من أول يوم. الفاصل الواحد اللي بتحافظ عليه كل يوم بيبقى عادة، والعادة هي اللي بتفرق على المدى الطويل.",
+                            "والفرق بين الهدوء والاسترخاء الكامل مهم: إنت مش بتحاول تنام في الشغل، بتحاول تنزّل الشد درجة واحدة عشان تفكر أوضح. درجة واحدة كفاية عشان تختار كلمة أحسن في رد أو قرار.",
+                            "ولو لقيت نفسك مش قادر تنزل من حالة الشد حتى في يوم مفيش فيه ضغط واضح، أو جسمك بيعمل أعراض مستمرة زي صداع أو مغص أو خفقان، اكلم دكتور. الأعراض دي ليها أسباب كتير، والفحص بيستبعدها قبل أي حاجة تانية."
+                        ),
+                        bodyEn = listOf(
+                            "There is a kind of calm that feels like it needs a trip, a holiday or a whole day alone. In fact the body can settle in the middle of an ordinary day, at your desk or in the kitchen, if it gets the signal that tells it to come down. The problem is that most of the day we send the opposite signal: notifications, fast talk, and one long stretch of sitting.",
+                            "The body braces when it meets a challenge and stays braced until it gets evidence the moment is over. When the moments come back to back from morning to evening, the body spends hours in that alert state, which is why you end the day tired without any obvious physical effort.",
+                            "An example: a woman working from home finds her shoulders at her ears and a band of headache across her head between back-to-back calls. She tried sleeping earlier and it did not help. What made a difference was a two-minute gap between calls: stand up, drink water, look out of the window, take one long exhale. Not full calm, but her body returned to baseline ten times a day instead of once at night.",
+                            "The first tool is the exhale. Inhaling activates, exhaling settles. Try three rounds: in through the nose for four, out through the mouth for six or eight. Do not force a very deep breath, because for many people that raises anxiety. Slow matters more than deep.",
+                            "The second tool is the jaw and the shoulders. Rest your tongue behind your top teeth without clenching, and drop your shoulders a centimetre. Most people do not notice they are braced, and constant bracing signals danger to the brain, which then sends more alert orders.",
+                            "The third tool is two minutes of a different scene. Not an outing, just a change of place or a minute at the window. The brain eases when what is in front of it changes, and that is easier than convincing yourself you are calm while sitting in the same spot.",
+                            "What does not help is postponing calm until the end of the day. If you wait for work to finish before you rest, the body has already spent its fuel, and rest then takes longer. Small gaps earn more than one big delayed rest.",
+                            "Two slow breaths at the door before a meeting, shoulders dropped, changes how you speak in the first minute, and the first minute sets the rest of the meeting.",
+                            "If your day is shared with people, start with one gap only. You do not have to do everything from day one. One gap you keep every day becomes a habit, and the habit is what changes things over time.",
+                            "The difference between calm and full relaxation matters: you are not trying to sleep at work, you are trying to drop the tension one notch so you think more clearly. One notch is enough to choose a better word in a reply or a decision.",
+                            "If you cannot come down even on a day with no obvious pressure, or your body keeps producing symptoms like headaches, stomach pain or a racing heart, see a doctor. Those symptoms have many causes, and an examination rules them out before anything else."
+                        ),
+                        sourceAr = "المصدر: صفحة Dealing with stress على موقع NHS، وصفحة Relaxation على موقع Mind.",
+                        sourceEn = "Source: NHS, dealing with stress, and Mind, relaxation."
+                    ),
+                    GuideRead(
+                        id = "quiet_mind",
+                        titleAr = "سلام النفس لما الدماغ مش بتبطل كلام",
+                        titleEn = "Peace of mind when the mind will not stop talking",
+                        minutes = 3,
+                        bodyAr = listOf(
+                            "فيه ضغط مش جاي من حاجة بتحصل، جاي من كلام جوه دماغك مش بيسكت. تعليق على كل حاجة، مراجعة لمكالمة حصلت الصبح، وتخطيط لمشكلة لسه محصلتش. المشكلة مش إنك بتفكر، المشكلة إن التفكير بقى خلفية دايمة مش بتقف.",
+                            "الدماغ بيعمل كده لأنه بيحاول يحميك: بيعيد المشهد عشان يتعلم، وبيتخيل السيناريو عشان يستعد. الفكرة إنه مش بيفرق بين مراجعة مفيدة ومراجعة بتلف في نفس المكان، فبيفضل شغال حتى لو مفيش نتيجة جديدة.",
+                            "مثال: واحد بيمشي في الشارع ومش شايف حاجة قدامه لأنه بيعيد خناقة حصلت امبارح. وصل البيت ومش فاكر إزاي مشي الطريق. دماغه كان شغال، بس مش على الحاجة اللي هو فيها. المحاولة المعتادة إنه يقول لنفسه بس كفاية، والنتيجة إن الكلام بيزيد.",
+                            "أول حاجة: متحاولش توقف التفكير بالقوة. لما تحاول تمنع فكرة، الدماغ بيراقبها أكتر. البديل إنك تديها اسم: ده تفكير في الشغل، أو ده قلق على الفلوس. التسمية بتنزّل الفكرة من خانة الحقيقة لخانة الحدث الذهني.",
+                            "تاني حاجة: ارجع للحواس الخمس. سمّي تلات حاجات شايفها، وتنين بتسمعهم، وحاجة واحدة لامسها. ده مش تمرين روحي، ده بياخد الدماغ من الماضي والمستقبل ويرجعه للحظة اللي هو فيها.",
+                            "تالت حاجة: حدد وقت للتفكير. ربع ساعة في اليوم، تقعد فيها وتكتب اللي بيلف في دماغك، وتشوف إيه اللي في إيدك وإيه اللي مش في إيدك. باقي اليوم، لما الفكرة تيجي، قول لنفسك: دي في وقت التفكير الساعة كذا. بتشتغل لأن الدماغ بيطمن إن الحاجة مش هتنسى.",
+                            "رابع حاجة: قلل اللي بيدخل. سوشيال ميديا قبل النوم، وأخبار طول اليوم، بيدوا الدماغ مواد خام للكلام الداخلي. مش مطلوب تقطعها، محتاج بس تحدد لها وقت ومكان.",
+                            "وفيه حاجة بتفرق: تسمية النوع. لو الكلام الداخلي بيلومك، ده صوت ناقد. لو بيعمل سيناريوهات، ده قلق. لو بيعيد مواقف قديمة، ده اجترار. كل نوع له تعامل مختلف، وأول خطوة إنك تعرف إنت في أنهي واحد.",
+                            "وجرب ملاحظة الرجوع: كل ما تلاقي نفسك سرحت، ارجع لجملة واحدة تقولها لنفسك: رجعت. مش لازم تزعل من نفسك ولا تحاسبها. كل رجوع تمرين، وكل ما تكتر الرجوعات، الدماغ بيتدرب على الرجوع.",
+                            "ولو الجو اللي حواليك مليان محفزات، غيّر حاجة صغيرة: اقعد في مكان هادي عشر دقايق، أو اقفل الباب، أو امشي من غير موبايل. الدماغ بيهدي أسرع لما يقل اللي بيطلب انتباهه.",
+                            "ولو حسيت إن الكلام الداخلي بيزيد وإنت لوحدك، فده مش غريب: الفراغ بيدي مساحة للكلام. حط حاجة بسيطة تشغل اليدين، زي ترتيب درج أو تحضير أكل، لأن الدماغ بيرتاح أكتر لما يبقى فيه حاجة خفيفة بيعملها.",
+                            "والحقيقة اللي لازم تتقال: الدماغ مش هيبقى ساكت تمامًا، وده طبيعي. الهدف مش الصمت، الهدف إن الكلام يبقى في الخلفية بدل ما يبقى هو اللي بيسوق يومك. ولو الكلام الداخلي بقى قاسي عليك، أو معاه أرق مستمر أو مزاج واطي، اكلم مختص، لأن ده بيتعامل معاه بطرق فعّالة."
+                        ),
+                        bodyEn = listOf(
+                            "There is a pressure that does not come from something happening, but from a commentary inside your head that will not stop. A remark on everything, a replay of a call from the morning, planning for a problem that has not arrived. The problem is not that you think, it is that thinking has become a permanent background that never stops.",
+                            "The mind does this to protect you: it replays scenes to learn, and imagines outcomes to prepare. The catch is that it does not distinguish useful review from review that circles the same spot, so it keeps running even when nothing new comes out.",
+                            "An example: a man walks down the street seeing nothing in front of him because he is replaying an argument from yesterday. He reaches home without remembering the walk. His mind was working, just not on where he was. The usual attempt is telling himself to just stop, and the result is more noise.",
+                            "First: do not try to stop the thinking by force. When you try to block a thought, the mind monitors it more. Instead, name it: this is thinking about work, or this is worry about money. Naming moves it from the category of truth to the category of mental event.",
+                            "Second: come back to the senses. Name three things you can see, two you can hear, and one you can touch. This is not spiritual practice, it takes the mind out of the past and the future and returns it to the moment you are in.",
+                            "Third: set a time for thinking. Fifteen minutes a day to sit, write down what is circling, and sort what is in your hands from what is not. For the rest of the day, when the thought arrives, tell yourself it belongs to the thinking time at such an hour. It works because the mind is reassured it will not be forgotten.",
+                            "Fourth: reduce what comes in. Social media before sleep and news all day give the mind raw material for the commentary. You do not have to cut them out, you need to give them a time and a place.",
+                            "Naming the type makes a difference. If the inner voice blames you, that is a critic. If it builds scenarios, that is worry. If it replays old scenes, that is rumination. Each needs a different response, and the first step is knowing which one you are in.",
+                            "Try noticing the return: every time you catch yourself drifting, say one word to yourself, back. No need to scold yourself. Each return is practice, and the more returns you make, the more the mind trains itself to return.",
+                            "If your surroundings are full of triggers, change something small: sit somewhere quiet for ten minutes, close a door, or walk without your phone. The mind settles faster when less is asking for its attention.",
+                            "If the inner commentary grows when you are alone, that is not strange: empty space gives it room. Give your hands something simple, tidying a drawer or preparing food, because the mind settles more when it has something light to do.",
+                            "One honest thing: the mind will not go completely quiet, and that is normal. The aim is not silence, it is that the commentary sits in the background instead of driving your day. If the inner voice turns harsh, or comes with persistent insomnia or low mood, speak to a professional, because there are effective ways to work with that."
+                        ),
+                        sourceAr = "المصدر: صفحة Mindfulness على موقع Mind، وتمارين الصحة النفسية على موقع NHS.",
+                        sourceEn = "Source: Mind, mindfulness, and NHS, mental wellbeing exercises."
+                    ),
+                    GuideRead(
+                        id = "flat_heavy",
+                        titleAr = "لما كل حاجة تحس إنها باهتة",
+                        titleEn = "When everything feels flat",
+                        minutes = 3,
+                        bodyAr = listOf(
+                            "فيه حالة مش حزن بالمعنى المعتاد. مفيش بكاء، مفيش رغبة في الكلام. بس كل حاجة بقت باهتة: الأكل ملوش طعم، الحاجات اللي كنت بتحبها بقت واجب، واليوم بيمشي وإنت مش حاسس إنك فيه. الناس حواليك بيقولوا إنت كويس، وإنت عارف إنك مش كويس.",
+                            "الحالة دي اسمها في الكلام الطبي فقدان الاهتمام أو فقدان المتعة، وهي من أهم علامات الاكتئاب. مش ضعف إرادة، ومش دلع. الدماغ في الحالة دي بيقلل استجابته للحاجات اللي بتدّي مكافأة، فالحاجة الحلوة بتحصل ومش بتحسها.",
+                            "مثال: واحد كان بيحب يلعب كورة كل جمعة. بقى بيقول مش عارف ليه مش طايقها، وبيبعت اعتذار إنه مش هيجي. بعد شهرين، لما رجع مرة، لعب عشر دقايق وحس إنه خلاص. المهم إنه رجع مرة، مش إنه لعب كويس. الرجوع نفسه هو اللي بدأ يفتح الباب.",
+                            "أول حاجة: متستناش الحافز. في الحالة دي الحافز بييجي بعد الحركة مش قبلها. القاعدة العملية: اعمل الحاجة وإنت مش حاسس بيها، ولو عشر دقايق بس. المزاج بيتبع الفعل، مش العكس.",
+                            "تاني حاجة: صغّر الحاجة أكتر مما تفتكر. مش رياضة، بس لبس الجزمة والخروج. مش طبخ، بس تحضير حاجة واحدة. الحجم الصغير مش تقليل من طموحك، ده الطريقة الوحيدة اللي الدماغ بيقبلها وإنت في الحالة دي.",
+                            "تالت حاجة: ثبّت حاجتين بس في اليوم: وقت صحو ثابت، وحاجة واحدة بره البيت أو مع حد. الأساسيات دي بتعمل فرق أكبر من أي محاولة كبيرة بتفشل وبتزيد الإحساس بالفشل.",
+                            "رابع حاجة: خد بالك من الحاجات الصغيرة اللي بتحس فيها بلون: شمس على الوش، ماية ساقعة، دش دافي، صوت حد بتحبه. مش حل، بس ده تمرين على إن الإحساس لسه موجود، وممكن يرجع.",
+                            "وفيه فكرة بتساعد: خليك مع الحاجة مش مع الإحساس. يعني متقيسش النجاح بإحساسك، قيسه بالفعل. لو خرجت عشر دقايق، ده نجاح حتى لو محستش بأي متعة. الإحساس بيرجع بعدين، مش شرط يكون في نفس اللحظة.",
+                            "وناس كتير في الحالة دي بتتكسف تقول إنها مش حاسة بحاجة، لأن اللي حواليهم بيفتكروها نكد أو جحود. الحقيقة إن فقدان الإحساس عرض مش اختيار، وشرحه لحد قريب بيقلل الضغط اللي جواك.",
+                            "ولو الحالة معاها نوم كتير أو أكل قليل، أو بقيت بتقعد لوحدك أكتر، دي علامات بتتسجل مع الحالة، ومش عيب تحكيها للدكتور بالتفصيل. التفاصيل دي هي اللي بتساعد على تقييم دقيق.",
+                            "ولو عندك يوم كويس وسط الأيام الباهتة، سجله. الناس في الحالة دي بيفتكروا إن كل حاجة وحشة، واليوم الكويس بيتنسي بسرعة. السجل الصغير ده بيوريك إن الحالة بتتحرك، حتى لو ببطء.",
+                            "والحقيقة: الحالة دي مش بتتحسن بالإرادة لوحدها، ولو استمرت أسبوعين أو أكتر، أو معاها تغير في النوم أو الأكل أو التركيز، أو أفكار إن الحياة مش مستاهلة، ده وقت مختص. الاكتئاب له علاج معروف، والكلام مع دكتور مش اعتراف بالضعف، ده أول خطوة عملية."
+                        ),
+                        bodyEn = listOf(
+                            "There is a state that is not sadness in the usual sense. No crying, no wish to talk. Just everything gone flat: food has no taste, things you loved feel like chores, and the day passes without you feeling inside it. People around you say you are fine, and you know you are not.",
+                            "In clinical language this is loss of interest or loss of pleasure, and it is one of the main signs of depression. Not weak willpower, not indulgence. The brain in that state responds less to things that give reward, so something good happens and you do not feel it.",
+                            "An example: a man who loved football every Friday starts saying he does not know why he cannot face it, and sends apologies. Two months later he goes once, plays ten minutes, and feels finished. What matters is that he went once, not that he played well. The returning itself began to open the door.",
+                            "First: do not wait for motivation. In this state motivation comes after movement, not before. The practical rule: do the thing while not feeling it, even for ten minutes. Mood follows action, not the other way round.",
+                            "Second: make the thing smaller than you think. Not exercise, just putting your shoes on and going out. Not cooking, just preparing one item. Small is not lowering your ambition, it is the only size the brain accepts in this state.",
+                            "Third: fix only two things a day: a steady wake time, and one thing outside the house or with someone. Those basics do more than a big attempt that fails and adds to the sense of failure.",
+                            "Fourth: notice the small things where you still catch a colour: sun on your face, cold water, a warm shower, the voice of someone you love. Not a cure, but practice that feeling still exists and can return.",
+                            "One idea helps: stay with the act, not the feeling. Do not measure success by how you feel, measure it by what you did. Going out for ten minutes is a success even with no pleasure in it. Feeling returns later, it does not have to be there in the moment.",
+                            "Many people in this state are embarrassed to say nothing feels like anything, because those around them read it as ingratitude. In fact loss of feeling is a symptom, not a choice, and explaining it to someone close lowers the pressure inside.",
+                            "If the state comes with sleeping much more or eating much less, or you are withdrawing more, those are signs recorded alongside it, and describing them in detail to a doctor is not shameful. Those details are what make an assessment accurate.",
+                            "If a good day appears among the flat ones, write it down. In this state people remember everything as bad, and the good day is forgotten fast. A small record shows you the state is moving, even slowly.",
+                            "The honest part: this state does not lift through willpower alone, and if it lasts two weeks or more, or comes with changes in sleep, appetite or concentration, or with thoughts that life is not worth it, that is the time for a professional. Depression has known treatment, and talking to a doctor is not admitting weakness, it is the first practical step."
+                        ),
+                        sourceAr = "المصدر: صفحة Depression على موقع NHS، وصفحة Understanding depression على موقع Mind.",
+                        sourceEn = "Source: NHS, depression, and Mind, understanding depression."
+                    ),
+                    GuideRead(
+                        id = "worry_stories",
+                        titleAr = "القلق اللي بيخترع سيناريوهات",
+                        titleEn = "The worry that invents scenarios",
+                        minutes = 3,
+                        bodyAr = listOf(
+                            "القلق مش بس إحساس، ساعات بيبقى حكاية. تبدأ بجملة صغيرة، وبعد عشر دقايق بقى فيه سيناريو كامل: الرسالة دي معناها إنه زعلان، ولو زعلان يبقى هيقول لحد، ولو قال لحد يبقى الشغل خلص. كله من رسالة مكتوب فيها تمام، هنكلم بعدين.",
+                            "الدماغ بيعمل كده لأنه بيحسب الاحتمالات. المشكلة إنه بيحسب الاحتمالات الوحشة أكتر من الحلوة، وبيعاملها كأنها هتحصل. الحكاية بتكبر لأن كل خطوة فيها بتفتح خطوة، ومفيش حد بيقوله: استنى، ده احتمال مش حدث.",
+                            "مثال: واحد مستني نتيجة تحليل. بقاله تلات أيام بيعيش في سيناريو المرض، وقعد يبحث على النت لحد ما بقى متأكد إن عنده حاجة. لما النتيجة جت سليمة، ارتاح ساعتين ورجع يقلق على حاجة تانية. المشكلة مكانتش النتيجة، المشكلة كانت العادة.",
+                            "أول خطوة: امسك الحكاية من أولها. اكتب الجملة الأولى اللي بدأت القلق، وبعدها اسأل: إيه الدليل الحقيقي إن ده هيحصل؟ مش إيه اللي ممكن، إيه اللي بيقول إنه هيحصل فعلًا. أغلب السيناريوهات بتقع في أول سؤال.",
+                            "تاني خطوة: حوّل السؤال من إيه لو إلى إيه اللي في إيدي. لو الفكرة عن حاجة مش في إيدك، الحل مش إنك تفكر أكتر، الحل إنك تحدد إيه اللي تقدر تعمله النهاردة، ولو مفيش حاجة، تسيبها لوقت القلق.",
+                            "تالت خطوة: قلل الطمأنة المتكررة. لو بتسأل حد نفس السؤال كل يوم عشان تحس بالأمان، جرّب تأجيل السؤال عشر دقايق، وبعدها نص ساعة. التأجيل التدريجي بيبني قدرة على تحمل عدم اليقين، والطمأنة لوحدها بتقوّي القلق على المدى الطويل.",
+                            "رابع خطوة: خد بالك من الجسم. القلق بيشتغل على نفس الوقود بتاع الجسم: كافيين كتير، نوم قليل، وجوع. لما تظبط التلاتة، شدة القلق بتنزل من غير أي مجهود ذهني.",
+                            "وفيه علامة بتفرق: لو السيناريو بيخلص بحل، ده تفكير. لو بيلف ويرجع لنفس النقطة وبيزيد القلق، ده اجترار. الأول مفيد، والتاني بيستهلك من غير نتيجة، والفرق بينهم إنك تسأل: أنا خارج من ده بحاجة أعملها ولا لأ؟",
+                            "وجرب تكتب السيناريو لآخره. أغلب الناس بيتفاجئوا إن الحكاية لما تتكتب بتبان أضعف، لأن الدماغ بيبنيها بالإحساس مش بالكلام. الكتابة بتحط الخطوات قدامك، وساعتها بتشوف فين الفجوة.",
+                            "ولو القلق بيزيد في وقت معين، زي قبل النوم، جهز له بديل: نفس التمرين كل يوم قبل السرير، أو قراية صفحتين، أو تسجيل تلات حاجات حصلت. الروتين بياخد مكان القلق من غير مواجهة.",
+                            "ولو حد قالك متقلقش، فده مش بيساعد، لأن القلق مش قرار. اللي بيساعد إن حد يقعد معاك ويسمع السيناريو لآخره من غير ما يحاول يصلحه، وبعدها تسألوا مع بعض: إيه اللي في إيدنا النهاردة؟",
+                            "ولو القلق بقى معظم الأيام لمدة أسابيع، أو بيمنعك تنام أو تخرج أو تشتغل، أو بقى معاه خفقان وارتجاف وأعراض جسمية، اكلم مختص. القلق له علاج فعّال، والعلاج مش معناه إنك هتفضل خايف، معناه إنك تتعلم تتعامل معاه بأدوات."
+                        ),
+                        bodyEn = listOf(
+                            "Worry is not only a feeling, sometimes it is a story. It starts with one small sentence, and ten minutes later there is a full scenario: that message means he is upset, and if he is upset he will tell someone, and if he tells someone the job is over. All of it from a message that said fine, talk later.",
+                            "The mind does this because it estimates probabilities. The problem is that it weighs bad outcomes more than good ones and treats them as if they will happen. The story grows because each step opens another, and nobody tells it: wait, that is a possibility, not an event.",
+                            "An example: a man waiting for a test result spends three days living inside an illness scenario, researching until he is certain he has something. When the result comes back clear, he is relieved for two hours and then worries about something else. The result was not the problem, the habit was.",
+                            "First step: catch the story at its start. Write the first sentence that began the worry, then ask what real evidence says it will happen. Not what could happen, what says it will. Most scenarios collapse at that first question.",
+                            "Second step: turn what if into what is in my hands. If the thought is about something outside your control, the answer is not more thinking, it is naming what you can do today, and if there is nothing, leaving it for the worry time.",
+                            "Third step: cut repeated reassurance. If you ask someone the same question daily to feel safe, delay it ten minutes, then half an hour. Gradual delay builds tolerance for uncertainty, while reassurance alone strengthens worry over time.",
+                            "Fourth step: look at the body. Worry runs on the body's fuel: too much caffeine, too little sleep, hunger. Fix those three and the intensity drops without any mental effort.",
+                            "A useful distinction: if the scenario ends in a solution, that is thinking. If it circles the same point and the anxiety rises, that is rumination. The first is useful, the second consumes without result, and the difference is asking whether you leave it with something to do.",
+                            "Try writing the scenario to its end. Most people are surprised that the story looks weaker on paper, because the mind builds it from feeling rather than words. Writing puts the steps in front of you and shows you where the gap is.",
+                            "If worry rises at a particular time, such as before sleep, prepare a substitute: the same exercise every night, two pages of a book, or writing three things that happened. Routine takes the worry's place without a fight.",
+                            "If someone tells you not to worry, it does not help, because worry is not a decision. What helps is someone sitting with you and hearing the scenario to the end without trying to fix it, then asking together what is in your hands today.",
+                            "If worry is present most days for weeks, stops you sleeping, going out or working, or comes with a racing heart, shaking and physical symptoms, see a professional. Anxiety has effective treatment, and treatment does not mean you will always be afraid, it means you learn tools for it."
+                        ),
+                        sourceAr = "المصدر: صفحة Anxiety على موقع NIMH، وصفحة Anxiety and panic attacks على موقع Mind.",
+                        sourceEn = "Source: NIMH, anxiety, and Mind, anxiety and panic."
+                    ),
+                    GuideRead(
+                        id = "lonely_crowd",
+                        titleAr = "الوحدة اللي جوه وسط الناس",
+                        titleEn = "Loneliness inside a crowd",
+                        minutes = 3,
+                        bodyAr = listOf(
+                            "فيه وحدة مش بتتقاس بعدد الناس حواليك. تكون في قعدة فيها عشرين واحد، وتتكلم وتضحك، وترجع البيت بحس إنك كنت لوحدك. الإحساس ده مش تناقض، ده فرق بين إن حد يشوفك وإن حد يعرفك.",
+                            "الوحدة بتحصل لما العلاقات تبقى سطحية أو مش فيها مساحة للحقيقة. مش لازم تكون عدواني ولا منعزل عشان تحس بيها. ناس كتير بتحس بيها وهي شايلة الدور اللي بيضحك الكل، أو اللي بيسند الكل ومحدش بيسنده.",
+                            "مثال: واحدة عندها شلة، وكل خميس بتقعد معاهم. بس مفيش حد فيهم يعرف إنها بتعالج من القلق. مرة حاولت تقول، حد قال لها متقلقيش، فسكتت خلاص. الوحدة بدأت من اللحظة دي، مش من القعدة نفسها.",
+                            "أول حاجة: ميولكش نفسك لوحدك. الوحدة مش دليل إن فيك حاجة غلط. الشعور ده شائع جدًا، ومنظمة الصحة العالمية بتتعامل معاه كموضوع صحة عامة، مش كعيب شخصي.",
+                            "تاني حاجة: ابدأ بعمق مش بكثرة. مش محتاج عشرة أصحاب، محتاج واحد تقدر تقول له حاجة حقيقية. جرب جملة واحدة صغيرة في مكالمة: أنا مش مبسوط الفترة دي. وشوف رد الفعل. لو حد سمع، ده بداية.",
+                            "تالت حاجة: العلاقات بتحتاج تكرار. الصداقة مش بتحصل في موقف كبير، بتحصل في حاجات صغيرة متكررة: رسالة كل أسبوع، قعدة ثابتة، مشوار. التكرار هو اللي بيبني الثقة، مش الكلام العميق من أول مرة.",
+                            "رابع حاجة: لو مش لاقي حد قريب، فيه بدائل بتشتغل: مجموعة دعم، أو نشاط منتظم مع ناس نفس الاهتمام، أو خدمة تطوعية صغيرة. المكان اللي فيه ناس بيعملوا حاجة مع بعض بيدي فرصة للتعارف من غير ضغط.",
+                            "وفيه حاجة اسمها الوحدة وسط العلاقات القريبة، ودي أصعب لأن الناس بيفتكروا إنهم معاك. لو إنت في بيت فيه ناس ومحسس إنك لوحدك، ده مش خيال، ده نقص في التواصل الحقيقي مش في العدد.",
+                            "وجرب حاجة صغيرة: اسأل حد سؤال حقيقي بدل السؤال المجامل. بدل عامل إيه، اسأل إيه أصعب حاجة في أسبوعك؟ السؤال الحقيقي بيفتح باب، والناس غالبًا مستنية حد يسأله.",
+                            "ولو إنت اللي بتخاف تبدأ، ابدأ بحاجة مش محتاجة كلام كتير: عزومة صغيرة، أو مشوار، أو مساعدة في حاجة. الأفعال بتفتح كلام أسهل من الكلام اللي بيفتح كلام.",
+                            "وافتكر إن العلاقات بتبقى أعمق لما حد يشوفك في وقت مش لطيف. مش لازم تكون خفيف ومضحك عشان حد يحبك. الناس بتقرب أكتر من اللي بيقول الحقيقة، لأن الحقيقة بتديهم إذن يقولوا حقيقتهم.",
+                            "والحقيقة: الوحدة المستمرة بتأثر على الصحة زي ما بتأثر على المزاج، وممكن تزيد الإحساس بالاكتئاب. لو استمرت شهور، أو معاها انسحاب من الناس ومزاج واطي، أو بقيت بتتجنب الناس خوفًا من إنك متتفهمش، اكلم مختص. الوحدة بتتحل، بس مش بالصبر لوحدها."
+                        ),
+                        bodyEn = listOf(
+                            "There is a loneliness that is not measured by how many people are around you. You can be in a room with twenty people, talking and laughing, and go home feeling you were alone. That feeling is not a contradiction, it is the difference between being seen and being known.",
+                            "Loneliness happens when relationships stay on the surface or have no room for the truth. You do not have to be aggressive or withdrawn to feel it. Many people feel it while carrying the role of the one who makes everyone laugh, or the one who supports everyone and is supported by nobody.",
+                            "An example: a woman has a group she meets every Thursday. Nobody in it knows she is being treated for anxiety. Once she tried to say, someone told her not to worry, and she stopped. The loneliness started at that moment, not at the gathering.",
+                            "First: do not blame yourself for it. Loneliness is not evidence that something is wrong with you. The feeling is very common, and WHO treats it as a public health matter, not a personal flaw.",
+                            "Second: start with depth, not numbers. You do not need ten friends, you need one person you can tell something true. Try one small sentence in a call: I have not been good lately. Watch the reaction. If someone listens, that is a beginning.",
+                            "Third: relationships need repetition. Friendship is not made in one big moment, it is made in small repeated things: a weekly message, a fixed meet-up, a lift home. Repetition builds trust, not deep talk on the first day.",
+                            "Fourth: if nobody close is available, alternatives work: a support group, a regular activity with people who share an interest, or a small volunteering role. A place where people do something together offers a way to meet without pressure.",
+                            "There is loneliness inside close relationships, and it is harder because people assume they are with you. If you are in a house full of people and feel alone, that is not imagination, it is a shortage of real contact rather than of numbers.",
+                            "Try something small: ask a real question instead of the polite one. Instead of how are you, ask what has been hardest in your week. A real question opens a door, and people are often waiting for someone to ask it.",
+                            "If you are the one who fears starting, start with something that needs few words: a small invitation, a lift, help with something. Actions open conversation more easily than conversation that tries to open itself.",
+                            "Relationships deepen when someone sees you at a time that is not pleasant. You do not have to be light and funny to be liked. People come closer to whoever tells the truth, because the truth gives them permission to tell theirs.",
+                            "The honest part: lasting loneliness affects health as well as mood, and can deepen depression. If it lasts months, or comes with withdrawing from people and low mood, or you start avoiding people for fear of not being understood, speak to a professional. Loneliness shifts, but not through patience alone."
+                        ),
+                        sourceAr = "المصدر: صفحة Loneliness على موقع Mind، ومعلومات الوحدة على موقع منظمة الصحة العالمية.",
+                        sourceEn = "Source: Mind, loneliness, and WHO, loneliness and health."
+                    ),
+                    GuideRead(
+                        id = "heavy_day",
+                        titleAr = "يوم تقيل من غير سبب واضح",
+                        titleEn = "A heavy day with no clear reason",
+                        minutes = 3,
+                        bodyAr = listOf(
+                            "فيه أيام بتصحى فيها تقيل، من غير حاجة حصلت. مفيش خناقة، مفيش خبر وحش، مفيش سبب تقدر تقوله لو حد سأل. وده بالظبط اللي بيخلي اليوم أصعب، لأن اللي حواليك مش شايفين حاجة، وإنت مش قادر تفسر.",
+                            "الأيام دي بتيجي من تراكم: نوم ناقص من أسبوع، ضغط مش متكلم فيه، أكل مش منتظم، أو حتى تغيير في الجو. الدماغ بيجمع الحاجات الصغيرة دي ويطلعها في يوم واحد، من غير ما يقولك إنه بيجمع.",
+                            "مثال: واحد بيصحى مش قادر يقوم، وبيقعد على السرير نص ساعة، وبعدها بيعمل شغله بأقل مجهود ممكن، وبينهي اليوم بإحساس إنه فشل. المشكلة مكانتش إنجازه، المشكلة إنه حكم على اليوم كله من أول نص ساعة.",
+                            "أول حاجة: غيّر المعيار. في يوم زي ده، النجاح مش إنك تعمل كل حاجة، النجاح إنك تعمل حاجة واحدة. حدد أصغر حاجة مهمة، واعملها، واعتبر اليوم خلص. المعيار الواقعي بيقلل الإحساس بالفشل اللي بيزوّد اليوم تقل.",
+                            "تاني حاجة: اهتم بالأساسيات قبل أي حاجة تانية. ماية، أكل بسيط، دش، وخروج عشر دقايق في الشمس. مش حل سحري، بس الجسم لما بياخد حاجاته الأساسية بيبقى أقل تقل.",
+                            "تالت حاجة: قلل القرارات. اليوم التقيل القرارات فيه بتستنزف أكتر من العادي. لبس محدد، أكل محدد، ومهام محددة. القرارات المحسومة مقدمًا بتوفر طاقة للجزء اللي محتاج تفكير فعلًا.",
+                            "رابع حاجة: اتكلم، حتى لو مختصر. جملة واحدة لحد تثق فيه: النهاردة يوم تقيل عندي. مش لازم شرح، ومش لازم حل. الكلام بيخفف الحمل لأنه بيطلع بره الدماغ.",
+                            "وفيه خدعة بيعملها الدماغ في الأيام دي: بيقارن يومك بأحسن يوم عندك، فبيطلع اليوم فاشل. غيّر المقارنة: قارن بيوم أسوأ، أو متقارنش خالص. ده مش تبرير، ده إنصاف لنفسك.",
+                            "ولو اليوم التقيل فيه إحساس إنك عايز تختفي من الناس، خد خطوة صغيرة في الاتجاه العكسي: رسالة واحدة، أو خروج قصير. الانسحاب بيدي راحة لحظية وبيزوّد التقل بعدها.",
+                            "وخد بالك من الفرق بين يوم تقيل ومزاج واطي مستمر: اليوم التقيل ليه بداية ونهاية، والمستمر بيفضل أسبوعين أو أكتر. لو لاحظت إنه مستمر، سجل الأيام في التطبيق أو على ورقة، لأن السجل بيوريك الحقيقة بدل الإحساس.",
+                            "ولو اليوم التقيل جالك وإنت في شغل، متحاولش تعوّضه في نفس اليوم. اختار أقل حاجة مطلوبة، واعملها بشكل مقبول، وسيب الباقي بكرة. التعويض في نفس اليوم بيضاعف التعب وبينتج شغل أقل جودة، وساعتها هتحس إنك غرقت بدل ما تحس إنك خلصت حاجة.",
+                            "والحقيقة المهمة: يوم تقيل عادي، أيام تقيلة كتير مش عادية. لو الأيام دي بقت أغلب الأسبوع لمدة أسبوعين أو أكتر، أو معاها نوم متلخبط، أو فقدان اهتمام بحاجاتك، أو أفكار إن مفيش فايدة، ده وقت مختص. مش لازم توصل لآخر حد قبل ما تسأل."
+                        ),
+                        bodyEn = listOf(
+                            "Some days you wake up heavy for no reason. No argument, no bad news, nothing you could point to if someone asked. That is exactly what makes the day harder, because the people around you see nothing and you cannot explain it.",
+                            "Those days come from accumulation: a week of short sleep, pressure never spoken about, irregular food, even a change in the weather. The mind collects the small things and brings them out on one day without telling you it was collecting.",
+                            "An example: a man wakes unable to get up, sits on the edge of the bed for half an hour, then does his work with the least possible effort and ends the day feeling he failed. The problem was not his output, it was that he judged the whole day from its first half hour.",
+                            "First: change the measure. On a day like this, success is not doing everything, success is doing one thing. Pick the smallest important thing, do it, and count the day as done. A realistic measure lowers the sense of failure that makes the day heavier.",
+                            "Second: basics before anything else. Water, simple food, a shower, ten minutes outside in the sun. Not a magic fix, but a body that has had its basics is less heavy.",
+                            "Third: cut decisions. On a heavy day, decisions cost more than usual. Clothes chosen, food chosen, tasks chosen. Pre-made decisions save energy for the part that actually needs thinking.",
+                            "Fourth: say it out loud, even briefly. One sentence to someone you trust: today is a heavy day for me. No explanation needed, no solution needed. Saying it eases the load because it leaves the head.",
+                            "The mind plays a trick on days like this: it compares your day to your best day, so the day comes out a failure. Change the comparison, compare it to a worse day, or do not compare at all. That is not an excuse, it is fairness to yourself.",
+                            "If the heavy day brings a wish to disappear from people, take one small step the other way: one message, or a short outing. Withdrawing gives instant relief and adds weight afterwards.",
+                            "Know the difference between a heavy day and lasting low mood: a heavy day has a start and an end, the lasting kind stays two weeks or more. If you notice it lasting, log the days in the app or on paper, because the record shows you the truth instead of the feeling.",
+                            "If the heavy day arrives while you are at work, do not try to make up for it the same day. Choose the least that is required, do it acceptably, and leave the rest for tomorrow. Compensating on the same day doubles the tiredness and produces worse work, and you end up feeling buried rather than finished.",
+                            "The important truth: one heavy day is normal, many heavy days are not. If they become most of the week for two weeks or more, or come with scrambled sleep, losing interest in your things, or thoughts that nothing helps, that is the time for a professional. You do not have to reach the end of your rope before asking."
+                        ),
+                        sourceAr = "المصدر: صفحة Low mood على موقع NHS، وصفحة Coping with difficult days على موقع Mind.",
+                        sourceEn = "Source: NHS, low mood, and Mind, coping with difficult days."
+                    )
+                )
             )
         ),
         exercises = listOf(
