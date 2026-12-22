@@ -34,11 +34,13 @@ object AssessmentResponses {
         val band = band(levelKey)
         val entry = table[type.uppercase()] ?: generic
         val isAr = lang == AppLanguage.AR
-        val lines = when (band) {
+        val bandLines = when (band) {
             "LOW" -> if (isAr) entry.lowAr else entry.lowEn
             "HIGH" -> if (isAr) entry.highAr else entry.highEn
             else -> if (isAr) entry.midAr else entry.midEn
         }
+        val tips = if (isAr) entry.tipsAr else entry.tipsEn
+        val lines = bandLines + tips.filterNot { tip -> bandLines.any { it == tip } }
         return AssessmentResponse(
             headlineAr = entry.headlineAr,
             headlineEn = entry.headlineEn,
@@ -78,6 +80,8 @@ object AssessmentResponses {
         val headlineEn: String,
         val lowAr: List<String>,
         val lowEn: List<String>,
+        val tipsAr: List<String>,
+        val tipsEn: List<String>,
         val midAr: List<String>,
         val midEn: List<String>,
         val highAr: List<String>,
