@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.example.domain.LibrarySearch
 import com.example.i18n.AppLanguage
+import com.example.i18n.Digits
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.SakinaEmptyState
 import com.example.ui.theme.SakinaRadius
@@ -91,7 +92,7 @@ fun LibrarySearchScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                strings.articleMinutesTemplate.replace("%d", hit.minutes.toString()),
+                                Digits.text(strings.articleMinutesTemplate, hit.minutes),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

@@ -55,6 +55,11 @@ interface SakinaStrings {
     val noSleepYet: String
     val streakLabel: String
     val daysUnit: String
+    val responseReadsLabel: String
+    val responseExercisesLabel: String
+    val pmrNowLabel: String
+    val storyListenLabel: String
+    val streakStartHint: String
     val hoursUnit: String
     val recommendedForYou: String
     val recLowMoodTitle: String
@@ -480,6 +485,11 @@ object Localization {
         override val noSleepYet = "لسه مسجلتش نومك"
         override val streakLabel = "أيام الاستمرار"
         override val daysUnit = "أيام"
+        override val responseReadsLabel = "اقرا"
+        override val responseExercisesLabel = "جرب"
+        override val pmrNowLabel = "دلوقتي"
+        override val storyListenLabel = "اسمع الحكاية"
+        override val streakStartHint = "النهاردة أول يوم. سجل مزاجك والسلسلة تبدأ."
         override val hoursUnit = "ساعة"
         override val recommendedForYou = "مقترح ليك دلوقتي"
         override val recLowMoodTitle = "حاجات هادية تسندك دلوقتي"
@@ -919,6 +929,11 @@ object Localization {
         override val noSleepYet = "No sleep logged yet"
         override val streakLabel = "Streak"
         override val daysUnit = "days"
+        override val responseReadsLabel = "Read"
+        override val responseExercisesLabel = "Try"
+        override val pmrNowLabel = "now"
+        override val storyListenLabel = "Listen to the story"
+        override val streakStartHint = "Today is day one. Log your mood and the streak starts."
         override val hoursUnit = "h"
         override val recommendedForYou = "Recommended for you"
         override val recLowMoodTitle = "Gentle support for how you feel"

@@ -227,6 +227,7 @@ object ReportExporter {
         section(if (isAr) "\u0627\u0644\u0645\u0632\u0627\u062c" else "Mood", report.moodLines)
         section(if (isAr) "\u0627\u0644\u0646\u0648\u0645" else "Sleep", report.sleepLines)
         section(if (isAr) "\u0627\u0644\u0627\u0633\u062a\u0628\u064a\u0627\u0646\u0627\u062a" else "Questionnaires", report.assessmentLines)
+        section(if (isAr) "\u0645\u0627 \u062a\u0645 \u062a\u0633\u062c\u064a\u0644\u0647" else "As recorded", report.safetyLines)
         section(if (isAr) "\u0627\u0644\u062f\u0648\u0627" else "Medication", report.medicationLines)
         section(if (isAr) "\u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646" else "Exercises", report.exerciseLines)
         section(if (isAr) "\u0645\u0644\u0627\u062d\u0638\u0627\u062a" else "Notes", report.insightLines)

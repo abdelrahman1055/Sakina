@@ -12,6 +12,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import com.example.i18n.Digits
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -126,7 +127,7 @@ fun ExerciseMoodPrompt(
                 val delta = finished.beforeScore - finished.afterScore
                 Text(
                     when {
-                        delta > 0 -> strings.moodPromptBetterTemplate.replace("%d", delta.toString())
+                        delta > 0 -> Digits.text(strings.moodPromptBetterTemplate, delta)
                         delta == 0 -> strings.moodPromptSame
                         else -> strings.moodPromptHeavier
                     },

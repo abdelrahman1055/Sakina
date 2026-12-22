@@ -53,6 +53,7 @@ import com.example.R
 import com.example.data.OnboardingGoal
 import com.example.domain.RecommendationCategory
 import com.example.domain.RecommendationTarget
+import com.example.i18n.Digits
 import com.example.ui.viewmodel.SakinaDestination
 import com.example.ui.viewmodel.SakinaUiState
 import com.example.ui.theme.SakinaRadius
@@ -374,8 +375,10 @@ fun HomeScreen(
                 } else strings.noSleepYet
                 Text(sleepLine, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
+                val streak = uiState.settings.activationStreak
                 Text(
-                    "${strings.streakLabel}: ${uiState.settings.activationStreak} ${strings.daysUnit}",
+                    if (streak <= 0) strings.streakStartHint
+                    else "${strings.streakLabel}: ${Digits.number(streak)} ${strings.daysUnit}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.secondary
                 )

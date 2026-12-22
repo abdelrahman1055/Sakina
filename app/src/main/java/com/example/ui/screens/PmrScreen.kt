@@ -226,7 +226,7 @@ fun PmrScreen(
                             )
                         } else if (isCurrent) {
                             Text(
-                                text = if (isAr) "دلوقتي" else "now",
+                                text = strings.pmrNowLabel,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )

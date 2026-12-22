@@ -682,7 +682,7 @@ private fun ResultResponseCard(
 
             if (response.reads.isNotEmpty()) {
                 Text(
-                    if (isAr) "اقرا" else "Read",
+                    strings.responseReadsLabel,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
@@ -698,7 +698,7 @@ private fun ResultResponseCard(
 
             if (response.exercises.isNotEmpty()) {
                 Text(
-                    if (isAr) "جرب" else "Try",
+                    strings.responseExercisesLabel,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )

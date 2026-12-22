@@ -6,6 +6,7 @@ import com.example.data.MedicationDose
 import com.example.data.MoodEntry
 import com.example.data.SleepEntry
 import com.example.i18n.AppLanguage
+import com.example.i18n.Digits
 import com.example.i18n.SakinaStrings
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -21,6 +22,7 @@ data class DoctorReport(
     val moodLines: List<String>,
     val sleepLines: List<String>,
     val assessmentLines: List<String>,
+    val safetyLines: List<String> = emptyList(),
     val medicationLines: List<String>,
     val exerciseLines: List<String>,
     val insightLines: List<String>,
@@ -81,13 +83,33 @@ object DoctorReportBuilder {
             )
         }
 
-        val assessmentLines = assessments
-            .sortedByDescending { it.timestamp }
-            .take(6)
+        val recentAssessments = assessments.sortedByDescending { it.timestamp }
+
+        val assessmentLines = recentAssessments
+            .take(3)
             .map { a ->
                 val date = formatDay(a.timestamp)
                 "$date — ${a.type}: ${a.score}/${a.maxScore}"
             }
+
+        // A plain record of what he entered, nothing more: the dates the ninth PHQ-9 item was
+        // answered above zero. No interpretation and no advice to the reader.
+        val itemNineDates = recentAssessments
+            .filter { it.type == "DEPRESSION" }
+            .filter { (phq9ItemNine(it.answersJson) ?: 0) > 0 }
+            .map { formatDay(it.timestamp) }
+            .distinct()
+        val safetyLines = if (itemNineDates.isEmpty()) {
+            emptyList()
+        } else {
+            listOf(
+                if (ar) {
+                    "PHQ-9، البند التاسع اتسجل بدرجة أعلى من صفر في: " + itemNineDates.joinToString("، ")
+                } else {
+                    "PHQ-9, item 9 was recorded above zero on: " + itemNineDates.joinToString(", ")
+                }
+            )
+        }
 
         val medicationLines = if (recentDoses.isEmpty()) {
             emptyList()
@@ -129,6 +151,7 @@ object DoctorReportBuilder {
             moodLines = moodLines,
             sleepLines = sleepLines,
             assessmentLines = assessmentLines,
+            safetyLines = safetyLines,
             medicationLines = medicationLines,
             exerciseLines = exerciseLines,
             insightLines = insightLines,
@@ -140,8 +163,19 @@ object DoctorReportBuilder {
         )
     }
 
-    private fun oneDecimal(value: Double): String =
-        String.format(Locale.US, "%.1f", value)
+    private fun oneDecimal(value: Double): String = Digits.decimal(value)
+
+    /**
+     * The ninth PHQ-9 item as it was stored in the answer array (index 8). Null when it was
+     * skipped or the record predates the array.
+     */
+    internal fun phq9ItemNine(answersJson: String): Int? {
+        val trimmed = answersJson.trim().removePrefix("[").removeSuffix("]")
+        if (trimmed.isBlank()) return null
+        val parts = trimmed.split(",")
+        if (parts.size < 9) return null
+        return parts[8].trim().trim('"').toIntOrNull()
+    }
 
     private fun formatDay(ms: Long): String =
         SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(ms))

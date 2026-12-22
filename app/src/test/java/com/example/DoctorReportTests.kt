@@ -9,6 +9,7 @@ import com.example.domain.DoctorReportBuilder
 import com.example.i18n.AppLanguage
 import com.example.i18n.Localization
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -156,5 +157,109 @@ class DoctorReportTests {
             nowMs = now
         )
         assertTrue(report.disclaimer.contains("مش تشخيص"))
+    }
+}
+
+/**
+ * The questionnaires section is a record of what he entered: the last three results with their
+ * dates, and a plain line for the dates the ninth PHQ-9 item was answered above zero.
+ */
+class DoctorReportSafetyRecordTests {
+
+    private val now = 1_800_000_000_000L
+    private val day = 24L * 60L * 60L * 1000L
+    private val stringsAr = Localization.strings(AppLanguage.AR)
+    private val stringsEn = Localization.strings(AppLanguage.EN)
+
+    private fun result(
+        type: String,
+        score: Int,
+        maxScore: Int,
+        levelKey: String,
+        answers: String,
+        daysAgo: Int
+    ) = AssessmentResult(
+        type = type,
+        score = score,
+        maxScore = maxScore,
+        levelKey = levelKey,
+        dateIso = "2026-12-20",
+        timestamp = now - daysAgo * day,
+        answersJson = answers
+    )
+
+    private val expectedDate: String =
+        java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(now - 2 * day))
+
+    private fun build(assessments: List<AssessmentResult>, lang: AppLanguage) = DoctorReportBuilder.build(
+        moods = emptyList(),
+        sleep = emptyList(),
+        assessments = assessments,
+        doses = emptyList(),
+        sessions = emptyList(),
+        strings = if (lang == AppLanguage.AR) stringsAr else stringsEn,
+        lang = lang,
+        nowMs = now
+    )
+
+    @Test
+    fun itemNineIsReadFromTheNinthAnswer() {
+        assertEquals(2, DoctorReportBuilder.phq9ItemNine("[1,0,3,2,1,0,2,1,2]"))
+        assertEquals(0, DoctorReportBuilder.phq9ItemNine("[1,0,3,2,1,0,2,1,0]"))
+        assertNull(DoctorReportBuilder.phq9ItemNine("[1,0,3]"))
+        assertNull(DoctorReportBuilder.phq9ItemNine(""))
+        assertEquals(1, DoctorReportBuilder.phq9ItemNine("[1,0,3,2,1,0,2,1,\"1\"]"))
+    }
+
+    @Test
+    fun onlyThreeQuestionnairesAreListed() {
+        val many = (0..5).map { result("DEPRESSION", 5, 27, "MINIMAL", "[0,0,0,0,0,0,0,0,0]", it) }
+        val report = build(many, AppLanguage.AR)
+        assertEquals(3, report.assessmentLines.size)
+        assertTrue("no safety line when item 9 is zero", report.safetyLines.isEmpty())
+    }
+
+    @Test
+    fun itemNineAboveZeroIsRecordedAsAPlainDate() {
+        val low = listOf(
+            result("DEPRESSION", 4, 27, "MINIMAL", "[0,0,0,0,0,0,0,0,1]", 2)
+        )
+        val ar = build(low, AppLanguage.AR)
+        assertEquals(1, ar.safetyLines.size)
+        val arLine = ar.safetyLines.first()
+        assertTrue("ar line names the questionnaire", arLine.contains("PHQ-9"))
+        assertTrue("ar line names the item", arLine.contains("التاسع"))
+        assertTrue("ar line carries the date", arLine.contains(expectedDate))
+        listOf("خطير", "عالي", "شديد", "خطر", "لازم", "يفضل").forEach {
+            assertTrue("ar line must not interpret: $it", !arLine.contains(it))
+        }
+
+        val en = build(low, AppLanguage.EN)
+        assertEquals(1, en.safetyLines.size)
+        val enLine = en.safetyLines.first()
+        assertTrue("en line names the questionnaire", enLine.contains("PHQ-9"))
+        assertTrue("en line carries the date", enLine.contains(expectedDate))
+        listOf("severe", "high risk", "should", "urgent", "danger").forEach {
+            assertTrue("en line must not interpret: $it", !enLine.lowercase().contains(it))
+        }
+    }
+
+    @Test
+    fun itemNineOnlyCountsForTheDepressionQuestionnaire() {
+        val other = listOf(result("ANXIETY", 3, 21, "MINIMAL", "[0,0,0,0,0,0,0,0,3]", 1))
+        assertTrue(build(other, AppLanguage.AR).safetyLines.isEmpty())
+    }
+}
+
+class DigitsTests {
+
+    @Test
+    fun appNumbersStayLatinInBothLanguages() {
+        val arTemplate = "المدة %d دقايق"
+        val out = com.example.i18n.Digits.text(arTemplate, 12)
+        assertTrue(out.contains("12"))
+        assertTrue("no arabic-indic digits", Regex("[\\u0660-\\u0669]").find(out) == null)
+        assertEquals("3.5", com.example.i18n.Digits.decimal(3.456))
+        assertEquals("4", com.example.i18n.Digits.number(4))
     }
 }

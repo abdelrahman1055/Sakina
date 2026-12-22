@@ -3,19 +3,24 @@ package com.example.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
+import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.example.audio.StoryPlayer
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import com.example.domain.SakinaStory
 import com.example.domain.StoriesCatalog
 import com.example.i18n.AppLanguage
+import com.example.i18n.Digits
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.SakinaEmptyState
 import com.example.ui.theme.SakinaRadius
@@ -60,7 +65,7 @@ fun StoriesScreen(
                         style = MaterialTheme.typography.titleMedium
                     )
                     Text(
-                        strings.storyMinutesTemplate.replace("%d", story.minutes.toString()),
+                        Digits.text(strings.storyMinutesTemplate, story.minutes),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -94,16 +99,24 @@ fun StoryReaderScreen(
             style = MaterialTheme.typography.headlineSmall
         )
         Text(
-            strings.storyMinutesTemplate.replace("%d", story.minutes.toString()),
+            Digits.text(strings.storyMinutesTemplate, story.minutes),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        if (story.audioAsset == null) {
+        if (!StoriesCatalog.AUDIO_READY || story.audioAsset == null) {
             Text(
                 strings.storyAudioPending,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.secondary
             )
+        } else {
+            val context = LocalContext.current
+            Button(
+                onClick = { StoryPlayer.toggle(context, story) },
+                modifier = Modifier.fillMaxWidth().height(48.dp).testTag("story_play_${story.id}")
+            ) {
+                Text(strings.storyListenLabel)
+            }
         }
         story.bodyAr.forEach { line ->
             Text(line, style = MaterialTheme.typography.bodyLarge)

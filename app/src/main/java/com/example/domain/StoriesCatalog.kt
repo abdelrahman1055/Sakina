@@ -17,6 +17,13 @@ data class SakinaStory(
 
 object StoriesCatalog {
 
+    /**
+     * The five recordings are his own voice and are not in the app yet, so the reader says the
+     * audio is coming. When his files land in assets/guided with these exact names, flip this to
+     * true and every story gets its play button with nothing else to change.
+     */
+    const val AUDIO_READY: Boolean = false
+
     val all: List<SakinaStory> = listOf(
         SakinaStory(
             id = "slow_train",
@@ -37,6 +44,7 @@ object StoriesCatalog {
                 "والقطر فضل ماشي في مكان تاني، بطيء زي ما هو، وشايل ناس نايمة.",
                 "وإنت هنا، في مكانك، مفيش حاجة مستعجلة."
             ),
+            audioAsset = "guided/story_slow_train.m4a",
             summaryEn = "A man takes a slow night train home, watches the fields go by, and arrives to a quiet street and his own bed."
         ),
         SakinaStory(
@@ -57,6 +65,7 @@ object StoriesCatalog {
                 "والبحر فضل هناك، بيعمل نفس الصوت، ومستني بكرة.",
                 "خد نفس بطيء… وطلّعه على راحة."
             ),
+            audioAsset = "guided/story_sea_bench.m4a",
             summaryEn = "Someone sits on a wooden bench at dawn watching the sea breathe, then goes home, eats, and sleeps again."
         ),
         SakinaStory(
@@ -77,6 +86,7 @@ object StoriesCatalog {
                 "وهنا، في المكان ده، مفيش حاجة مطلوبة منك.",
                 "خد نفس… وسيبه يطلع… وإنت ساكت."
             ),
+            audioAsset = "guided/story_grandma_room.m4a",
             summaryEn = "A memory of a grandmother's cool room, a slow ceiling fan, and a heavy cotton blanket that settles everything."
         ),
         SakinaStory(
@@ -97,6 +107,7 @@ object StoriesCatalog {
                 "كله بقى ساكت، إلا صوت تكييف بعيد، وصوت عربية بتمشي على راحتها.",
                 "خد نفس… وطلّعه… خلي جسمك تقيل زي القطة دي."
             ),
+            audioAsset = "guided/story_rooftop_cat.m4a",
             summaryEn = "A cat crosses the rooftops, sits down, and the whole neighbourhood switches off one window at a time."
         ),
         SakinaStory(
@@ -119,6 +130,7 @@ object StoriesCatalog {
                 "كل حاجة ليها وقتها، ومفيش حاجة لازم تتعمل دلوقتي.",
                 "خد نفس… وسيبه يطلع… وخلّي جسمك يرتاح."
             ),
+            audioAsset = "guided/story_night_bakery.m4a",
             summaryEn = "A small bakery opens before dawn, dough rests, bread comes out, the street wakes, and the baker closes up."
         )
     )
