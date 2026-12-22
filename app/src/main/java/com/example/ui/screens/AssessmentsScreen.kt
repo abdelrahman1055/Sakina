@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.AssessmentResult
 import com.example.domain.AssessmentDefinition
+import com.example.domain.AssessmentResponse
 import com.example.domain.AssessmentEvaluation
 import com.example.domain.AssessmentResponses
 import com.example.domain.AssessmentType
@@ -471,9 +472,16 @@ private fun AssessmentResultCard(
 ) {
     val context = LocalContext.current
     val isAr = lang == AppLanguage.AR
-    val response = remember(eval.levelKey, definition.type, lang) {
-        AssessmentResponses.forResult(definition.type.name, eval.levelKey, lang)
+    val response = remember(eval.levelKey, definition.type, lang, eval.immediateItem9Alert) {
+        AssessmentResponses.forResult(
+            definition.type.name,
+            eval.levelKey,
+            lang,
+            urgent = eval.immediateItem9Alert
+        )
     }
+    // The screen shows the language it is in, never the one that happened to build the response.
+    val responseLines = if (isAr) response.linesAr else response.linesEn
     var showCitation by remember { mutableStateOf(false) }
 
     Column(
@@ -483,145 +491,29 @@ private fun AssessmentResultCard(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // The score, quietly.
-        Card(
-            shape = SakinaRadius.card,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            modifier = Modifier.fillMaxWidth().testTag("assessment_result_card")
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Text(
-                    definition.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "${eval.totalScore} / ${eval.maxScore}",
-                    style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-                Text(eval.levelLabel, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    eval.guidance,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (!eval.unofficialNote.isNullOrBlank()) {
-                    Text(
-                        eval.unofficialNote,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                eval.extraNotes.forEach { note ->
-                    Text(
-                        note,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        }
+        AssessmentResponses.blockOrder(eval.immediateItem9Alert).forEach { block ->
+            when (block) {
+                AssessmentResponses.ResultBlock.URGENT_SUPPORT ->
+                    UrgentSupportCard(strings = strings, onOpenEmergency = onOpenEmergency)
 
-        if (eval.immediateItem9Alert) {
-            Card(
-                shape = SakinaRadius.innerCard,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
-                modifier = Modifier.fillMaxWidth().testTag("phq9_item9_support_banner")
-            ) {
-                Text(
-                    text = strings.phq9ImmediateSupport,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                    modifier = Modifier.padding(14.dp)
-                )
-            }
-        }
+                AssessmentResponses.ResultBlock.SCORE ->
+                    ResultScoreCard(definition = definition, eval = eval)
 
-        // What to do next, sized to the band.
-        Card(
-            shape = SakinaRadius.card,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-            modifier = Modifier.fillMaxWidth().testTag("assessment_response_card")
-        ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    if (isAr) response.headlineAr else response.headlineEn,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-                response.linesAr.forEach { line ->
-                    Text(
-                        "• $line",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                AssessmentResponses.ResultBlock.RESPONSE ->
+                    ResultResponseCard(
+                        strings = strings,
+                        response = response,
+                        lines = responseLines,
+                        isAr = isAr,
+                        onOpenRead = onOpenRead,
+                        onOpenExercise = onOpenExercise
                     )
-                }
 
-                if (response.reads.isNotEmpty()) {
-                    Text(
-                        if (isAr) "اقرا" else "Read",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    response.reads.forEach { link ->
-                        TextButton(
-                            onClick = { onOpenRead(link.sectionId, link.readId) },
-                            modifier = Modifier.testTag("response_read_${link.readId}")
-                        ) {
-                            Text(if (isAr) link.titleAr else link.titleEn)
-                        }
+                AssessmentResponses.ResultBlock.HELPLINES -> {
+                    if (eval.showSupportBanner || response.seeProfessional) {
+                        ResultHelplinesButton(strings = strings, onOpenEmergency = onOpenEmergency)
                     }
                 }
-
-                if (response.exercises.isNotEmpty()) {
-                    Text(
-                        if (isAr) "جرب" else "Try",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                    response.exercises.forEach { link ->
-                        OutlinedButton(
-                            onClick = { onOpenExercise(link.key) },
-                            modifier = Modifier.fillMaxWidth().height(44.dp).testTag("response_exercise_${link.key}")
-                        ) {
-                            Text(if (isAr) link.titleAr else link.titleEn)
-                        }
-                    }
-                }
-
-                if (response.seeProfessional) {
-                    Text(
-                        if (isAr) {
-                            "النتيجة دي مستوى يستحق إنك تعرضها على دكتور أو مختص، وده مش تهويل. التطبيق مش بيعالج، بس بيديك أول خطوة."
-                        } else {
-                            "This level deserves showing to a doctor or a professional. That is not alarm; the app does not treat anything, it offers the first step."
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                }
-            }
-        }
-
-        if (eval.showSupportBanner || response.seeProfessional) {
-            Button(
-                onClick = onOpenEmergency,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer
-                ),
-                modifier = Modifier.fillMaxWidth().height(50.dp).testTag("assessment_helplines_btn")
-            ) {
-                Icon(Icons.Rounded.Call, contentDescription = null)
-                Spacer(modifier = Modifier.size(8.dp))
-                Text(strings.viewHelplines)
             }
         }
 
@@ -676,5 +568,177 @@ private fun AssessmentResultCard(
                 Text(strings.close)
             }
         }
+    }
+}
+
+/** Safety first: the urgent block when the ninth PHQ-9 item is non-zero, with its action inside it. */
+@Composable
+private fun UrgentSupportCard(strings: SakinaStrings, onOpenEmergency: () -> Unit) {
+    Card(
+        shape = SakinaRadius.card,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+        modifier = Modifier.fillMaxWidth().testTag("phq9_item9_support_banner")
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = strings.phq9ImmediateSupport,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onErrorContainer
+            )
+            Button(
+                onClick = onOpenEmergency,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                ),
+                modifier = Modifier.fillMaxWidth().height(50.dp).testTag("phq9_item9_action")
+            ) {
+                Icon(Icons.Rounded.Call, contentDescription = null)
+                Spacer(modifier = Modifier.size(8.dp))
+                Text(strings.viewHelplines)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResultScoreCard(definition: AssessmentDefinition, eval: AssessmentEvaluation) {
+    Card(
+        shape = SakinaRadius.card,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier.fillMaxWidth().testTag("assessment_result_card")
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                definition.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                text = "${eval.totalScore} / ${eval.maxScore}",
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.secondary
+            )
+            Text(eval.levelLabel, style = MaterialTheme.typography.titleMedium)
+            Text(
+                eval.guidance,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            if (!eval.unofficialNote.isNullOrBlank()) {
+                Text(
+                    eval.unofficialNote,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            eval.extraNotes.forEach { note ->
+                Text(
+                    note,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResultResponseCard(
+    strings: SakinaStrings,
+    response: AssessmentResponse,
+    lines: List<String>,
+    isAr: Boolean,
+    onOpenRead: (sectionId: String, readId: String) -> Unit,
+    onOpenExercise: (String) -> Unit
+) {
+    Card(
+        shape = SakinaRadius.card,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth().testTag("assessment_response_card")
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(
+                if (isAr) response.headlineAr else response.headlineEn,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            lines.forEach { line ->
+                Text(
+                    "• $line",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+
+            if (response.reads.isNotEmpty()) {
+                Text(
+                    if (isAr) "اقرا" else "Read",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                response.reads.forEach { link ->
+                    TextButton(
+                        onClick = { onOpenRead(link.sectionId, link.readId) },
+                        modifier = Modifier.testTag("response_read_${link.readId}")
+                    ) {
+                        Text(if (isAr) link.titleAr else link.titleEn)
+                    }
+                }
+            }
+
+            if (response.exercises.isNotEmpty()) {
+                Text(
+                    if (isAr) "جرب" else "Try",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                response.exercises.forEach { link ->
+                    OutlinedButton(
+                        onClick = { onOpenExercise(link.key) },
+                        modifier = Modifier.fillMaxWidth().height(44.dp).testTag("response_exercise_${link.key}")
+                    ) {
+                        Text(if (isAr) link.titleAr else link.titleEn)
+                    }
+                }
+            }
+
+            if (response.seeProfessional) {
+                Text(
+                    if (isAr) {
+                        "النتيجة دي مستوى يستحق إنك تعرضها على دكتور أو مختص، وده مش تهويل. التطبيق مش بيعالج، بس بيديك أول خطوة."
+                    } else {
+                        "This level deserves showing to a doctor or a professional. That is not alarm; the app does not treat anything, it offers the first step."
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResultHelplinesButton(strings: SakinaStrings, onOpenEmergency: () -> Unit) {
+    Button(
+        onClick = onOpenEmergency,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer
+        ),
+        modifier = Modifier.fillMaxWidth().height(50.dp).testTag("assessment_helplines_btn")
+    ) {
+        Icon(Icons.Rounded.Call, contentDescription = null)
+        Spacer(modifier = Modifier.size(8.dp))
+        Text(strings.viewHelplines)
     }
 }

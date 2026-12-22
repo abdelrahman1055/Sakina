@@ -14,7 +14,8 @@ data class AssessmentResponse(
     val linesEn: List<String>,
     val reads: List<GuideReadLink>,
     val exercises: List<ExerciseLink>,
-    val seeProfessional: Boolean
+    val seeProfessional: Boolean,
+    val urgent: Boolean = false
 )
 
 data class GuideReadLink(val sectionId: String, val readId: String, val titleAr: String, val titleEn: String)
@@ -30,31 +31,78 @@ object AssessmentResponses {
         else -> "MID"
     }
 
-    fun forResult(type: String, levelKey: String, lang: AppLanguage): AssessmentResponse {
+    /**
+     * The order the result screen renders in. When the ninth PHQ-9 item is non-zero the urgent
+     * support block comes first, ahead of the score and ahead of anything routine, whatever the
+     * total says.
+     */
+    enum class ResultBlock { URGENT_SUPPORT, SCORE, RESPONSE, HELPLINES }
+
+    fun blockOrder(urgent: Boolean): List<ResultBlock> =
+        if (urgent) listOf(ResultBlock.URGENT_SUPPORT, ResultBlock.SCORE, ResultBlock.RESPONSE, ResultBlock.HELPLINES)
+        else listOf(ResultBlock.SCORE, ResultBlock.RESPONSE, ResultBlock.HELPLINES)
+
+    /**
+     * Both languages are filled on every call, so the screen picks by the locale it is showing
+     * instead of inheriting whatever language happened to build the response.
+     */
+    fun forResult(
+        type: String,
+        levelKey: String,
+        lang: AppLanguage,
+        urgent: Boolean = false
+    ): AssessmentResponse {
         val band = band(levelKey)
         val entry = table[type.uppercase()] ?: generic
-        val isAr = lang == AppLanguage.AR
-        val bandLines = when (band) {
-            "LOW" -> if (isAr) entry.lowAr else entry.lowEn
-            "HIGH" -> if (isAr) entry.highAr else entry.highEn
-            else -> if (isAr) entry.midAr else entry.midEn
-        }
-        val tips = if (isAr) entry.tipsAr else entry.tipsEn
-        val lines = bandLines + tips.filterNot { tip -> bandLines.any { it == tip } }
+        val linesAr = if (urgent) urgentLinesAr + entry.tipsAr else mergeLines(bandLinesAr(entry, band), entry.tipsAr)
+        val linesEn = if (urgent) urgentLinesEn + entry.tipsEn else mergeLines(bandLinesEn(entry, band), entry.tipsEn)
         return AssessmentResponse(
-            headlineAr = entry.headlineAr,
-            headlineEn = entry.headlineEn,
-            linesAr = lines,
-            linesEn = lines,
+            headlineAr = if (urgent) urgentHeadlineAr else entry.headlineAr,
+            headlineEn = if (urgent) urgentHeadlineEn else entry.headlineEn,
+            linesAr = linesAr,
+            linesEn = linesEn,
             reads = entry.reads.mapNotNull { id ->
                 readFor(id)?.let { (section, read) ->
                     GuideReadLink(section, read.id, read.titleAr, read.titleEn)
                 }
             },
             exercises = entry.exercises.mapNotNull { key -> exerciseFor(key) },
-            seeProfessional = band == "HIGH"
+            seeProfessional = urgent || band == "HIGH",
+            urgent = urgent
         )
     }
+
+    private fun bandLinesAr(entry: Entry, band: String): List<String> = when (band) {
+        "LOW" -> entry.lowAr
+        "HIGH" -> entry.highAr
+        else -> entry.midAr
+    }
+
+    private fun bandLinesEn(entry: Entry, band: String): List<String> = when (band) {
+        "LOW" -> entry.lowEn
+        "HIGH" -> entry.highEn
+        else -> entry.midEn
+    }
+
+    private fun mergeLines(band: List<String>, tips: List<String>): List<String> =
+        band + tips.filterNot { tip -> band.any { it == tip } }
+
+    private const val urgentHeadlineAr = "أول حاجة دلوقتي: أمانك"
+    private const val urgentHeadlineEn = "First thing right now: your safety"
+
+    private val urgentLinesAr = listOf(
+        "إجابتك على سؤال إيذاء النفس محتاجة رد فوري، مش انتظار. ده أهم من أي درجة في الاختبار.",
+        "اتكلم مع حد قريب منك دلوقتي، ومتسيبش نفسك لوحدك لحد ما تعدي الفكرة.",
+        "ابعد أي حاجة ممكن تأذيك، أو ابعد إنت عن المكان اللي فيها.",
+        "اتصل بخط دعم نفسي أو بالطوارئ. الأرقام جوه شاشة المساعدة، والزرار تحت."
+    )
+
+    private val urgentLinesEn = listOf(
+        "Your answer to the self-harm question needs an immediate response, not waiting. It matters more than any score.",
+        "Talk to someone close to you now, and do not stay alone until the thought passes.",
+        "Move away from anything that could hurt you, or move yourself away from it.",
+        "Call a mental health line or emergency services. The numbers are in the help screen, and the button is below."
+    )
 
     private fun readFor(readId: String): Pair<String, GuideRead>? {
         GuidesCatalog.all.forEach { section ->
