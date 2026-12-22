@@ -543,7 +543,16 @@ fun SakinaApp(
                                             onAcknowledgeNotice = viewModel::acknowledgeAssessmentNotice,
                                             onSaveAssessment = viewModel::saveAssessment,
                                             onOpenEmergency = { navigateTo(SakinaDestination.EMERGENCY) },
-                                            onBack = ::popBackStack
+                                            onBack = ::popBackStack,
+                                            onOpenRead = { sectionId, readId ->
+                                                selectedGuideSectionId = sectionId
+                                                selectedGuideReadId = readId
+                                                navigateTo(
+                                                    if (sectionId == "anger") SakinaDestination.ANGER_READER
+                                                    else SakinaDestination.STRESS_READER
+                                                )
+                                            },
+                                            onOpenExercise = { key -> destinationForExercise(key)?.let { navigateTo(it) } }
                                         )
 
                                         SakinaDestination.SAFETY_PLAN -> SafetyPlanScreen(

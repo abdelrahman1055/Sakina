@@ -267,6 +267,7 @@ interface SakinaStrings {
     val summaryLabel: String
     val pressBackAgain: String
     val doctorReportButton: String
+    val assessmentNotDiagnosis: String
     val doctorReportHint: String
     val remindersTitle: String
     val remindersSub: String
@@ -580,6 +581,7 @@ object Localization {
         override val summaryLabel = "باختصار"
         override val pressBackAgain = "اضغط رجوع تاني عشان تقفل التطبيق"
         override val doctorReportButton = "تقرير للدكتور (PDF)"
+        override val assessmentNotDiagnosis = "النتيجة دي مقياس للمشاعر في الفترة اللي اتسألت عنها، ومش تشخيص ولا علاج. التطبيق مبيعالجش حاجة، وبيساعدك تشوف الخطوة اللي بعدها."
         override val doctorReportHint = "ملخص من بياناتك تشاركه مع دكتورك."
         override val guidedSubtitle = "صوت بشري بيوجهك خطوة خطوة، مش نغمات. كلهم بنفس الجودة ومفيش طقطقة."
         override val soundDisclaimer = "الترددات دي للاسترخاء بس، ومش مثبت إنها بتعالج أي مرض."
@@ -1018,6 +1020,7 @@ object Localization {
         override val summaryLabel = "In short"
         override val pressBackAgain = "Press back again to close the app"
         override val doctorReportButton = "Doctor report (PDF)"
+        override val assessmentNotDiagnosis = "This score measures how you have felt over the period it asks about. It is not a diagnosis and not treatment. The app treats nothing; it helps you see the next step."
         override val doctorReportHint = "A summary of your own data to share with your doctor."
         override val guidedSubtitle = "A real voice walking you through it, not tones. Same quality across all of them."
         override val soundDisclaimer = "These frequencies are for relaxation and are not proven to treat any disease."

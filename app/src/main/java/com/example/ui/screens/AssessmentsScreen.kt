@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.AssessmentResult
 import com.example.domain.AssessmentDefinition
 import com.example.domain.AssessmentEvaluation
+import com.example.domain.AssessmentResponses
 import com.example.domain.AssessmentType
 import com.example.domain.SelfAssessmentsCatalog
 import com.example.i18n.AppLanguage
@@ -76,7 +77,9 @@ fun AssessmentsScreen(
     noticeAcknowledged: Boolean = true,
     onAcknowledgeNotice: () -> Unit = {},
     onOpenEmergency: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenRead: (sectionId: String, readId: String) -> Unit = { _, _ -> },
+    onOpenExercise: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     var activeType by remember { mutableStateOf<AssessmentType?>(null) }
@@ -188,7 +191,10 @@ fun AssessmentsScreen(
                     strings = strings,
                     definition = def,
                     eval = currentEval,
+                    lang = lang,
                     onOpenEmergency = onOpenEmergency,
+                    onOpenRead = onOpenRead,
+                    onOpenExercise = onOpenExercise,
                     onRetake = {
                         evaluation = null
                         questionIndex = 0
@@ -456,134 +462,218 @@ private fun AssessmentResultCard(
     strings: SakinaStrings,
     definition: AssessmentDefinition,
     eval: AssessmentEvaluation,
+    lang: AppLanguage,
     onOpenEmergency: () -> Unit,
+    onOpenRead: (sectionId: String, readId: String) -> Unit,
+    onOpenExercise: (String) -> Unit,
     onRetake: () -> Unit,
     onDone: () -> Unit
 ) {
     val context = LocalContext.current
+    val isAr = lang == AppLanguage.AR
+    val response = remember(eval.levelKey, definition.type, lang) {
+        AssessmentResponses.forResult(definition.type.name, eval.levelKey, lang)
+    }
+    var showCitation by remember { mutableStateOf(false) }
 
-    Card(
-        shape = SakinaRadius.card,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = Modifier.testTag("assessment_result_card")
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+        // The score, quietly.
+        Card(
+            shape = SakinaRadius.card,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            modifier = Modifier.fillMaxWidth().testTag("assessment_result_card")
         ) {
-            Text(strings.assessmentResultTitle, style = MaterialTheme.typography.titleLarge)
-            Text(definition.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            Text(
-                text = "${eval.totalScore}${eval.scoreSuffix} / ${eval.maxScore}${eval.scoreSuffix}",
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.secondary
-            )
-            if (eval.rawScore != null) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 Text(
-                    text = "Raw: ${eval.rawScore} / 25",
+                    definition.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = "${eval.totalScore} / ${eval.maxScore}",
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+                Text(eval.levelLabel, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    eval.guidance,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-            }
-            Text(eval.levelLabel, style = MaterialTheme.typography.titleMedium)
-            Text(eval.guidance, style = MaterialTheme.typography.bodyLarge)
-
-            if (eval.immediateItem9Alert) {
-                Surface(
-                    shape = SakinaRadius.innerCard,
-                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f),
-                    modifier = Modifier.fillMaxWidth().testTag("phq9_item9_support_banner")
-                ) {
+                if (!eval.unofficialNote.isNullOrBlank()) {
                     Text(
-                        text = strings.phq9ImmediateSupport,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.padding(12.dp)
+                        eval.unofficialNote,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                eval.extraNotes.forEach { note ->
+                    Text(
+                        note,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
+        }
 
-            if (!eval.unofficialNote.isNullOrBlank()) {
-                Surface(
-                    shape = SakinaRadius.innerCard,
-                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(strings.assessmentUnofficialTitle, style = MaterialTheme.typography.titleMedium)
-                        Text(eval.unofficialNote, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            }
-
-            if (eval.extraNotes.isNotEmpty()) {
-                eval.extraNotes.forEach { note ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
-                        Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-
-            if (definition.citation.isNotBlank()) {
-                Surface(
-                    shape = SakinaRadius.innerCard,
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(strings.assessmentCitationLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
-                        Text(definition.citation, style = MaterialTheme.typography.bodyMedium)
-                        definition.licenseNote?.let {
-                            Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        definition.sources.forEach { src ->
-                            TextButton(
-                                onClick = {
-                                    runCatching {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(src.url)))
-                                    }
-                                },
-                                modifier = Modifier.height(48.dp)
-                            ) {
-                                Text("${src.what} →", style = MaterialTheme.typography.labelSmall)
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (eval.showSupportBanner) {
-                Button(
-                    onClick = onOpenEmergency,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer
-                    ),
-                    modifier = Modifier.fillMaxWidth().height(50.dp).testTag("assessment_helplines_btn")
-                ) {
-                    Icon(Icons.Rounded.Call, contentDescription = null)
-                    Spacer(modifier = Modifier.size(8.dp))
-                    Text(strings.viewHelplines)
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+        if (eval.immediateItem9Alert) {
+            Card(
+                shape = SakinaRadius.innerCard,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                modifier = Modifier.fillMaxWidth().testTag("phq9_item9_support_banner")
             ) {
-                OutlinedButton(
-                    onClick = onRetake,
-                    modifier = Modifier.weight(1f).height(48.dp)
-                ) {
-                    Text(strings.assessmentRetake)
+                Text(
+                    text = strings.phq9ImmediateSupport,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    modifier = Modifier.padding(14.dp)
+                )
+            }
+        }
+
+        // What to do next, sized to the band.
+        Card(
+            shape = SakinaRadius.card,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+            modifier = Modifier.fillMaxWidth().testTag("assessment_response_card")
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    if (isAr) response.headlineAr else response.headlineEn,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                response.linesAr.forEach { line ->
+                    Text(
+                        "• $line",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 }
-                Button(
-                    onClick = onDone,
-                    modifier = Modifier.weight(1f).height(48.dp).testTag("assessment_done_btn")
-                ) {
-                    Text(strings.close)
+
+                if (response.reads.isNotEmpty()) {
+                    Text(
+                        if (isAr) "اقرا" else "Read",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    response.reads.forEach { link ->
+                        TextButton(
+                            onClick = { onOpenRead(link.sectionId, link.readId) },
+                            modifier = Modifier.testTag("response_read_${link.readId}")
+                        ) {
+                            Text(if (isAr) link.titleAr else link.titleEn)
+                        }
+                    }
                 }
+
+                if (response.exercises.isNotEmpty()) {
+                    Text(
+                        if (isAr) "جرب" else "Try",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    response.exercises.forEach { link ->
+                        OutlinedButton(
+                            onClick = { onOpenExercise(link.key) },
+                            modifier = Modifier.fillMaxWidth().height(44.dp).testTag("response_exercise_${link.key}")
+                        ) {
+                            Text(if (isAr) link.titleAr else link.titleEn)
+                        }
+                    }
+                }
+
+                if (response.seeProfessional) {
+                    Text(
+                        if (isAr) {
+                            "النتيجة دي مستوى يستحق إنك تعرضها على دكتور أو مختص، وده مش تهويل. التطبيق مش بيعالج، بس بيديك أول خطوة."
+                        } else {
+                            "This level deserves showing to a doctor or a professional. That is not alarm; the app does not treat anything, it offers the first step."
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+        }
+
+        if (eval.showSupportBanner || response.seeProfessional) {
+            Button(
+                onClick = onOpenEmergency,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                ),
+                modifier = Modifier.fillMaxWidth().height(50.dp).testTag("assessment_helplines_btn")
+            ) {
+                Icon(Icons.Rounded.Call, contentDescription = null)
+                Spacer(modifier = Modifier.size(8.dp))
+                Text(strings.viewHelplines)
+            }
+        }
+
+        if (definition.citation.isNotBlank()) {
+            TextButton(
+                onClick = { showCitation = !showCitation },
+                modifier = Modifier.testTag("assessment_citation_toggle")
+            ) {
+                Text(strings.assessmentCitationLabel, style = MaterialTheme.typography.labelSmall)
+            }
+            if (showCitation) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(definition.citation, style = MaterialTheme.typography.labelSmall)
+                    definition.licenseNote?.let {
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    definition.sources.forEach { src ->
+                        TextButton(
+                            onClick = {
+                                runCatching {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(src.url)))
+                                }
+                            }
+                        ) {
+                            Text("${src.what} →", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+            }
+        }
+
+        Text(
+            strings.assessmentNotDiagnosis,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            OutlinedButton(
+                onClick = onRetake,
+                modifier = Modifier.weight(1f).height(48.dp)
+            ) {
+                Text(strings.assessmentRetake)
+            }
+            Button(
+                onClick = onDone,
+                modifier = Modifier.weight(1f).height(48.dp).testTag("assessment_done_btn")
+            ) {
+                Text(strings.close)
             }
         }
     }
