@@ -1,11 +1,11 @@
-=== build failed at Mon Dec 21 17:18:38 UTC 2026 ===
+=== build failed at Tue Dec 22 16:07:18 UTC 2026 ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest
-> Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
 
 > Task :app:processDebugGoogleServices
 File google-services.json is missing.
@@ -14,54 +14,58 @@ Searched locations: /home/runner/work/Sakina/Sakina/app/src/debug/google-service
 
 > Task :app:generateDebugResources
 > Task :app:generateDebugBuildConfig
-> Task :app:javaPreCompileDebug
-> Task :app:mapDebugSourceSetPaths
 > Task :app:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:javaPreCompileDebug
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :app:processDebugNavigationResources
 > Task :app:checkDebugAarMetadata
-> Task :app:mergeDebugResources
 > Task :app:compileDebugNavigationResources
 > Task :app:javaPreCompileDebugUnitTest
-> Task :app:mergeDebugAssets
 > Task :app:processDebugMainManifest
-> Task :app:parseDebugLocalResources
 > Task :app:processDebugManifest
+> Task :app:mergeDebugAssets
 > Task :app:processDebugManifestForPackage
-> Task :app:processDebugUnitTestManifest
+> Task :app:parseDebugLocalResources
 > Task :app:generateDebugRFile
+> Task :app:processDebugUnitTestManifest
+> Task :app:mergeDebugResources
 > Task :app:processDebugResources
 > Task :app:packageDebugUnitTestForUnitTest
 > Task :app:generateDebugUnitTestConfig
 > Task :app:kspDebugKotlin
+
 > Task :app:compileDebugKotlin
-w: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/audio/SakinaAudioService.kt:295:36 Elvis operator (?:) always returns the left operand of non-nullable type 'AudioTrack'.
-w: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/SoundsScreen.kt:248:44 'val Icons.Rounded.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeUp.
-w: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/ui/screens/WellnessToolsScreens.kt:93:58 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:125:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:126:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:163:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:164:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:201:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:202:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:239:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:240:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:277:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:278:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:315:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:316:13 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:355:9 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+e: file:///home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt:356:9 Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
 
-> Task :app:processDebugJavaRes
-> Task :app:compileDebugJavaWithJavac
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:bundleDebugClassesToRuntimeJar
-> Task :app:kspDebugUnitTestKotlin
-
-> Task :app:compileDebugUnitTestKotlin FAILED
-e: file:///home/runner/work/Sakina/Sakina/app/src/test/java/com/example/DoctorReportTests.kt:33:84 No value passed for parameter 'hadCaffeine'.
-e: file:///home/runner/work/Sakina/Sakina/app/src/test/java/com/example/DoctorReportTests.kt:33:84 No value passed for parameter 'usedPhone'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797873445217.json
+> Task :app:compileDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797955563683.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/Sakina/Sakina/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileDebugUnitTestKotlin'.
+Execution failed for task ':app:compileDebugKotlin'.
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
+   > Kotlin compiler: TOO_MANY_ARGUMENTS
        Kotlin compiler error
-         No value passed for parameter 'hadCaffeine'.
-         Location: /home/runner/work/Sakina/Sakina/app/src/test/java/com/example/DoctorReportTests.kt line 33
+         Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
+         Location: /home/runner/work/Sakina/Sakina/app/src/main/java/com/example/domain/AssessmentResponses.kt line 125
 
 * Try:
 > Run with --info or --debug option to get more log output.
@@ -69,7 +73,7 @@ Execution failed for task ':app:compileDebugUnitTestKotlin'.
 > Get more help at https://help.gradle.org.
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugUnitTestKotlin'.
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
@@ -211,7 +215,7 @@ Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionExcept
 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
 	... 30 more
-Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: No value passed for parameter 'hadCaffeine'.
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Too many arguments for 'constructor(headlineAr: String, headlineEn: String, lowAr: List<String>, lowEn: List<String>, midAr: List<String>, midEn: List<String>, highAr: List<String>, highEn: List<String>, reads: List<String>, exercises: List<String>): AssessmentResponses.Entry'.
 	at org.jetbrains.kotlin.gradle.plugin.diagnostics.DefaultCompilerDiagnosticsProblemsReporter.reportCompilerMessage(CompilerDiagnosticsProblemsReporter.kt:63)
 	at org.jetbrains.kotlin.compilerRunner.btapi.ProblemsApiCompilerMessageRenderer.replayTo(ProblemsApiCompilerMessageRenderer.kt:88)
 	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:251)
@@ -247,6 +251,6 @@ Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: No value
 	... 2 more
 
 
-BUILD FAILED in 1m 16s
-31 actionable tasks: 31 executed
+BUILD FAILED in 1m 19s
+25 actionable tasks: 25 executed
 Configuration cache entry stored.
