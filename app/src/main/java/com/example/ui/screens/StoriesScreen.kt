@@ -17,6 +17,7 @@ import com.example.audio.StoryPlayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import com.example.domain.SakinaStory
 import com.example.domain.StoriesCatalog
 import com.example.i18n.AppLanguage
