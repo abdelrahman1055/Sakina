@@ -67,7 +67,7 @@ object AngerGuide {
                         id = "anger_signal",
                         titleAr = "الغضب إشارة، مش عيب فيك",
                         titleEn = "Anger is a signal, not a defect",
-                        minutes = 2,
+                        minutes = 3,
                         bodyAr = listOf(
                             "الغضب إحساس طبيعي. كل الناس بتحس بيه، ومش معناه إنك شخص وحش ولا إن فيك حاجة غلط. اللي بيفرق هو اللي بتعمله بعد ما تحس بيه.",
                             "الغضب بييجي عادة لما نحس إن في حاجة غلط أو ظلم أو خطر، أو لما حد يعدّي حدوده معانا. فبيعمل شغل جهاز الإنذار: بيقولك في حاجة محتاجة تتغير، وبيجهزك تدافع عن نفسك.",
@@ -78,6 +78,9 @@ object AngerGuide {
                             "فيه فرق مهم بين إنك تحس بالغضب، وإنك تعتبره هويتك. جملة زي أنا عصبي وخلاص بتقفل الباب على أي تغيير. الأدق إنك تقول: أنا بتغضب بسرعة في مواقف معينة، ودي حاجة أقدر أشتغل عليها.",
                             "والغضب ساعات بيغطي إحساس تاني. وراه ممكن يكون خوف، أو إحساس بالإهانة، أو تعب، أو حزن مش عارف تعبّر عنه. لما تسأل نفسك: أنا غضبان، بس إيه اللي ورا الغضب ده؟ بتلاقي إجابة بتفرق كتير في ردك.",
                             "وفيه مواقف بتخلي الغضب طبيعي جدًا: حد بيعدّي حدودك، أو بيظلمك، أو بيكرر إساءة. ساعتها الغضب مشكلة محتاجة تتظبط، الغضب إشارة إن في حاجة لازم تتوقف، وده كلام مختلف تمامًا.",
+                            "فيه تمرين بسيط بيساعدك تعرف إحساسك قبل ما يتحول لفعل: في آخر كل يوم، اكتب موقف واحد ولّعك، وكام كانت شدته من ١٠، واللي عملته. مش مطلوب تحليل ولا حكم، مطلوب بس تسجيل. بعد أسبوع هتلاقي إن أغلب المواقف بتقع في نفس التوقيت أو مع نفس النوع من الناس، وده أول ما تحتاج تعرفه.",
+                            "وخد بالك من الفرق بين الغضب والإحباط. الإحباط بييجي لما حاجة تتعطل، وغالبًا بيخف لما تتحل. الغضب بييجي لما تحس إن في ظلم أو إهانة، وده بيقعد أطول لأنه بيلمس قيمتك. لو عرفت أي واحد فيهم، تعرف تتعامل إزاي: الإحباط محتاج حل عملي، والغضب محتاج كلام عن الحد اللي اتعدى.",
+                            "ولو حد قالك إنك عصبي، ده مش تشخيص ولا حكم على شخصيتك. ده وصف لسلوك ظاهر، والسلوك بيتغير. اللي مش بيتغير هو إنك تحتاج تعرف إشاراتك، وده شغل تقدر تبدأه النهاردة.",
                             "لو الغضب بقى بيأذي حد بالكلام أو بالفعل، أو بقى بيخوّف اللي حواليك، ده مش وقت تطوير ذات، ده وقت مساعدة مختص. هترجع للموضوع ده في آخر القسم."
                         ),
                         bodyEn = listOf(
@@ -90,6 +93,9 @@ object AngerGuide {
                             "There is an important difference between feeling anger and making it your identity. The sentence I am just an angry person closes the door on change. The more accurate one is: I get angry fast in certain situations, and that is something I can work on.",
                             "Anger sometimes covers another feeling: fear, humiliation, exhaustion, or sadness you could not express. Asking yourself what is underneath the anger often changes your response completely.",
                             "And some situations make anger entirely reasonable: someone crossing your limits, treating you unfairly, or repeating abuse. There the anger is not the problem to fix; it is a signal that something has to stop, which is a very different conversation.",
+                            "A simple exercise helps you know the feeling before it becomes an act: at the end of each day, write one situation that set you off, how intense it was out of ten, and what you did. No analysis and no judgement, just recording. After a week you will see that most incidents fall at the same time or with the same kind of person, and that is the first thing to know.",
+                            "Note the difference between anger and frustration. Frustration comes when something is blocked, and usually eases when it is solved. Anger comes when you feel wronged or humiliated, and it stays longer because it touches your worth. Knowing which one you have tells you what to do: frustration needs a practical fix, anger needs a conversation about the line that was crossed.",
+                            "And if someone calls you short-tempered, that is not a diagnosis or a verdict on your character. It is a description of visible behaviour, and behaviour changes. What does not change is that you need to know your own signals, and that work can start today.",
                             "If anger is hurting someone with words or actions, or frightening the people around you, that is not a self-improvement moment, that is a moment for professional help. The end of this section covers that."
                         ),
                         summaryAr = listOf(
@@ -267,6 +273,9 @@ object AngerGuide {
                             "فيه حاجة كمان بتتنسي: الألم. لو عندك وجع مزمن أو صداع متكرر أو تعب مستمر، صبرك بيقل من غير ما تلاحظ، وأي موقف بيبقى أثقل. ساعتها لازم تعالج الوجع، مش بس تتحكم في الغضب.",
                             "وبعض الأدوية بتأثر على المزاج والانفعال. لو حسيت إن عصبيتك زادت بعد ما بدأت دوا جديد، ده سؤال يستحق تسأله للدكتور، ومتوقفش دوا من نفسك.",
                             "وفيه حاجة اسمها نوم متأخر ومتقطع: تنام ٧ ساعات بس مقسمين على ٤ مرات، وتحس إنك مش نمت. جودة النوم بتفرق عن عدده، والأرق ده ليه علاج معروف.",
+                            "فيه تفصيلة بتتنسي: الأدوية. بعض الأدوية بتأثر على المزاج والانفعال، ولو حسيت إن عصبيتك زادت بعد ما بدأت دوا جديد، ده سؤال يستحق تسأله للدكتور. ومتوقفش دوا من نفسك، لأن ده ممكن يعمل مشكلة أكبر من العصبية.",
+                            "وفيه حاجة اسمها الألم المزمن. لو عندك وجع مستمر في الضهر أو المعدة أو صداع متكرر، صبرك بيقل من غير ما تلاحظ، وأي موقف بيبقى أثقل. ساعتها لازم تعالج الوجع، مش بس تتحكم في الغضب.",
+                            "جرب تجربة أسبوع: نوم في وقت ثابت، أكل قبل ما تجوع، وقهوة واحدة قبل الظهر بس. اكتب في آخر كل يوم شدة غضبك من ١٠. مش مطلوب تبقى مثالي، مطلوب تشوف إذا كان الجسم بيفرق فعلًا في رد فعلك ولا لأ.",
                             "ولو نومك وحش ٣ ليالي في الأسبوع أو أكتر لمدة شهور، أو بقى بيأثر على شغلك ومزاجك، اكلم دكتور. الأرق له علاج معروف ومش بالضرورة دوا."
                         ),
                         bodyEn = listOf(
@@ -279,6 +288,8 @@ object AngerGuide {
                             "One more thing gets forgotten: pain. Chronic pain, recurring headaches or constant fatigue lower your patience without you noticing, and every situation gets heavier. Then treat the pain, not only the anger.",
                             "Some medications affect mood and reactivity. If your irritability rose after starting something new, that is a fair question for your doctor, and never stop a medicine on your own.",
                             "There is also broken sleep: seven hours split across four wake-ups feels like none. Quality matters as much as hours, and that kind of insomnia has well-known treatment.",
+                            "There is also chronic pain. With ongoing back, stomach or headache pain, your patience drops without you noticing and every situation gets heavier. Then treat the pain, not only the anger.",
+                            "Try a one-week experiment: a fixed bedtime, eating before you are starving, and one coffee before midday only. Write your anger intensity out of ten at the end of each day. You do not have to be perfect, you need to see whether the body really changes your reaction.",
                             "If your sleep is bad three nights a week or more for months, or it is affecting your work and mood, see a doctor. Insomnia has well-known treatment and it is not necessarily medication."
                         ),
                         summaryAr = listOf(
@@ -362,6 +373,9 @@ object AngerGuide {
                             "لازم تكون جربت الحاجات دي وإنت هادي الأول. مينفعش تتعلم تمرين تنفس أول مرة وإنت في نص خناقة، لأن جسمك مش هيسيبك تركز. جربها في وقت عادي، وبعدين استخدمها لما تحتاجها.",
                             "وخد بالك من حاجة: التهدئة مش معناها إنك بتمنع الإحساس. أنت بتسمح بيه وبتنزّل شدته. الفرق ده بسيط في الكلام لكنه كبير في الإحساس.",
                             "ولو لقيت إن أفكارك وقت الغضب بتتحول لخطط، زي إنك تبعت رسالة طويلة أو تروح تواجه حد دلوقتي، القاعدة الذهبية: متعملش قرار وإنت في القمة. استنى ٢٠ دقيقة، وشوف رأيك بعدها.",
+                            "فيه تمرين تاني بيساعد وإنت في نص الموقف: سمّي اللي حاسس بيه. جملة زي أنا دلوقتي غضبان ومحتقن، بتقلل الشدة لأن التسمية بترجّع الجزء اللي بيفكر في دماغك للشغل. ده مش كلام فلسفة، ده حاجة بتحصل في الدماغ فعلًا، وبتفرق أكتر لما تقولها بصوت واطي لنفسك.",
+                            "ولو إنت في مكان عام، جرب تثبيت النظر على حاجة واحدة بعيدة لمدة ٢٠ ثانية. ده بيوسّع مجال النظر، ومجال النظر الضيق مرتبط بحالة الاستنفار. الحاجة البسيطة دي بتعمل فرق في ثواني.",
+                            "وأهم من كل ده: اتعلم التمارين دي وإنت هادي، وجربها ٣ مرات في مواقف صغيرة قبل ما تعتمد عليها في موقف كبير. المهارة اللي بتتعلمها وإنت مشدود مش بتثبت.",
                             "ولو الأفكار وإنت غضبان بتوصل إنك تأذي نفسك أو حد تاني، اكلم مختص على طول، ومتستناش. ده مش ضعف، ده حماية."
                         ),
                         bodyEn = listOf(
@@ -374,6 +388,9 @@ object AngerGuide {
                             "Practise these while calm first. You cannot learn a breathing exercise for the first time in the middle of a fight, because your body will not let you focus. Learn it on a normal day, then use it when you need it.",
                             "Note this: calming does not mean blocking the feeling. You are allowing it and lowering its intensity. That sounds like a small distinction and feels like a big one.",
                             "If your angry thoughts turn into plans, such as sending a long message or going to confront someone now, use the golden rule: make no decisions at the peak. Wait twenty minutes and see what you think then.",
+                            "Another tool works mid-situation: name what you feel. A sentence like I am angry and heated right now lowers the intensity, because naming brings the thinking part of your brain back online. That is not philosophy, it happens in the brain, and it works better said quietly to yourself.",
+                            "If you are in public, try fixing your gaze on one distant object for twenty seconds. That widens your visual field, and a narrow field is linked to the alert state. A small thing that changes in seconds.",
+                            "Most of all: learn these tools while calm, and use them three times in small situations before relying on them in a big one. A skill learned while braced does not stick.",
                             "If, while angry, your thoughts turn to hurting yourself or someone else, speak to a professional immediately. That is not weakness, it is protection."
                         ),
                         summaryAr = listOf(
@@ -402,6 +419,8 @@ object AngerGuide {
                             "تالت حاجة: جملة داخلية قصيرة: مش دلوقتي. هرد بعدين. الكلام ده مش ضعف، ده تنظيم. الرد وإنت في القمة غالبًا بيخسرك أكتر مما بيكسبك.",
                             "رابع حاجة: لو حد بيسألك رأيك على طول، استخدم جملة تأجيل محترمة: خليني أفكر فيها وأرد عليك. أو: عايز أقرا التفاصيل قبل ما أقول رأيي.",
                             "وبعد ما تخرج، اكتب الموقف في سجل الغضب. المرة الجاية هتعرف العلامات بدري أكتر، وتقدر تختار مكان وزمان أحسن للكلام.",
+                            "فيه موقف صعب: حد بيستفزك وإنت في مكان مقفول وإنت مش قادر تخرج، ومش قادر ترد. الحل مش إنك تتحمل لحد ما تنفجر بعدين في البيت. الحل إنك تستخدم حاجة صغيرة في اللحظة: نفس بطيء، وتثبيت نظر، وجملة واحدة قصيرة توقف الكلام من غير خناقة، زي خلينا نكمل ده بعدين.",
+                            "وفيه حاجة تانية بتفرق: إنك تحدد وقت للخروج. لو عارف إن الاجتماع هيخلص الساعة ٢، فإنت محتاج تقول لنفسك: هخرج الساعة ٢، وهاخد ١٠ دقايق لوحدي. المعرفة دي بتقلل الإحساس بأنك محبوس.",
                             "ولو بقيت بتتجنب اجتماعات أو مواقف خوفًا من انفجارك، ده مش حل. الحل إنك تتعلم تتعامل، وده بيحتاج تدريب أو مختص."
                         ),
                         bodyEn = listOf(
@@ -412,6 +431,8 @@ object AngerGuide {
                             "Third: a short internal line: not now. I will answer later. That is not weakness, it is organisation. Answering at the peak usually costs you more than it wins.",
                             "Fourth: if someone asks for your opinion immediately, use a respectful delay: let me think about it and come back to you. Or: I want to read the details before I say.",
                             "Afterwards, write the situation in the log. Next time you will spot the signs earlier and can choose a better place and time for the conversation.",
+                            "A hard situation: someone provokes you in a closed room, you cannot leave, and you cannot answer back. The answer is not to hold it until you explode at home later. The answer is something small in the moment: slow breathing, fixing your gaze, and one short sentence that stops the exchange without a fight, such as let us finish this later.",
+                            "Another thing helps: knowing when you get out. If you know the meeting ends at two, tell yourself: I leave at two and take ten minutes alone. Knowing the exit lowers the feeling of being trapped.",
                             "If you have started avoiding meetings or situations for fear of your own reaction, that is not a solution. The solution is learning to handle it, and that takes practice or a professional."
                         ),
                         summaryAr = listOf(
