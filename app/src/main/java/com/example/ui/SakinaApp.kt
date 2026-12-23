@@ -64,6 +64,7 @@ import com.example.audio.SakinaAudioController
 import com.example.data.DatabaseSecurityState
 import com.example.data.SakinaDatabase
 import com.example.domain.GuidesCatalog
+import com.example.ui.components.HomeSkeleton
 import com.example.ui.components.SakinaDatabaseBlockedScreen
 import com.example.ui.screens.ActivationScreen
 import com.example.ui.screens.AngerLogScreen
@@ -115,9 +116,6 @@ fun SakinaApp(
     var selectedGuideReadId by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedStoryId by rememberSaveable { mutableStateOf<String?>(null) }
 
-    val medicationDoses by viewModel.medicationDosesFlow.collectAsStateWithLifecycle(
-        initialValue = emptyList()
-    )
     val context = LocalContext.current
 
     var backStack by rememberSaveable(
@@ -250,7 +248,8 @@ fun SakinaApp(
                     }
 
                     !uiState.isReady -> {
-                        Box(modifier = Modifier.fillMaxSize())
+                        // The shape of the home screen while the first read finishes.
+                        HomeSkeleton()
                     }
 
                     !uiState.settings.disclaimerAccepted -> {
@@ -660,12 +659,18 @@ fun SakinaApp(
                                             strings = strings
                                         )
 
-                                        SakinaDestination.MEDS_LOG -> MedicationLogScreen(
-                                            strings = strings,
-                                            medsTimes = uiState.settings.medsReminderTimes,
-                                            doses = medicationDoses,
-                                            onLogDose = viewModel::logDose
-                                        )
+                                        SakinaDestination.MEDS_LOG -> {
+                                            // Read only while this screen is open, so a dose tap does
+                                            // not rebuild the rest of the app.
+                                            val medicationDoses by viewModel.medicationDosesFlow
+                                                .collectAsStateWithLifecycle(initialValue = emptyList())
+                                            MedicationLogScreen(
+                                                strings = strings,
+                                                medsTimes = uiState.settings.medsReminderTimes,
+                                                doses = medicationDoses,
+                                                onLogDose = viewModel::logDose
+                                            )
+                                        }
 
                                         SakinaDestination.LIBRARY_SEARCH -> LibrarySearchScreen(
                                             strings = strings,

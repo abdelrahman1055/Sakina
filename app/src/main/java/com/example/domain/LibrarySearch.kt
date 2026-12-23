@@ -37,53 +37,82 @@ object LibrarySearch {
         return if (hit.length <= 160) hit else hit.take(157) + "..."
     }
 
-    fun search(rawQuery: String, limit: Int = 40): List<LibraryHit> {
-        val q = normalize(rawQuery)
-        if (q.length < 2) return emptyList()
-        val hits = mutableListOf<LibraryHit>()
+    /** One searchable entry with its already-normalised text. */
+    private class Indexed(
+        val hit: LibraryHit,
+        val haystack: String,
+        val bodyAr: List<String>,
+        val bodyEn: List<String>
+    )
 
+    /**
+     * Normalising every article and every guide read is the expensive part of a search, and the
+     * catalogue is bundled with the app, so the index is built once per process and kept in
+     * memory for as long as the app runs. It is not a stale-data risk: nothing can change it
+     * while the process lives.
+     */
+    private val index: List<Indexed> by lazy { buildIndex() }
+
+    private fun buildIndex(): List<Indexed> {
+        val entries = mutableListOf<Indexed>()
         ArticlesCatalog.all.forEach { article ->
-            val haystack = normalize(
-                article.titleAr + " " + article.titleEn + " " +
-                    article.bodyAr.joinToString(" ") + " " + article.bodyEn.joinToString(" ")
-            )
-            if (haystack.contains(q)) {
-                hits += LibraryHit(
+            entries += Indexed(
+                hit = LibraryHit(
                     kind = "article",
                     sectionId = null,
                     readId = article.id,
                     titleAr = article.titleAr,
                     titleEn = article.titleEn,
-                    snippetAr = snippet(article.bodyAr, q),
-                    snippetEn = snippet(article.bodyEn, q),
+                    snippetAr = "",
+                    snippetEn = "",
                     minutes = article.minutes
-                )
-            }
+                ),
+                haystack = normalize(
+                    article.titleAr + " " + article.titleEn + " " +
+                        article.bodyAr.joinToString(" ") + " " + article.bodyEn.joinToString(" ")
+                ),
+                bodyAr = article.bodyAr,
+                bodyEn = article.bodyEn
+            )
         }
-
         GuidesCatalog.all.forEach { section ->
             section.reads.forEach { read ->
-                val haystack = normalize(
-                    read.titleAr + " " + read.titleEn + " " +
-                        read.bodyAr.joinToString(" ") + " " + read.bodyEn.joinToString(" ")
-                )
-                if (haystack.contains(q)) {
-                    hits += LibraryHit(
+                entries += Indexed(
+                    hit = LibraryHit(
                         kind = "guide",
                         sectionId = section.id,
                         readId = read.id,
                         titleAr = read.titleAr,
                         titleEn = read.titleEn,
-                        snippetAr = snippet(read.bodyAr, q),
-                        snippetEn = snippet(read.bodyEn, q),
+                        snippetAr = "",
+                        snippetEn = "",
                         minutes = read.minutes
-                    )
-                }
+                    ),
+                    haystack = normalize(
+                        read.titleAr + " " + read.titleEn + " " +
+                            read.bodyAr.joinToString(" ") + " " + read.bodyEn.joinToString(" ")
+                    ),
+                    bodyAr = read.bodyAr,
+                    bodyEn = read.bodyEn
+                )
             }
         }
+        return entries
+    }
 
-        return hits
+    fun search(rawQuery: String, limit: Int = 40): List<LibraryHit> {
+        val q = normalize(rawQuery)
+        if (q.length < 2) return emptyList()
+        return index.asSequence()
+            .filter { it.haystack.contains(q) }
+            .map {
+                it.hit.copy(
+                    snippetAr = snippet(it.bodyAr, q),
+                    snippetEn = snippet(it.bodyEn, q)
+                )
+            }
             .sortedWith(compareBy({ it.minutes }, { it.readId }))
             .take(limit)
+            .toList()
     }
 }

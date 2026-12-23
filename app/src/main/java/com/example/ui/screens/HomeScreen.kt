@@ -135,7 +135,7 @@ fun HomeScreen(
                         .height(135.dp)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_sakina_night_sky_1796126639123),
+                        painter = painterResource(id = R.drawable.img_sakina_night_sky),
                         contentDescription = strings.homeWelcomeTitle,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

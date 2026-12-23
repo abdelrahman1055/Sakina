@@ -103,6 +103,7 @@ interface SakinaStrings {
     val moodChartLegendAnxiety: String
     val emptyChartMood: String
     val recentEntries: String
+    val loadMoreLabel: String
     val selectDate: String
     val todayLabel: String
     val edit: String
@@ -533,6 +534,7 @@ object Localization {
         override val moodChartLegendAnxiety = "القلق (1-10)"
         override val emptyChartMood = "سجّل مزاجك عشان الرسم البياني يظهر هنا"
         override val recentEntries = "السجلات الأخيرة"
+        override val loadMoreLabel = "اعرض المزيد"
         override val selectDate = "تاريخ التسجيل"
         override val todayLabel = "النهارده"
         override val edit = "تعديل"
@@ -977,6 +979,7 @@ object Localization {
         override val moodChartLegendAnxiety = "Anxiety (1-10)"
         override val emptyChartMood = "Log your mood to see your trend chart"
         override val recentEntries = "Recent Entries"
+        override val loadMoreLabel = "Load more"
         override val selectDate = "Entry Date"
         override val todayLabel = "Today"
         override val edit = "Edit"

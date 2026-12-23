@@ -46,7 +46,10 @@ import androidx.compose.ui.unit.sp
 import com.example.data.MoodEntry
 import com.example.data.SakinaRepository
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.LoadMoreRow
 import com.example.ui.components.MoodAnxietyChart
+import com.example.ui.components.SakinaPaging
+import com.example.ui.components.nextPageCount
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -70,6 +73,7 @@ fun MoodScreen(
     var note by remember { mutableStateOf("") }
     var selectedTags by remember { mutableStateOf(setOf<String>()) }
     var savedBanner by remember { mutableStateOf(false) }
+    var visibleEntries by remember { mutableIntStateOf(SakinaPaging.pageSize) }
 
     val emojis = listOf(1 to "😔", 2 to "😕", 3 to "😐", 4 to "🙂", 5 to "😌")
     val tagPairs = listOf(
@@ -290,7 +294,7 @@ fun MoodScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(strings.recentEntries, style = MaterialTheme.typography.titleLarge)
-                    moods.take(15).forEach { entry ->
+                    moods.take(visibleEntries).forEach { entry ->
                         val emoji = emojis.firstOrNull { it.first == entry.moodScore }?.second ?: "😐"
                         Surface(
                             shape = SakinaRadius.innerCard,
@@ -352,6 +356,12 @@ fun MoodScreen(
                             }
                         }
                     }
+                    LoadMoreRow(
+                        shown = minOf(visibleEntries, moods.size),
+                        total = moods.size,
+                        label = strings.loadMoreLabel,
+                        onLoadMore = { visibleEntries = nextPageCount(visibleEntries, moods.size) }
+                    )
                 }
             }
         }

@@ -48,7 +48,10 @@ import com.example.data.SakinaRepository
 import com.example.data.SleepEntry
 import com.example.i18n.AppLanguage
 import com.example.i18n.SakinaStrings
+import com.example.ui.components.LoadMoreRow
+import com.example.ui.components.SakinaPaging
 import com.example.ui.components.SleepBarChart
+import com.example.ui.components.nextPageCount
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -75,6 +78,7 @@ fun SleepScreen(
     var phone by remember { mutableStateOf(false) }
     var isMonthly by remember { mutableStateOf(false) }
     var savedBanner by remember { mutableStateOf(false) }
+    var visibleEntries by remember { mutableIntStateOf(SakinaPaging.pageSize) }
 
     fun pickTime(current: String, onPicked: (String) -> Unit) {
         val parts = current.split(":").mapNotNull { it.toIntOrNull() }
@@ -312,7 +316,7 @@ fun SleepScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(strings.recentEntries, style = MaterialTheme.typography.titleLarge)
-                    sleepEntries.take(15).forEach { entry ->
+                    sleepEntries.take(visibleEntries).forEach { entry ->
                         Surface(
                             shape = SakinaRadius.innerCard,
                             color = MaterialTheme.colorScheme.surfaceVariant,
@@ -375,6 +379,12 @@ fun SleepScreen(
                             }
                         }
                     }
+                    LoadMoreRow(
+                        shown = minOf(visibleEntries, sleepEntries.size),
+                        total = sleepEntries.size,
+                        label = strings.loadMoreLabel,
+                        onLoadMore = { visibleEntries = nextPageCount(visibleEntries, sleepEntries.size) }
+                    )
                 }
             }
         }

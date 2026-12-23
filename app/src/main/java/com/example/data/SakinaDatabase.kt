@@ -28,7 +28,7 @@ import net.sqlcipher.database.SupportFactory
         MedicationDose::class,
         ExerciseSession::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class SakinaDatabase : RoomDatabase() {
@@ -123,6 +123,43 @@ abstract class SakinaDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * 5 -> 6: indexes for the columns every history screen sorts by and for the one query
+         * that looks a worry up by its text. Indexes only; no table or column changes.
+         */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_mood_entries_dateIso_timestamp` " +
+                        "ON `mood_entries` (`dateIso`, `timestamp`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_sleep_entries_dateIso_timestamp` " +
+                        "ON `sleep_entries` (`dateIso`, `timestamp`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_cbt_records_timestamp` " +
+                        "ON `cbt_records` (`timestamp`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_worry_entries_text_dateIso_timestamp` " +
+                        "ON `worry_entries` (`text`, `dateIso`, `timestamp`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_gratitude_entries_timestamp` " +
+                        "ON `gratitude_entries` (`timestamp`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_assessment_results_timestamp` " +
+                        "ON `assessment_results` (`timestamp`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_exercise_sessions_startedAt` " +
+                        "ON `exercise_sessions` (`startedAt`)"
+                )
+            }
+        }
+
         private fun isRobolectricHost(): Boolean =            Build.FINGERPRINT.equals("robolectric", ignoreCase = true)
 
         fun getInstance(context: Context): SakinaDatabase {
@@ -137,7 +174,7 @@ abstract class SakinaDatabase : RoomDatabase() {
                         PLAIN_DB_NAME
                     )
                         .allowMainThreadQueries()
-                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                         .build()
                     INSTANCE = testDb
                     return@synchronized testDb
@@ -163,14 +200,14 @@ abstract class SakinaDatabase : RoomDatabase() {
                 val db = if (state == DatabaseSecurityState.SECURE) {
                     Room.databaseBuilder(appContext, SakinaDatabase::class.java, SECURE_DB_NAME)
                         .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
-                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                         .build()
                 } else {
                     // Never run on the plaintext file. The app shows a blocking message instead,
                     // and the old unencrypted database stays untouched on disk for recovery.
                     Log.e(TAG, "Encrypted store unavailable; refusing to write to the plaintext database")
                     Room.inMemoryDatabaseBuilder(appContext, SakinaDatabase::class.java)
-                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                         .build()
                 }
                 INSTANCE = db
@@ -200,11 +237,11 @@ abstract class SakinaDatabase : RoomDatabase() {
             var newDb: SakinaDatabase? = null
             return try {
                 oldDb = Room.databaseBuilder(context, SakinaDatabase::class.java, PLAIN_DB_NAME)
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build()
                 newDb = Room.databaseBuilder(context, SakinaDatabase::class.java, SECURE_DB_NAME)
                     .openHelperFactory(SupportFactory(passphrase.copyOf(), null, false))
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build()
 
                 val oldDao = oldDb.sakinaDao()

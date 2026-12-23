@@ -100,11 +100,13 @@ class SakinaRepository(
         if (desired.isEmpty()) return
         val existing = dao.getAllTasksOnce().filter { !it.isCustom }
         val desiredKeys = desired.map { "goal:" + it.first }.toSet()
-        existing.filter { it.taskKey !in desiredKeys }.forEach { dao.deleteCustomTaskById(it.id) }
+        val staleIds = existing.filter { it.taskKey !in desiredKeys }.map { it.id }
+        if (staleIds.isNotEmpty()) dao.deleteCustomTaskIds(staleIds)
         val existingKeys = existing.map { it.taskKey }.toSet()
-        desired.filter { ("goal:" + it.first) !in existingKeys }.forEach { task ->
-            dao.insertTask(BehavioralTask(title = task.second, isCustom = false, taskKey = "goal:" + task.first))
-        }
+        val missing = desired
+            .filter { ("goal:" + it.first) !in existingKeys }
+            .map { task -> BehavioralTask(title = task.second, isCustom = false, taskKey = "goal:" + task.first) }
+        if (missing.isNotEmpty()) dao.insertTasks(missing)
     }
 
     // Mood CRUD
@@ -256,15 +258,18 @@ class SakinaRepository(
     suspend fun ensureDefaultTasks(defaultTaskPairs: List<Pair<String, String>>) {
         val existing = dao.getAllTasksOnce()
         if (existing.isEmpty()) {
-            defaultTaskPairs.forEach { (key, title) ->
-                dao.insertTask(BehavioralTask(title = title, isCustom = false, taskKey = key))
+            val seeds = defaultTaskPairs.map { (key, title) ->
+                BehavioralTask(title = title, isCustom = false, taskKey = key)
             }
+            if (seeds.isNotEmpty()) dao.insertTasks(seeds)
         } else {
             // Backfill taskKey for existing non-custom tasks migrated from older DB versions
-            existing.filter { !it.isCustom && it.taskKey.isBlank() }.forEachIndexed { index, task ->
-                val inferredKey = defaultTaskPairs.getOrNull(index)?.first ?: return@forEachIndexed
-                dao.updateTask(task.copy(taskKey = inferredKey))
-            }
+            val backfilled = existing.filter { !it.isCustom && it.taskKey.isBlank() }
+                .mapIndexedNotNull { index, task ->
+                    val inferredKey = defaultTaskPairs.getOrNull(index)?.first ?: return@mapIndexedNotNull null
+                    task.copy(taskKey = inferredKey)
+                }
+            if (backfilled.isNotEmpty()) dao.updateTasks(backfilled)
         }
     }
 

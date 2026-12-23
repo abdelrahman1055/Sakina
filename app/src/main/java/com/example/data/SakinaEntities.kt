@@ -4,7 +4,10 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "mood_entries")
+@Entity(
+    tableName = "mood_entries",
+    indices = [Index(value = ["dateIso", "timestamp"])]
+)
 data class MoodEntry(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val dateIso: String,
@@ -16,7 +19,10 @@ data class MoodEntry(
     val tagsCsv: String = "" // e.g. "work,sleep"
 )
 
-@Entity(tableName = "sleep_entries")
+@Entity(
+    tableName = "sleep_entries",
+    indices = [Index(value = ["dateIso", "timestamp"])]
+)
 data class SleepEntry(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val dateIso: String,
@@ -30,7 +36,10 @@ data class SleepEntry(
     val usedPhone: Boolean
 )
 
-@Entity(tableName = "cbt_records")
+@Entity(
+    tableName = "cbt_records",
+    indices = [Index(value = ["timestamp"])]
+)
 data class CbtRecord(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val dateIso: String,
@@ -44,7 +53,10 @@ data class CbtRecord(
     val distressAfter: Int? = null
 )
 
-@Entity(tableName = "worry_entries")
+@Entity(
+    tableName = "worry_entries",
+    indices = [Index(value = ["text", "dateIso", "timestamp"])]
+)
 data class WorryEntry(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val dateIso: String,
@@ -53,7 +65,10 @@ data class WorryEntry(
     val isControllable: Boolean
 )
 
-@Entity(tableName = "gratitude_entries")
+@Entity(
+    tableName = "gratitude_entries",
+    indices = [Index(value = ["timestamp"])]
+)
 data class GratitudeEntry(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val dateIso: String,
@@ -72,7 +87,10 @@ data class BehavioralTask(
     val taskKey: String = ""
 )
 
-@Entity(tableName = "assessment_results")
+@Entity(
+    tableName = "assessment_results",
+    indices = [Index(value = ["timestamp"])]
+)
 data class AssessmentResult(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val type: String,          // DEPRESSION, ANXIETY, INSOMNIA, ADHD, PSS10, WHO5, CBI_PERSONAL, MINISPIN
@@ -107,7 +125,10 @@ data class MedicationDose(
 )
 
 /** One run of one exercise, with how he felt before and after. Delta = before - after. */
-@Entity(tableName = "exercise_sessions")
+@Entity(
+    tableName = "exercise_sessions",
+    indices = [Index(value = ["startedAt"])]
+)
 data class ExerciseSession(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val exerciseId: String,

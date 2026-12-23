@@ -39,6 +39,7 @@ import com.example.i18n.Localization
 import com.example.i18n.SakinaStrings
 import com.example.reminders.ReminderScheduler
 import com.example.ui.theme.SakinaThemeMode
+import com.example.util.ExpiringCache
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -174,33 +175,54 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
         ToolsBundle(tasks, assessments, presets)
     }
 
-    val uiState: StateFlow<SakinaUiState> = combine(
-        repo.settingsFlow,
-        recordsFlow,
-        toolsFlow,
-        transientFlow
-    ) { settings, records, tools, trans ->
-        val strings = Localization.strings(settings.language)
-        val latestMood = records.moods.firstOrNull()
-        val latestSleep = records.sleep.firstOrNull()
-        val locked = settings.pinHash != null && !trans.unlocked
-        val insights = InsightsEngine.analyze(records.moods, records.sleep, tools.tasks, settings.language)
+    /**
+     * Everything a screen shows that only changes when the records or the settings change.
+     * It is kept apart from [transientFlow] so that a volume drag, a lock toggle or a breathing
+     * pattern change does not recompute the insights and both reports.
+     */
+    private data class AnalyticsSnapshot(
+        val settings: UserSettings,
+        val strings: SakinaStrings,
+        val records: RecordsBundle,
+        val tools: ToolsBundle,
+        val insights: List<WellnessInsight>,
+        val recommendation: RecommendationResult?,
+        val weeklySummary: WeeklyReportSummary,
+        val monthlySummary: WeeklyReportSummary,
+        val timeoutPlan: TimeoutPlan,
+        val angerLog: List<AngerLogEntry>
+    )
 
-        SakinaUiState(
-            isReady = true,
-            settings = settings,
-            strings = strings,
-            moods = records.moods,
-            sleepEntries = records.sleep,
-            cbtRecords = records.cbt,
-            worries = records.worries,
-            gratitudeEntries = records.gratitude,
-            behavioralTasks = tools.tasks,
-            assessments = tools.assessments,
-            soundPresets = tools.presets,
-            insights = insights,
-            recommendation = MoodRecommendationEngine.evaluate(latestMood, latestSleep, strings),
-            weeklySummary = ReportExporter.computeReportSummary(
+    /**
+     * The insights and the two summaries walk the whole history, so their results are held in
+     * memory: five minutes for the insights, ten for the summaries. The key is built from the
+     * data itself, so a change in the records or the language asks for a new key and the old
+     * value is never served; the time limit only stops a long session from keeping entries
+     * nobody asks for any more.
+     */
+    private val insightsCache = ExpiringCache<String, List<WellnessInsight>>(
+        ttlMillis = 5 * 60_000L,
+        maxEntries = 4
+    )
+    private val reportCache = ExpiringCache<String, WeeklyReportSummary>(
+        ttlMillis = 10 * 60_000L,
+        maxEntries = 6
+    )
+
+    private fun analyticsFor(
+        settings: UserSettings,
+        records: RecordsBundle,
+        tools: ToolsBundle
+    ): AnalyticsSnapshot {
+        val strings = Localization.strings(settings.language)
+        val dataKey = "${records.moods.hashCode()}|${records.sleep.hashCode()}|" +
+            "${tools.tasks.hashCode()}|${settings.language.code}"
+        val insights = insightsCache.getOrPut(dataKey) {
+            InsightsEngine.analyze(records.moods, records.sleep, tools.tasks, settings.language)
+        }
+        val reportKey = "$dataKey|${tools.assessments.hashCode()}"
+        val weeklySummary = reportCache.getOrPut("$reportKey|week") {
+            ReportExporter.computeReportSummary(
                 moods = records.moods,
                 sleepEntries = records.sleep,
                 assessments = tools.assessments,
@@ -208,8 +230,10 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
                 isMonthly = false,
                 lang = settings.language,
                 privacyRedacted = false
-            ),
-            monthlySummary = ReportExporter.computeReportSummary(
+            )
+        }
+        val monthlySummary = reportCache.getOrPut("$reportKey|month") {
+            ReportExporter.computeReportSummary(
                 moods = records.moods,
                 sleepEntries = records.sleep,
                 assessments = tools.assessments,
@@ -217,7 +241,21 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
                 isMonthly = true,
                 lang = settings.language,
                 privacyRedacted = false
+            )
+        }
+        return AnalyticsSnapshot(
+            settings = settings,
+            strings = strings,
+            records = records,
+            tools = tools,
+            insights = insights,
+            recommendation = MoodRecommendationEngine.evaluate(
+                records.moods.firstOrNull(),
+                records.sleep.firstOrNull(),
+                strings
             ),
+            weeklySummary = weeklySummary,
+            monthlySummary = monthlySummary,
             timeoutPlan = TimeoutPlan(
                 signs = settings.timeoutSigns,
                 line = settings.timeoutLine,
@@ -226,8 +264,42 @@ class SakinaViewModel(application: Application) : AndroidViewModel(application) 
                 calmDown = settings.timeoutCalm,
                 returnLine = settings.timeoutReturn
             ),
-            angerLog = AngerLogCodec.decode(settings.angerLogRaw),
-            isLocked = locked,
+            angerLog = AngerLogCodec.decode(settings.angerLogRaw)
+        )
+    }
+
+    private val analyticsFlow: Flow<AnalyticsSnapshot> = combine(
+        repo.settingsFlow,
+        recordsFlow,
+        toolsFlow
+    ) { settings, records, tools ->
+        analyticsFor(settings, records, tools)
+    }
+
+    val uiState: StateFlow<SakinaUiState> = combine(
+        analyticsFlow,
+        transientFlow
+    ) { snapshot, trans ->
+        val settings = snapshot.settings
+        SakinaUiState(
+            isReady = true,
+            settings = settings,
+            strings = snapshot.strings,
+            moods = snapshot.records.moods,
+            sleepEntries = snapshot.records.sleep,
+            cbtRecords = snapshot.records.cbt,
+            worries = snapshot.records.worries,
+            gratitudeEntries = snapshot.records.gratitude,
+            behavioralTasks = snapshot.tools.tasks,
+            assessments = snapshot.tools.assessments,
+            soundPresets = snapshot.tools.presets,
+            insights = snapshot.insights,
+            recommendation = snapshot.recommendation,
+            weeklySummary = snapshot.weeklySummary,
+            monthlySummary = snapshot.monthlySummary,
+            timeoutPlan = snapshot.timeoutPlan,
+            angerLog = snapshot.angerLog,
+            isLocked = settings.pinHash != null && !trans.unlocked,
             showLowMoodAlert = trans.showLowMood,
             isSleepModeVisible = trans.sleepMode,
             selectedBreathingPattern = trans.pattern,

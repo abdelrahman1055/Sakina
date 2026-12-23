@@ -96,7 +96,7 @@ fun SplashDisclaimerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.img_sakina_night_sky_1796126639123),
+                    painter = painterResource(id = R.drawable.img_sakina_night_sky),
                     contentDescription = strings.appName,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

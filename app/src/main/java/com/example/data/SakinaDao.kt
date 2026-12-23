@@ -187,6 +187,40 @@ interface SakinaDao {
     @Query("DELETE FROM exercise_sessions")
     suspend fun clearExerciseSessions()
 
+    // Batch statements. One call per list instead of one call per row.
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMoods(items: List<MoodEntry>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSleepEntries(items: List<SleepEntry>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCbtRecords(items: List<CbtRecord>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertWorries(items: List<WorryEntry>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertGratitudeEntries(items: List<GratitudeEntry>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAssessments(items: List<AssessmentResult>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSoundPresets(items: List<SoundPreset>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertMedicationDoses(items: List<MedicationDose>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTasks(items: List<BehavioralTask>)
+
+    @Update
+    suspend fun updateTasks(items: List<BehavioralTask>)
+
+    @Query("DELETE FROM behavioral_tasks WHERE id IN (:ids) AND isCustom = 1")
+    suspend fun deleteCustomTaskIds(ids: List<Long>)
+
     @Transaction
     suspend fun importBundleTransaction(
         replaceExisting: Boolean,
@@ -209,34 +243,36 @@ interface SakinaDao {
             clearSoundPresets()
             clearMedicationDoses()
         }
+        // Every table is written with one statement per list: the de-duplication is done in
+        // memory, so an import of 500 rows is a handful of statements instead of one per row.
         val existingMoodKeys = if (replaceExisting) emptySet() else getAllMoodsOnce().map { "${it.dateIso}|${it.timestamp}|${it.moodScore}" }.toSet()
-        moods.forEach { m ->
-            if ("${m.dateIso}|${m.timestamp}|${m.moodScore}" !in existingMoodKeys) insertMood(m)
-        }
-        doses.forEach { dose -> insertMedicationDose(dose) }
+        val newMoods = moods.filter { "${it.dateIso}|${it.timestamp}|${it.moodScore}" !in existingMoodKeys }
+        if (newMoods.isNotEmpty()) insertMoods(newMoods)
+
+        if (doses.isNotEmpty()) insertMedicationDoses(doses)
+
         val existingSleepKeys = if (replaceExisting) emptySet() else getAllSleepOnce().map { "${it.dateIso}|${it.timestamp}|${it.bedTime}" }.toSet()
-        sleepEntries.forEach { s ->
-            if ("${s.dateIso}|${s.timestamp}|${s.bedTime}" !in existingSleepKeys) insertSleep(s)
-        }
+        val newSleep = sleepEntries.filter { "${it.dateIso}|${it.timestamp}|${it.bedTime}" !in existingSleepKeys }
+        if (newSleep.isNotEmpty()) insertSleepEntries(newSleep)
+
         val existingCbtKeys = if (replaceExisting) emptySet() else getAllCbtOnce().map { "${it.dateIso}|${it.timestamp}|${it.automaticThought}" }.toSet()
-        cbtRecords.forEach { c ->
-            if ("${c.dateIso}|${c.timestamp}|${c.automaticThought}" !in existingCbtKeys) insertCbt(c)
-        }
+        val newCbt = cbtRecords.filter { "${it.dateIso}|${it.timestamp}|${it.automaticThought}" !in existingCbtKeys }
+        if (newCbt.isNotEmpty()) insertCbtRecords(newCbt)
+
         val existingWorryKeys = if (replaceExisting) emptySet() else getAllWorriesOnce().map { "${it.dateIso}|${it.timestamp}|${it.text}" }.toSet()
-        worries.forEach { w ->
-            if ("${w.dateIso}|${w.timestamp}|${w.text}" !in existingWorryKeys) insertWorry(w)
-        }
+        val newWorries = worries.filter { "${it.dateIso}|${it.timestamp}|${it.text}" !in existingWorryKeys }
+        if (newWorries.isNotEmpty()) insertWorries(newWorries)
+
         val existingGratKeys = if (replaceExisting) emptySet() else getAllGratitudeOnce().map { "${it.dateIso}|${it.timestamp}|${it.item1}" }.toSet()
-        gratitude.forEach { g ->
-            if ("${g.dateIso}|${g.timestamp}|${g.item1}" !in existingGratKeys) insertGratitude(g)
-        }
+        val newGratitude = gratitude.filter { "${it.dateIso}|${it.timestamp}|${it.item1}" !in existingGratKeys }
+        if (newGratitude.isNotEmpty()) insertGratitudeEntries(newGratitude)
+
         val existingAssessKeys = if (replaceExisting) emptySet() else getAllAssessmentsOnce().map { "${it.type}|${it.timestamp}|${it.score}" }.toSet()
-        assessments.forEach { a ->
-            if ("${a.type}|${a.timestamp}|${a.score}" !in existingAssessKeys) insertAssessment(a)
-        }
+        val newAssessments = assessments.filter { "${it.type}|${it.timestamp}|${it.score}" !in existingAssessKeys }
+        if (newAssessments.isNotEmpty()) insertAssessments(newAssessments)
+
         val existingPresetKeys = if (replaceExisting) emptySet() else getAllSoundPresetsOnce().map { "${it.name}|${it.tracksEncoded}" }.toSet()
-        presets.forEach { p ->
-            if ("${p.name}|${p.tracksEncoded}" !in existingPresetKeys) insertSoundPreset(p)
-        }
+        val newPresets = presets.filter { "${it.name}|${it.tracksEncoded}" !in existingPresetKeys }
+        if (newPresets.isNotEmpty()) insertSoundPresets(newPresets)
     }
 }

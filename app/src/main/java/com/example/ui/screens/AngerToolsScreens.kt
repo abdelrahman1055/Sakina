@@ -28,6 +28,9 @@ import com.example.data.AngerLogEntry
 import com.example.data.TimeoutPlan
 import com.example.i18n.SakinaStrings
 import com.example.ui.components.ExerciseMoodPrompt
+import com.example.ui.components.LoadMoreRow
+import com.example.ui.components.SakinaPaging
+import com.example.ui.components.nextPageCount
 import com.example.ui.components.SakinaEmptyState
 import com.example.ui.theme.SakinaRadius
 import com.example.ui.theme.SakinaSpacing
@@ -184,6 +187,7 @@ fun AngerLogScreen(
     var body by remember { mutableStateOf("") }
     var action by remember { mutableStateOf("") }
     var better by remember { mutableStateOf("") }
+    var visibleEntries by remember { mutableIntStateOf(SakinaPaging.pageSize) }
 
     Column(
         modifier = Modifier
@@ -276,7 +280,7 @@ fun AngerLogScreen(
                 message = strings.angerLogEmpty
             )
         } else {
-            entries.forEach { entry ->
+            entries.take(visibleEntries).forEach { entry ->
                 Card(
                     shape = SakinaRadius.card,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -322,6 +326,12 @@ fun AngerLogScreen(
                     }
                 }
             }
+            LoadMoreRow(
+                shown = minOf(visibleEntries, entries.size),
+                total = entries.size,
+                label = strings.loadMoreLabel,
+                onLoadMore = { visibleEntries = nextPageCount(visibleEntries, entries.size) }
+            )
             TextButton(onClick = onClear, modifier = Modifier.testTag("anger_clear")) {
                 Text(strings.angerLogClear)
             }
