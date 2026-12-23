@@ -26,12 +26,18 @@ object HelplineCatalog {
                 HelplineNumber("دعم نفسي واجتماعي — الصحة العالمية / MHPSS (Sun-Thu 9-5)", "01062866107")
             )
         ),
+        // Saudi routing cross-checked against the National Platform emergency list
+        // (my.gov.sa/emergency-contact: 997 is the ambulance line) and SPA's report on the unified
+        // 911 centres (spa.gov.sa/en/N2733787: 911 covers Riyadh, Makkah, Madinah and the Eastern
+        // region). 937 is the Ministry of Health advice line, so it is listed as advice, never as
+        // dispatch.
         CountryHelpline(
             code = "SA",
             countryName = "السعودية / Saudi Arabia 🇸🇦",
             lines = listOf(
-                HelplineNumber("مركز الاستشارات (صحة) / Health Support", "937"),
-                HelplineNumber("الطوارئ الموحد / Emergency", "911")
+                HelplineNumber("الهلال الأحمر (إسعاف) / Red Crescent (ambulance)", "997"),
+                HelplineNumber("طوارئ موحدة 911: الرياض، مكة، المدينة، الشرقية / Unified emergency 911: Riyadh, Makkah, Madinah, Eastern", "911"),
+                HelplineNumber("استشارات وزارة الصحة (مش إسعاف) / MOH health advice (not dispatch)", "937")
             )
         ),
         CountryHelpline(

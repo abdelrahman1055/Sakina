@@ -376,3 +376,44 @@ class SakinaUnitTests {
         assertEquals("2026-02-28", SakinaRepository.dateDaysAgoIso(1, "2026-03-01"))
     }
 }
+
+/**
+ * The emergency list is the one screen that must never be wrong about a number: the ambulance
+ * line leads, the unified number names the regions it actually covers, and the health advice line
+ * is never presented as dispatch.
+ */
+class SaudiHelplineTests {
+
+    private val sa = com.example.domain.HelplineCatalog.forCountry("SA")
+
+    @Test
+    fun ambulanceLeadsAndIsLabelledPlainly() {
+        val first = sa.lines.first()
+        org.junit.Assert.assertEquals("997", first.number)
+        org.junit.Assert.assertTrue("ambulance label", first.label.contains("إسعاف"))
+        org.junit.Assert.assertTrue("red crescent named", first.label.contains("الهلال الأحمر"))
+    }
+
+    @Test
+    fun unifiedNumberNamesItsRegionsInsteadOfClaimingTheCountry() {
+        val unified = sa.lines.first { it.number == "911" }
+        listOf("الرياض", "مكة", "المدينة", "الشرقية").forEach { region ->
+            org.junit.Assert.assertTrue("911 names $region", unified.label.contains(region))
+        }
+        org.junit.Assert.assertFalse("911 is not described as nationwide", unified.label.contains("الطوارئ الموحد / Emergency"))
+    }
+
+    @Test
+    fun healthAdviceIsSeparateFromDispatch() {
+        val moh = sa.lines.first { it.number == "937" }
+        org.junit.Assert.assertTrue("937 says it is not dispatch", moh.label.contains("مش إسعاف"))
+        org.junit.Assert.assertTrue("937 says not dispatch in english", moh.label.contains("not dispatch"))
+    }
+
+    @Test
+    fun everySaudiNumberIsDialSafe() {
+        sa.lines.forEach { line ->
+            org.junit.Assert.assertTrue("${line.number} must be digits only", line.number.all { it.isDigit() })
+        }
+    }
+}
